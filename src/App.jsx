@@ -10,7 +10,6 @@ import {
   parseSavedCustomScenarios,
   saveCustomScenarios,
   updateListItem,
-  updateMarker,
 } from "./scenarioFunctions";
 import "./App.css";
 
@@ -25,49 +24,83 @@ export default function App() {
   const isCustomScenario = selectedId.startsWith("custom-");
 
   useEffect(() => {
-    if (!loaded || !isCustomScenario || !draft) return;
-
-    setCustomScenarios((current) => ({
-      ...current,
-      [selectedId]: draft,
-    }));
-  }, [draft, selectedId, loaded, isCustomScenario]);
-
-  useEffect(() => {
     if (!loaded) return;
 
     try {
-      localStorage.setItem("custom-scenarios", JSON.stringify(customScenarios));
+      saveCustomScenarios(customScenarios);
     } catch {
       setError("Could not save custom scenarios in this browser.");
     }
   }, [customScenarios, loaded]);
 
+  useEffect(() => {
+    fetch("/scenarios.yaml")
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`Could not load scenarios.yaml (${response.status})`);
+      }
+      return response.text();
+    })
+    .then((text) => {
+      const parsed = parse(text);
+
+      if (
+        !parsed ||
+        typeof parsed !== "object" ||
+        Object.keys(parsed).length === 0
+      ) {
+        throw new Error("scenarios.yaml contains no scenario data");
+      }
+
+      const savedCustomScenarios = parseSavedCustomScenarios();
+      const firstId = Object.keys(parsed)[0];
+
+      setScenarios(parsed);
+      setCustomScenarios(savedCustomScenarios);
+      setSelectedId(firstId);
+      setDraft(clone(parsed[firstId]));
+      setLoaded(true);
+    })
+    .catch((err) => setError(err.message));
+  }, []);
+
+  function updateDraft(updater) {
+    const next =
+    typeof updater === "function" ? updater(draft) : { ...draft, ...updater };
+
+    if (isCustomScenario) {
+      setDraft(next);
+      setCustomScenarios((current) => ({
+        ...current,
+        [selectedId]: next,
+      }));
+      return;
+    }
+
+    const id = `custom-${crypto.randomUUID()}`;
+    setDraft(next);
+    setSelectedId(id);
+    setCustomScenarios((current) => ({
+      ...current,
+      [id]: next,
+    }));
+  }
+
   function createCustomScenario() {
     const id = `custom-${crypto.randomUUID()}`;
-    const scenario = {
-      title: "Untitled scenario",
-      objectives: { size: 30, positions: [] },
-      zones: { size: 4, positions: [] },
-      vim: false,
-      length: { mode: "fixed", turns: 6 },
-      interactions: [],
-      vps: [],
-      rules: [],
-    };
+    const scenario = createEmptyScenario();
 
     setCustomScenarios((current) => ({ ...current, [id]: scenario }));
     setSelectedId(id);
-    setDraft(structuredClone(scenario));
+    setDraft(clone(scenario));
   }
 
   function deleteCustomScenario() {
     if (!isCustomScenario) return;
 
-    const confirmed = window.confirm(
-      `Delete "${draft.title || "Untitled scenario"}"?`,
-    );
-    if (!confirmed) return;
+    if (!window.confirm(`Delete "${draft.title || "Untitled scenario"}"?`)) {
+      return;
+    }
 
     setCustomScenarios((current) => {
       const next = { ...current };
@@ -80,43 +113,26 @@ export default function App() {
     setDraft(clone(scenarios[firstDefaultId]));
   }
 
-  useEffect(() => {
-    fetch("/scenarios.yaml")
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(
-          `Could not load scenarios.yaml (${response.status})`,
-        );
-      }
-      return response.text();
-    })
-    .then((text) => {
-      const parsed = parse(text);
+  function deleteAllCustomScenarios() {
+    const count = Object.keys(customScenarios).length;
+    if (count === 0) return;
 
-      if (!parsed || typeof parsed !== "object" || Object.keys(parsed).length === 0) {
-        throw new Error("scenarios.yaml contains no scenario data");
-      }
+    if (
+      !window.confirm(
+        `Delete all ${count} custom scenarios? This cannot be undone.`,
+      )
+    ) {
+      return;
+    }
 
-      let savedCustomScenarios = {};
+    setCustomScenarios({});
 
-      try {
-        savedCustomScenarios = JSON.parse(
-          localStorage.getItem("custom-scenarios") ?? "{}",
-        );
-      } catch {
-        // Ignore invalid saved data and start with no custom scenarios.
-      }
-
-      const firstId = Object.keys(parsed)[0];
-
-      setScenarios(parsed);
-      setCustomScenarios(savedCustomScenarios);
-      setSelectedId(firstId);
-      setDraft(structuredClone(parsed[firstId]));
-      setLoaded(true);
-    })
-    .catch((err) => setError(err.message));
-  }, []);
+    if (isCustomScenario) {
+      const firstDefaultId = Object.keys(scenarios)[0];
+      setSelectedId(firstDefaultId);
+      setDraft(clone(scenarios[firstDefaultId]));
+    }
+  }
 
   function selectScenario(id) {
     const scenario = customScenarios[id] ?? scenarios[id];
@@ -126,12 +142,8 @@ export default function App() {
     setDraft(clone(scenario));
   }
 
-  function updateDraft(patch) {
-    setDraft((current) => ({ ...current, ...patch }));
-  }
-
   function updateLength(field, value) {
-    setDraft((current) => ({
+    updateDraft((current) => ({
       ...current,
       length: {
         ...current.length,
@@ -140,126 +152,155 @@ export default function App() {
     }));
   }
 
-  function updateMarkerCoordinate(kind, index, coordinateIndex, value) {
-    const marker = draft[kind].positions[index];
-    const xy = [...marker.xy];
-    xy[coordinateIndex] = Number(value);
-
-    updateMarker(kind, index, { xy });
+  function updateMarker(kind, index, patch) {
+    updateDraft((current) => ({
+      ...current,
+      [kind]: updateListItem(current[kind] ?? [], index, patch),
+    }));
   }
 
-  function updateMarkerSize(kind, value) {
-    setDraft((current) => ({
+  function updateMarkerCoordinate(kind, index, coordinateIndex, value) {
+    updateDraft((current) => ({
       ...current,
-      [kind]: {
-        ...current[kind],
-        size: Number(value),
-      },
+      [kind]: (current[kind] ?? []).map((marker, markerIndex) => {
+        if (markerIndex !== index) return marker;
+
+        const xy = [...marker.xy];
+        xy[coordinateIndex] = Number(value);
+        return { ...marker, xy };
+      }),
     }));
   }
 
   function addMarker(kind) {
-    setDraft((current) => {
-      const section = current[kind] ?? { size: kind === "zones" ? 4 : 30 };
-
-      return {
-        ...current,
-        [kind]: {
-          ...section,
-          positions: [
-            ...(section.positions ?? []),
-             { xy: [12, 12], alignment: "neutral" },
-          ],
-        },
-      };
-    });
-  }
-
-  function removeMarker(kind, index) {
-    setDraft((current) => ({
+    updateDraft((current) => ({
       ...current,
-      [kind]: {
-        ...current[kind],
-        positions: current[kind].positions.filter(
-          (_marker, markerIndex) => markerIndex !== index,
-        ),
-      },
+      [kind]: [
+        ...(current[kind] ?? []),
+                              {
+                                xy: [12, 12],
+                                size: kind === "objectives" ? 30 : 4,
+                                alignment: "neutral",
+                              },
+      ],
     }));
   }
 
-  function updateInteraction(index, patch) {
-    setDraft((current) => ({
+  function removeMarker(kind, index) {
+    updateDraft((current) => ({
       ...current,
-      interactions: current.interactions.map((interaction, interactionIndex) =>
-      interactionIndex === index
-      ? { ...interaction, ...patch }
-      : interaction,
+      [kind]: (current[kind] ?? []).filter(
+        (_, markerIndex) => markerIndex !== index,
       ),
     }));
   }
 
+  function updateInteraction(index, patch) {
+    updateDraft((current) => ({
+      ...current,
+      interactions: updateListItem(current.interactions ?? [], index, patch),
+    }));
+  }
+
   function addInteraction() {
-    setDraft((current) => ({
+    updateDraft((current) => ({
       ...current,
       interactions: [
         ...(current.interactions ?? []),
-                           { action: "influence", type: "simple" },
+                              { action: "influence", type: "simple" },
       ],
     }));
   }
 
   function removeInteraction(index) {
-    setDraft((current) => ({
+    updateDraft((current) => ({
       ...current,
-      interactions: current.interactions.filter(
-        (_interaction, interactionIndex) => interactionIndex !== index,
+      interactions: (current.interactions ?? []).filter(
+        (_, interactionIndex) => interactionIndex !== index,
       ),
     }));
   }
 
   function updateVp(index, value) {
-    setDraft((current) => ({
+    updateDraft((current) => ({
       ...current,
-      vps: current.vps.map((vp, vpIndex) => (vpIndex === index ? value : vp)),
+      vps: (current.vps ?? []).map((vp, vpIndex) =>
+      vpIndex === index ? value : vp,
+      ),
     }));
   }
 
   function addVp() {
-    setDraft((current) => ({
+    updateDraft((current) => ({
       ...current,
       vps: [...(current.vps ?? []), ""],
     }));
   }
 
   function removeVp(index) {
-    setDraft((current) => ({
+    updateDraft((current) => ({
       ...current,
-      vps: current.vps.filter((_vp, vpIndex) => vpIndex !== index),
+      vps: (current.vps ?? []).filter((_, vpIndex) => vpIndex !== index),
     }));
   }
 
   function updateRule(index, patch) {
-    setDraft((current) => ({
+    updateDraft((current) => ({
       ...current,
-      rules: current.rules.map((rule, ruleIndex) => {
-        if (ruleIndex !== index) return rule;
-        const normalized = typeof rule === "string" ? { rule } : rule;
-        return { ...normalized, ...patch };
+      rules: (current.rules ?? []).map((originalRule, ruleIndex) => {
+        if (ruleIndex !== index) return originalRule;
+
+        const rule =
+        typeof originalRule === "string"
+        ? { rule: originalRule }
+        : originalRule;
+
+        return { ...rule, ...patch };
+      }),
+    }));
+  }
+
+  function changeRuleType(index, type) {
+    updateDraft((current) => ({
+      ...current,
+      rules: (current.rules ?? []).map((originalRule, ruleIndex) => {
+        if (ruleIndex !== index) return originalRule;
+
+        const rule =
+        typeof originalRule === "string"
+        ? { rule: originalRule }
+        : originalRule;
+
+        if (type === "resetSP" || type === "resetA") {
+          return { rule: type, turns: rule.turns ?? [] };
+        }
+
+        if (type === "special") {
+          return {
+            rule: type,
+            description: rule.description ?? "",
+            value: rule.value ?? "",
+          };
+        }
+
+        return { rule: type };
       }),
     }));
   }
 
   function addRule() {
-    setDraft((current) => ({
+    updateDraft((current) => ({
       ...current,
-      rules: [...(current.rules ?? []), { rule: "" }],
+      rules: [...(current.rules ?? []), { rule: "decreasing" }],
     }));
   }
 
   function removeRule(index) {
-    setDraft((current) => ({
+    updateDraft((current) => ({
       ...current,
-      rules: current.rules.filter((_rule, ruleIndex) => ruleIndex !== index),
+      rules: (current.rules ?? []).filter(
+        (_, ruleIndex) => ruleIndex !== index,
+      ),
     }));
   }
 
@@ -282,8 +323,9 @@ export default function App() {
     <h1>Scenario Composer</h1>
 
     <div className="toolbar">
+    <fieldset>
+    <legend>Scenario</legend>
     <label>
-    Scenario
     <select
     value={selectedId}
     onChange={(event) => selectScenario(event.target.value)}
@@ -308,35 +350,34 @@ export default function App() {
     </select>
     </label>
 
-    {!isCustomScenario && (
-      <button type="button" onClick={resetDraft}>
-      Reset to defaults
-      </button>
-    )}
-
     <button type="button" onClick={createCustomScenario}>
-    Create custom scenario
+    Create blank custom scenario
     </button>
 
     {isCustomScenario && (
-      <button type="button" className="danger-button" onClick={deleteCustomScenario}>
+      <button
+      type="button"
+      className="danger-button"
+      onClick={deleteCustomScenario}
+      >
       Delete custom scenario
       </button>
     )}
+
+    {Object.keys(customScenarios).length > 0 && (
+      <button
+      type="button"
+      className="danger-button"
+      onClick={deleteAllCustomScenarios}
+      >
+      Delete all custom scenarios
+      </button>
+    )}
+    </fieldset>
     </div>
 
     <div className="workspace">
-    <section className="editor" aria-label="Scenario settings">
-    <label>
-    Display title
-    <input
-    type="text"
-    value={draft.title ?? ""}
-    placeholder={selectedId}
-    onChange={(event) => updateDraft({ title: event.target.value })}
-    />
-    </label>
-
+    <section className="left-column" aria-label="Scenario settings">
     <label className="checkbox-label">
     <input
     type="checkbox"
@@ -349,13 +390,10 @@ export default function App() {
     {draft.length && (
       <fieldset>
       <legend>Game Length</legend>
-
       <label>
       <select
       value={draft.length.mode}
-      onChange={(event) =>
-        updateLength("mode", event.target.value)
-      }
+      onChange={(event) => updateLength("mode", event.target.value)}
       >
       <option value="fixed">Fixed</option>
       <option value="variable">Variable</option>
@@ -376,50 +414,34 @@ export default function App() {
     )}
 
     {["objectives", "zones"].map((kind) => {
-      const section = draft[kind];
-      if (!section) return null;
-
+      const markers = draft[kind] ?? [];
       const isObjective = kind === "objectives";
 
       return (
         <fieldset key={kind}>
         <legend>{isObjective ? "Objectives" : "Zones"}</legend>
 
-        <label>
-        Size
-        <select
-        type="number"
-        min="1"
-        value={section.size}
-        onChange={(event) =>
-          updateMarkerSize(kind, event.target.value)
-        }
-        >
-        <option value="30">30mm</option>
-        <option value="50">50mm</option>
-        </select>
-        </label>
-
-        {(section.positions ?? []).map((marker, index) => (
+        {markers.map((marker, index) => (
           <div className="marker-editor" key={`${kind}-${index}`}>
           <p className="component-title">
           {isObjective ? "Objective" : "Zone"} {index + 1}
           <button
           type="button"
-          className="secondary-button danger-button"
+          className="danger-button"
           onClick={() => removeMarker(kind, index)}
           >
           X
           </button>
           </p>
+
           <div className="coordinate-fields">
           <label>
-          X {isObjective ? "centre" : "top-left"} "
+          X {isObjective ? "centre" : "top-left"} (inches)
           <input
           type="number"
           min="0"
           max={BOARD_SIZE}
-          step="0.1"
+          step="1"
           value={marker.xy[0]}
           onChange={(event) =>
             updateMarkerCoordinate(
@@ -433,12 +455,12 @@ export default function App() {
           </label>
 
           <label>
-          Y {isObjective ? "centre" : "top-left"} "
+          Y {isObjective ? "centre" : "top-left"} (inches)
           <input
           type="number"
           min="0"
           max={BOARD_SIZE}
-          step="0.1"
+          step="1"
           value={marker.xy[1]}
           onChange={(event) =>
             updateMarkerCoordinate(
@@ -453,6 +475,31 @@ export default function App() {
           </div>
 
           <label>
+          Size ({isObjective ? "mm" : "inches"})
+          <select
+          value={marker.size}
+          onChange={(event) =>
+            updateMarker(kind, index, {
+              size: Number(event.target.value),
+            })
+          }
+          >
+          {isObjective ? (
+            <>
+            <option value="30">30 mm</option>
+            <option value="50">50 mm</option>
+            </>
+          ) : (
+            <>
+            <option value="4">4 inches</option>
+            <option value="8">8 inches</option>
+            </>
+          )}
+          </select>
+          </label>
+
+          <label>
+          Alignment
           <select
           value={marker.alignment}
           onChange={(event) =>
@@ -483,9 +530,8 @@ export default function App() {
 
     {(draft.interactions ?? []).map((interaction, index) => (
       <div className="list-editor" key={`interaction-${index}`}>
-      <label>
       <p className="component-title">
-      Action
+      Interaction {index + 1}
       <button
       type="button"
       className="secondary-button danger-button"
@@ -494,73 +540,61 @@ export default function App() {
       X
       </button>
       </p>
-      <input
+
+      <label>
+      Action
+      <select
       value={interaction.action ?? ""}
       onChange={(event) =>
-        updateInteraction(index, { action: event.target.value })
+        updateInteraction(index, {
+          action: event.target.value,
+        })
       }
-      />
+      >
+      <option value="">Select an action</option>
+      <option value="prayer">Prayer</option>
+      <option value="influence">Influence</option>
+      </select>
       </label>
 
       <label>
-      <input
+      Type
+      <select
       value={interaction.type ?? ""}
       onChange={(event) =>
-        updateInteraction(index, { type: event.target.value })
+        updateInteraction(index, {
+          type: event.target.value,
+        })
       }
-      />
+      >
+      <option value="">Select a type</option>
+      <option value="simple">Simple</option>
+      <option value="complex">Complex</option>
+      </select>
       </label>
 
       <label>
       Quantity (optional)
-      <input
-      type="number"
+      <select
       value={interaction.quantity ?? ""}
       onChange={(event) =>
         updateInteraction(index, {
-          quantity:
-          event.target.value === ""
-          ? undefined
-          : Number(event.target.value),
+          quantity: event.target.value
+          ? Number(event.target.value)
+          : undefined,
         })
       }
-      />
+      >
+      <option value="">None</option>
+      <option value="5">5</option>
+      <option value="6">6</option>
+      </select>
       </label>
       </div>
     ))}
 
     <button type="button" onClick={addInteraction}>
     Add interaction
-    </button>
-    </fieldset>
-
-    <fieldset>
-    <legend>Victory Points</legend>
-
-    {(draft.vps ?? []).map((vp, index) => (
-      <div className="list-editor" key={`vp-${index}`}>
-      <label>
-      <p className="component-title">
-      VP condition {index + 1}
-      <button
-      type="button"
-      className="secondary-button danger-button"
-      onClick={() => removeVp(index)}
-      >
-      X
-      </button>
-      </p>
-      <textarea
-      rows="2"
-      value={vp}
-      onChange={(event) => updateVp(index, event.target.value)}
-      />
-      </label>
-      </div>
-    ))}
-
-    <button type="button" onClick={addVp}>
-    Add VP condition
     </button>
     </fieldset>
 
@@ -575,9 +609,8 @@ export default function App() {
 
       return (
         <div className="list-editor" key={`rule-${index}`}>
-        <label>
         <p className="component-title">
-        Rule type
+        Rule {index + 1}
         <button
         type="button"
         className="secondary-button danger-button"
@@ -586,43 +619,69 @@ export default function App() {
         X
         </button>
         </p>
-        <input
+
+        <label>
+        Rule
+        <select
         value={rule.rule ?? ""}
         onChange={(event) =>
-          updateRule(index, { rule: event.target.value })
+          changeRuleType(index, event.target.value)
         }
-        />
+        >
+        <option value="decreasing">Decreasing</option>
+        <option value="resetSP">Reset SP</option>
+        <option value="resetA">Reset A</option>
+        <option value="special">Special</option>
+        </select>
         </label>
 
-        <label>
-        Description (optional)
-        <textarea
-        rows="2"
-        value={rule.description ?? ""}
-        onChange={(event) =>
-          updateRule(index, {
-            description: event.target.value,
-          })
-        }
-        />
-        </label>
+        {(rule.rule === "resetSP" || rule.rule === "resetA") && (
+          <label>
+          Turns (comma-separated)
+          <input
+          value={(rule.turns ?? []).join(", ")}
+          onChange={(event) => {
+            const turns = event.target.value
+            .split(",")
+            .map((turn) => turn.trim())
+            .filter(Boolean)
+            .map(Number)
+            .filter(Number.isFinite);
 
-        <label>
-        Turns (optional, comma-separated)
-        <input
-        value={(rule.turns ?? []).join(", ")}
-        onChange={(event) => {
-          const turns = event.target.value
-          .split(",")
-          .map((turn) => turn.trim())
-          .filter(Boolean)
-          .map(Number)
-          .filter(Number.isFinite);
+            updateRule(index, { turns });
+          }}
+          />
+          </label>
+        )}
 
-          updateRule(index, { turns });
-        }}
-        />
-        </label>
+        {rule.rule === "special" && (
+          <>
+          <label>
+          Description
+          <textarea
+          rows="2"
+          value={rule.description ?? ""}
+          onChange={(event) =>
+            updateRule(index, {
+              description: event.target.value,
+            })
+          }
+          />
+          </label>
+
+          <label>
+          Value
+          <input
+          value={rule.value ?? ""}
+          onChange={(event) =>
+            updateRule(index, {
+              value: event.target.value,
+            })
+          }
+          />
+          </label>
+          </>
+        )}
         </div>
       );
     })}
@@ -633,38 +692,69 @@ export default function App() {
     </fieldset>
     </section>
 
-    <section className="preview-column" aria-label="Scenario preview">
-    <h2>{title}</h2>
+    <section className="right-column" aria-label="Scenario preview">
+    <label>
+    <input
+    type="text"
+    value={draft.title ?? ""}
+    placeholder={selectedId}
+    onChange={(event) => updateDraft({ title: event.target.value })}
+    />
+    </label>
 
     <div
     className="preview"
     role="img"
     aria-label={`${title} scenario preview`}
     >
-    {draft.objectives?.positions?.map((position, index) => (
+    {(draft.objectives ?? []).map((marker, index) => (
       <img
       key={`objective-${index}`}
       className="marker objective"
-      src={`/images/objectives/${draft.objectives.size}-${position.alignment}.svg`}
+      src={`/images/objectives/${marker.size}-${marker.alignment}.svg`}
       alt=""
-      style={markerStyle(
-        position,
-        draft.objectives.size / MM_PER_INCH,
-        true,
-      )}
+      style={markerStyle(marker, marker.size / MM_PER_INCH, true)}
       />
     ))}
 
-    {draft.zones?.positions?.map((position, index) => (
+    {(draft.zones ?? []).map((marker, index) => (
       <img
       key={`zone-${index}`}
       className="marker zone"
-      src={`/images/zones/${draft.zones.size}-${position.alignment}.svg`}
+      src={`/images/zones/${marker.size}-${marker.alignment}.svg`}
       alt=""
-      style={markerStyle(position, draft.zones.size)}
+      style={markerStyle(marker, marker.size)}
       />
     ))}
     </div>
+    <fieldset>
+    <legend>Victory Points</legend>
+
+    {(draft.vps ?? []).map((vp, index) => (
+      <div className="list-editor" key={`vp-${index}`}>
+      <p className="component-title">
+      VP condition {index + 1}
+      <button
+      type="button"
+      className="secondary-button danger-button"
+      onClick={() => removeVp(index)}
+      >
+      X
+      </button>
+      </p>
+
+      <textarea
+      rows="2"
+      value={vp}
+      onChange={(event) => updateVp(index, event.target.value)}
+      />
+      </div>
+    ))}
+
+    <button type="button" onClick={addVp}>
+    Add VP condition
+    </button>
+    </fieldset>
     </section>
     </div>
     </main>

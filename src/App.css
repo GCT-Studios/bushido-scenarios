@@ -17,7 +17,7 @@ textarea {
 }
 
 button {
-  padding: .05rem .4rem;
+  padding: 0.05rem 0.4rem;
   border: 1px solid #777;
   border-radius: 0.35rem;
   background: #9b9b9b;
@@ -49,6 +49,7 @@ textarea {
   border: 1px solid #999;
   border-radius: 0.25rem;
   background-color: #1f2028;
+  color: inherit;
 }
 
 textarea {
@@ -85,12 +86,18 @@ label {
   align-items: start;
 }
 
-.editor {
+.left-column {
   display: grid;
   gap: 1rem;
 }
 
-.editor fieldset {
+.right-column {
+  position: sticky;
+  top: 1rem;
+  gap: 1rem;
+}
+
+fieldset {
   display: grid;
   gap: 0.9rem;
   min-width: 0;
@@ -99,7 +106,7 @@ label {
   border-radius: 0.5rem;
 }
 
-.editor legend {
+legend {
   padding-inline: 0.35rem;
   font-weight: 700;
 }
@@ -123,17 +130,12 @@ label {
   border-radius: 0.4rem;
 }
 
-.marker-editor h3 {
-  margin: 0;
-  font-size: 1rem;
-}
-
 .component-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
   text-align: left;
-}
-
-.component-title button{
-    float: right;
 }
 
 .coordinate-fields {
@@ -144,16 +146,6 @@ label {
 
 .secondary-button {
   justify-self: start;
-}
-
-.preview-column {
-  position: sticky;
-  top: 1rem;
-}
-
-.preview-column h2 {
-  margin-top: 0;
-  text-transform: capitalize;
 }
 
 .preview {

@@ -1,310 +1,442 @@
----
 depletion:
-    title: Depletion
-    objectives:
-        size: 50
-        positions:
-            - xy: [6,12]
-              alignment: neutral
-            - xy: [8,6]
-              alignment: enemy
-            - xy: [16,6]
-              alignment: enemy
-            - xy: [18,12]
-              alignment: neutral
-            - xy: [16,18]
-              alignment: friendly
-            - xy: [8,18]
-              alignment: friendly
-    vim: false
-    length:
-      mode: variable
-      turns: 5
-    interactions:
+  title: Depletion
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: 50
+      alignment: neutral
+    - xy:
+        - 8
+        - 6
+      size: 50
+      alignment: enemy
+    - xy:
+        - 16
+        - 6
+      size: 50
+      alignment: enemy
+    - xy:
+        - 18
+        - 12
+      size: 50
+      alignment: neutral
+    - xy:
+        - 16
+        - 18
+      size: 50
+      alignment: friendly
+    - xy:
+        - 8
+        - 18
+      size: 50
+      alignment: friendly
+  vim: false
+  length:
+    mode: variable
+    turns: 5
+  interactions:
     - action: prayer
       type: simple
       quantity: 5
-    vps:
+  vps:
     - player with most Scenario Points in the End Phase of Turn 2.
     - player with most Scenario Points in the End Phase of Turn 3.
     - player with most Scenario Points in the End Phase of the Last Turn.
-    rules:
+  rules:
     - rule: decreasing
     - rule: resetSP
-      turns: [3,4]
+      turns:
+        - 3
+        - 4
 omaju:
-    title: Omaju
-    objectives:
-        size: 30
-        positions:
-            - xy: [6,12]
-              alignment: neutral
-            - xy: [12,12]
-              alignment: neutral
-            - xy: [18,12]
-              alignment: neutral
-    vim: false
-    length:
-      mode: fixed
-      turns: 6
-    interactions:
+  title: Omaju
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 12
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 18
+        - 12
+      size: 30
+      alignment: neutral
+  vim: false
+  length:
+    mode: fixed
+    turns: 6
+  interactions:
     - action: influence
       type: simple
-    vps:
+  vps:
     - player with most Friendly Scenario Objectives in the End Phase of Turn 2.
     - player with most Friendly Scenario Objectives in the End Phase of Turn 4.
     - player with most Friendly Scenario Objectives in the End Phase of Turn 6.
-    rules:
+  rules:
     - rule: resetA
-      turns: [3,5]
+      turns:
+        - 3
+        - 5
     - rule: special
       description: The first Influence Action of the game (not per player) is Complex.
 sacred idols:
-    title: Sacred Idols
-    objectives:
-        size: 30
-        positions:
-            - xy: [6,12]
-              alignment: neutral
-            - xy: [12,12]
-              alignment: neutral
-            - xy: [18,12]
-              alignment: neutral
-    vim: false
-    length:
-      mode: fixed
-      turns: 6
-    interactions:
+  title: Sacred Idols
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 12
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 18
+        - 12
+      size: 30
+      alignment: neutral
+  vim: false
+  length:
+    mode: fixed
+    turns: 6
+  interactions:
     - action: influence
       type: simple
-    vps:
+  vps:
     - player with most Friendly Scenario Objectives in the End Phase of Turn 4.
     - player with most Friendly Scenario Objectives in the End Phase of Turn 5.
     - player with most Friendly Scenario Objectives in the End Phase of Turn 6.
-    rules:
+  rules:
     - rule: decreasing
 shin keii:
-    title: Shin Keii
-    objectives:
-        size: 50
-        positions:
-            - xy: [6,12]
-              alignment: neutral
-            - xy: [8,6]
-              alignment: enemy
-            - xy: [16,6]
-              alignment: enemy
-            - xy: [18,12]
-              alignment: neutral
-            - xy: [18,18]
-              alignment: friendly
-            - xy: [8,18]
-              alignment: friendly
-    vim: false
-    length:
-      mode: fixed
-      turns: 6
-    interactions:
+  title: Shin Keii
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: 50
+      alignment: neutral
+    - xy:
+        - 8
+        - 6
+      size: 50
+      alignment: enemy
+    - xy:
+        - 16
+        - 6
+      size: 50
+      alignment: enemy
+    - xy:
+        - 18
+        - 12
+      size: 50
+      alignment: neutral
+    - xy:
+        - 18
+        - 18
+      size: 50
+      alignment: friendly
+    - xy:
+        - 8
+        - 18
+      size: 50
+      alignment: friendly
+  vim: false
+  length:
+    mode: fixed
+    turns: 6
+  interactions:
     - action: prayer
       type: simple
       quantity: 5
-    vps:
+  vps:
     - player with most Scenario Points in the End Phase of Turn 2.
     - player with most Scenario Points in the End Phase of Turn 4.
     - player with most Scenario Points in the End Phase of Turn 6.
-    rules:
+  rules:
     - rule: resetSP
-      turns: [3,5]
+      turns:
+        - 3
+        - 5
 ryodo:
-    title: Ryodo
-    zones:
-        size: 4
-        positions:
-            - xy: [2,6]
-              alignment: enemy
-            - xy: [10,10]
-              alignment: neutral
-            - xy: [18,14]
-              alignment: friendly
-    vim: false
-    length:
-      mode: fixed
-      turns: 6
-    vps:
+  title: Ryodo
+  zones:
+    - xy:
+        - 2
+        - 6
+      size: 4
+      alignment: enemy
+    - xy:
+        - 10
+        - 10
+      size: 4
+      alignment: neutral
+    - xy:
+        - 18
+        - 14
+      size: 4
+      alignment: friendly
+  vim: false
+  length:
+    mode: fixed
+    turns: 6
+  vps:
     - player with most Scenario Points in the End Phase of Turn 2.
     - player with most Scenario Points in the End Phase of Turn 4.
     - player with most Scenario Points in the End Phase of Turn 6.
-    rules:
+  rules:
     - rule: resetSP
-      turns: [3,5]
+      turns:
+        - 3
+        - 5
 ryu-seikyuu:
-    title: Ryu-Seikyuu
-    zones:
-        size: 4
-        positions:
-            - xy: [3,10]
-              alignment: neutral
-            - xy: [10,10]
-              alignment: neutral
-            - xy: [17,10]
-              alignment: neutral
-    vim: false
-    length:
-      mode: fixed
-      turns: 6
-    vps:
+  title: Ryu-Seikyuu
+  zones:
+    - xy:
+        - 3
+        - 10
+      size: 4
+      alignment: neutral
+    - xy:
+        - 10
+        - 10
+      size: 4
+      alignment: neutral
+    - xy:
+        - 17
+        - 10
+      size: 4
+      alignment: neutral
+  vim: false
+  length:
+    mode: fixed
+    turns: 6
+  vps:
     - player with most Scenario Points in the End Phase of Turn 2.
     - player with most Scenario Points in the End Phase of Turn 4.
     - player with most Scenario Points in the End Phase of Turn 6.
-    rules:
+  rules:
     - rule: resetSP
-      turns: [2,4,6]
+      turns:
+        - 2
+        - 4
+        - 6
 botoku:
-    title: Botokū
-    objectives:
-        size: 30
-        positions:
-            - xy: [18,6]
-              alignment: friendly
-            - xy: [6,18]
-              alignment: enemy
-    zones:
-        size: 4
-        positions:
-            - xy: [10,10]
-              alignment: neutral
-    vim: false
-    length:
-      mode: fixed
-      turns: 6
-    interactions:
-        - action: prayer
-          type: simple
-          quantity: 6
-    vps:
+  title: Botokū
+  objectives:
+    - xy:
+        - 18
+        - 6
+      size: 30
+      alignment: friendly
+    - xy:
+        - 6
+        - 18
+      size: 30
+      alignment: enemy
+  zones:
+    - xy:
+        - 10
+        - 10
+      size: 4
+      alignment: neutral
+  vim: false
+  length:
+    mode: fixed
+    turns: 6
+  interactions:
+    - action: prayer
+      type: simple
+      quantity: 6
+  vps:
     - player with most Scenario Points in the End Phase of Turn 4.
     - player with most Scenario Points in the End Phase of Turn 5.
     - player with most Scenario Points in the End Phase of Turn 6.
-    rules:
+  rules:
     - rule: decreasing
 ichi no riten:
-    title: Ichi no Riten
-    zones:
-        size: 8
-        positions:
-            - xy: [3, 10]
-              alignment: friendly
-            - xy: [13, 6]
-              alignment: enemy
-    vim: true
-    length:
-      mode: variable
-      turns: 6
-    vps:
+  title: Ichi no Riten
+  zones:
+    - xy:
+        - 3
+        - 10
+      size: 8
+      alignment: friendly
+    - xy:
+        - 13
+        - 6
+      size: 8
+      alignment: enemy
+  vim: true
+  length:
+    mode: variable
+    turns: 6
+  vps:
     - player with most Scenario Points in the End Phase of Turn 3.
     - player with most Scenario Points in the End Phase of Turn 5.
-    - player whose vim is closest to the Opponent’s Table Edge in the End Phase of the Last Turn.
-    rules:
+    - >-
+      player whose vim is closest to the Opponent’s Table Edge in the End Phase
+      of the Last Turn.
+  rules:
     - rule: resetSP
-      turns: [4]
+      turns:
+        - 4
 muzukashi:
-    title: Muzukashi
-    objectives:
-        size: 50
-        positions:
-            - xy: [6,12]
-              alignment: neutral
-            - xy: [8,6]
-              alignment: enemy
-            - xy: [16,6]
-              alignment: enemy
-            - xy: [18,12]
-              alignment: neutral
-            - xy: [18,18]
-              alignment: friendly
-            - xy: [8,18]
-              alignment: friendly
-    vim: true
-    length:
-      mode: variable
-      turns: 5
-    interactions:
+  title: Muzukashi
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: 50
+      alignment: neutral
+    - xy:
+        - 8
+        - 6
+      size: 50
+      alignment: enemy
+    - xy:
+        - 16
+        - 6
+      size: 50
+      alignment: enemy
+    - xy:
+        - 18
+        - 12
+      size: 50
+      alignment: neutral
+    - xy:
+        - 18
+        - 18
+      size: 50
+      alignment: friendly
+    - xy:
+        - 8
+        - 18
+      size: 50
+      alignment: friendly
+  vim: true
+  length:
+    mode: variable
+    turns: 5
+  interactions:
     - action: prayer
       type: simple
       quantity: 5
     - action: influence
       type: simple
-    vps:
+  vps:
     - player with most Friendly Scenario Objectives in the End Phase of Turn 3.
     - player with most Scenario Points in the End Phase of Turn 5.
-    - player whose vim is closest to a Scenario Objective in the End Phase of the Last Turn.
-    rules:
+    - >-
+      player whose vim is closest to a Scenario Objective in the End Phase of
+      the Last Turn.
+  rules:
     - rule: decreasing
 ninki:
-    title: Ninki
-    objectives:
-        size: 50
-        positions:
-            - xy: [6,12]
-              alignment: neutral
-            - xy: [8,6]
-              alignment: enemy
-            - xy: [16,6]
-              alignment: enemy
-            - xy: [18,12]
-              alignment: neutral
-            - xy: [18,18]
-              alignment: friendly
-            - xy: [8,18]
-              alignment: friendly
-    vim: false
-    length:
-      mode: fixed
-      turns: 6
-    interactions:
+  title: Ninki
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: 50
+      alignment: neutral
+    - xy:
+        - 8
+        - 6
+      size: 50
+      alignment: enemy
+    - xy:
+        - 16
+        - 6
+      size: 50
+      alignment: enemy
+    - xy:
+        - 18
+        - 12
+      size: 50
+      alignment: neutral
+    - xy:
+        - 18
+        - 18
+      size: 50
+      alignment: friendly
+    - xy:
+        - 8
+        - 18
+      size: 50
+      alignment: friendly
+  vim: false
+  length:
+    mode: fixed
+    turns: 6
+  interactions:
     - action: prayer
       type: simple
       quantity: 5
     - action: influence
       type: simple
-    vps:
+  vps:
     - player with most Friendly Scenario Objectives in the End Phase of Turn 4.
     - player with most Scenario Points in the End Phase of Turn 5.
     - player with most Scenario Points in the End Phase of Turn 6.
-    rules:
+  rules:
     - rule: resetSP
-      turns: [6]
+      turns:
+        - 6
 osatsu:
-    title: Ōsatsu
-    objectives:
-        size: 30
-        positions:
-            - xy: [6,12]
-              alignment: neutral
-            - xy: [12,12]
-              alignment: neutral
-            - xy: [18,12]
-              alignment: neutral
-    zones:
-        size: 8
-        positions:
-            - xy: [2,8]
-              alignment: neutral
-            - xy: [14,8]
-              alignment: neutral
-    vim: false
-    length:
-      mode: fixed
-      turns: 6
-    interactions:
+  title: Ōsatsu
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 12
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 18
+        - 12
+      size: 30
+      alignment: neutral
+  zones:
+    - xy:
+        - 2
+        - 8
+      size: 8
+      alignment: neutral
+    - xy:
+        - 14
+        - 8
+      size: 8
+      alignment: neutral
+  vim: false
+  length:
+    mode: fixed
+    turns: 6
+  interactions:
     - action: influence
       type: complex
-    vps:
+  vps:
     - player with most Friendly Scenario Objectives in the End Phase of Turn 4.
     - player with most Scenario Points in the End Phase of Turn 5.
     - player with most Scenario Points in the End Phase of Turn 6.
-    rules:
+  rules:
     - rule: resetSP
-      turns: [5,6]
+      turns:
+        - 5
+        - 6
     - rule: special
-      description: The Alignment of the Zones changes to match the Alignment of the Objective at the centre of that Zone.
+      description: >-
+        The Alignment of the Zones changes to match the Alignment of the
+        Objective at the centre of that Zone.

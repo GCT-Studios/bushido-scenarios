@@ -25,24 +25,13 @@ export function markerStyle(position, sizeInches, centered = false) {
 export function createEmptyScenario() {
     return {
         title: "Untitled scenario",
-        objectives: { size: 30, positions: [] },
-        zones: { size: 4, positions: [] },
+        objectives: [],
+        zones: [],
         vim: false,
         length: { mode: "fixed", turns: 6 },
         interactions: [],
         vps: [],
         rules: [],
-    };
-}
-
-export function updateMarker(section, index, patch) {
-    if (!section) return section;
-
-    return {
-        ...section,
-        positions: (section.positions ?? []).map((marker, markerIndex) =>
-        markerIndex === index ? { ...marker, ...patch } : marker,
-        ),
     };
 }
 
