@@ -1,0 +1,185 @@
+* {
+box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  text-align: left;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  padding: .05rem .4rem;
+  border: 1px solid #777;
+  border-radius: 0.35rem;
+  background: #9b9b9b;
+  color: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+
+button:hover {
+  background: #e9e9e9;
+}
+
+.danger-button {
+  background: #800f0f;
+  border-color: #b42318;
+  color: #ccc;
+}
+
+.danger-button:hover {
+  background: #ff0000;
+  color: #ffff00;
+}
+
+input,
+select,
+textarea {
+  min-width: 0;
+  padding: 0.45rem;
+  border: 1px solid #999;
+  border-radius: 0.25rem;
+  background-color: #1f2028;
+}
+
+textarea {
+  width: 100%;
+}
+
+label {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.toolbar label {
+  width: min(100%, 20rem);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(18rem, 1fr) minmax(18rem, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.editor {
+  display: grid;
+  gap: 1rem;
+}
+
+.editor fieldset {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #bbb;
+  border-radius: 0.5rem;
+}
+
+.editor legend {
+  padding-inline: 0.35rem;
+  font-weight: 700;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checkbox-label input {
+  width: auto;
+}
+
+.marker-editor,
+.list-editor {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border: 1px solid #ddd;
+  border-radius: 0.4rem;
+}
+
+.marker-editor h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.component-title {
+  text-align: left;
+}
+
+.component-title button{
+    float: right;
+}
+
+.coordinate-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.secondary-button {
+  justify-self: start;
+}
+
+.preview-column {
+  position: sticky;
+  top: 1rem;
+}
+
+.preview-column h2 {
+  margin-top: 0;
+  text-transform: capitalize;
+}
+
+.preview {
+  position: relative;
+  width: min(100%, 600px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid #aaa;
+  background: #f2f2f2;
+}
+
+.preview img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+@media (max-width: 800px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-column {
+    position: static;
+    grid-row: 1;
+  }
+}
