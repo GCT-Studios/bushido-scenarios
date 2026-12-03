@@ -37,7 +37,7 @@ function formatRule(originalRule) {
   }
 }
 
-function ScenarioCard({ scenario, id, printFriendly, measurementsOn }) {
+function ScenarioCard({ scenario, id, printFriendly, measurementsOn, deploymentType }) {
   const title = scenario.title ?? id;
   const length = scenario.length
     ? `${displayValue(scenario.length.mode)} game, ${scenario.length.turns} turns`
@@ -121,7 +121,7 @@ function ScenarioCard({ scenario, id, printFriendly, measurementsOn }) {
         </div>
 
         <div className="print-scenario-details">
-          <p><strong>Deployment:</strong> {displayValue(scenario.deploymentType)}</p>
+          <p><strong>Deployment:</strong> {displayValue(deploymentType)}</p>
           <p>
             <strong>VIM:</strong>{" "}
             {scenario.vim
@@ -179,6 +179,7 @@ export default function PrintScenarios() {
   const [defaults, setDefaults] = useState(null);
   const [customScenarios, setCustomScenarios] = useState({});
   const [selectedIds, setSelectedIds] = useState(() => new Set());
+  const [deploymentOverrides, setDeploymentOverrides] = useState({});
   const [printFriendly, setPrintFriendly] = useState(false);
   const [measurementsOn, setMeasurementsOn] = useState(false);
   const [error, setError] = useState("");
@@ -227,6 +228,13 @@ export default function PrintScenarios() {
 
   function clearSelection() {
     setSelectedIds(new Set());
+  }
+
+  function updateDeploymentType(id, deploymentType) {
+    setDeploymentOverrides((current) => ({
+      ...current,
+      [id]: deploymentType || undefined,
+    }));
   }
 
   if (error) return <p className="print-page-error" role="alert">{error}</p>;
@@ -284,6 +292,18 @@ export default function PrintScenarios() {
             />
             <span>{scenario.title || "Untitled scenario"}</span>
             <small>{index < Object.keys(defaults).length ? "Default" : "Custom"}</small>
+            {!scenario.deploymentType && (
+              <select
+                aria-label={`Deployment type for ${scenario.title || "Untitled scenario"}`}
+                value={deploymentOverrides[id] ?? ""}
+                onChange={(event) => updateDeploymentType(id, event.target.value)}
+              >
+                <option value="">Add deployment type</option>
+                <option value="baseline">Baseline</option>
+                <option value="cornerEdge">Corner Edge</option>
+                <option value="cornerSquare">Corner Square</option>
+              </select>
+            )}
           </label>
         ))}
       </fieldset>
@@ -299,6 +319,7 @@ export default function PrintScenarios() {
               scenario={scenario}
               printFriendly={printFriendly}
               measurementsOn={measurementsOn}
+              deploymentType={deploymentOverrides[id] ?? scenario.deploymentType}
             />
           ))
         )}
