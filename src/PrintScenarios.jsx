@@ -98,7 +98,7 @@ function ScenarioCard({ scenario, id, printFriendly, measurementsOn, deploymentT
             >
               <img
                 className={`marker objective ${marker.alignment}`}
-                src={`${objectiveBase}/${marker.alignment}-${marker.size}.svg`}
+                src={`${objectiveBase}/${marker.size}-${marker.alignment}.svg`}
                 alt=""
               />
               {measurementsOn && (
@@ -116,7 +116,7 @@ function ScenarioCard({ scenario, id, printFriendly, measurementsOn, deploymentT
             >
               <img
                 className={`marker zone ${marker.alignment}`}
-                src={`${zoneBase}/${marker.alignment}-${marker.size}.svg`}
+                src={`${zoneBase}/${marker.size}-${marker.alignment}.svg`}
                 alt=""
               />
               {measurementsOn && (

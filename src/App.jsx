@@ -683,7 +683,7 @@ export default function App() {
       className="marker objective"
       src={`/images/objectives/${marker.size}-${marker.alignment}.svg`}
       alt=""
-      style={markerStyle(marker, marker.size / MM_PER_INCH, true)}
+      style={markerStyle(marker, 50 / MM_PER_INCH, true)}
       />
     ))}
 
