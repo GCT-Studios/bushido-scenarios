@@ -123,7 +123,7 @@ function ScenarioCard({ scenario, id, printFriendly, measurementsOn, deploymentT
                 src={`/images/zones/${marker.size}-${marker.alignment}.svg`}
                 alt=""
                 style={{
-                  ...markerStyle(marker, marker.size / MM_PER_INCH, true),
+                  ...markerStyle(marker, marker.size),
                   "--marker-src": `url("/images/zones/${marker.size}-${marker.alignment}.svg")`,
                 }}
               />
