@@ -1,6 +1,6 @@
 export const BOARD_SIZE = 24;
 export const MM_PER_INCH = 25.4;
-export const ALIGNMENTS = ["friendly", "neutral", "enemy"];
+export const ALIGNMENTS = ["player1", "neutral", "player2"];
 
 export function clone(value) {
     return structuredClone(value);
