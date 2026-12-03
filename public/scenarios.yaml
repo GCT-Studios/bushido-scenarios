@@ -4,32 +4,32 @@ depletion:
     - xy:
         - 6
         - 12
-      size: 50
+      size: any
       alignment: neutral
     - xy:
         - 8
         - 6
-      size: 50
+      size: any
       alignment: player2
     - xy:
         - 16
         - 6
-      size: 50
+      size: any
       alignment: player2
     - xy:
         - 18
         - 12
-      size: 50
+      size: any
       alignment: neutral
     - xy:
         - 16
         - 18
-      size: 50
+      size: any
       alignment: player1
     - xy:
         - 8
         - 18
-      size: 50
+      size: any
       alignment: player1
   vim: false
   length:
@@ -122,32 +122,32 @@ shin keii:
     - xy:
         - 6
         - 12
-      size: 50
+      size: any
       alignment: neutral
     - xy:
         - 8
         - 6
-      size: 50
+      size: any
       alignment: player2
     - xy:
         - 16
         - 6
-      size: 50
+      size: any
       alignment: player2
     - xy:
         - 18
         - 12
-      size: 50
+      size: any
       alignment: neutral
     - xy:
         - 16
         - 18
-      size: 50
+      size: any
       alignment: player1
     - xy:
         - 8
         - 18
-      size: 50
+      size: any
       alignment: player1
   vim: false
   length:
@@ -295,32 +295,32 @@ muzukashi:
     - xy:
         - 6
         - 12
-      size: 50
+      size: any
       alignment: neutral
     - xy:
         - 8
         - 6
-      size: 50
+      size: any
       alignment: player2
     - xy:
         - 16
         - 6
-      size: 50
+      size: any
       alignment: player2
     - xy:
         - 18
         - 12
-      size: 50
+      size: any
       alignment: neutral
     - xy:
         - 16
         - 18
-      size: 50
+      size: any
       alignment: player1
     - xy:
         - 8
         - 18
-      size: 50
+      size: any
       alignment: player1
   vim: true
   length:
@@ -346,32 +346,32 @@ ninki:
     - xy:
         - 6
         - 12
-      size: 50
+      size: any
       alignment: neutral
     - xy:
         - 8
         - 6
-      size: 50
+      size: any
       alignment: player2
     - xy:
         - 16
         - 6
-      size: 50
+      size: any
       alignment: player2
     - xy:
         - 18
         - 12
-      size: 50
+      size: any
       alignment: neutral
     - xy:
         - 16
         - 18
-      size: 50
+      size: any
       alignment: player1
     - xy:
         - 8
         - 18
-      size: 50
+      size: any
       alignment: player1
   vim: false
   length:

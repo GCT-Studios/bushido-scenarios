@@ -1,15 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { parse } from "yaml";
-import { MM_PER_INCH, markerStyle, parseSavedCustomScenarios } from "./scenarioFunctions";
+import { MM_PER_INCH, markerStyle, parseSavedCustomScenarios } from "./common";
 import "./PrintScenarios.css";
-
-const markerColors = {
-  neutral: "#DCCB76",
-  player1: "#FFFFFF",
-  player2: "#000000",
-  player3: "#8A00FF",
-  player4: "#00FF39",
-};
 
 function displayValue(value) {
   if (!value) return "Unspecified";
@@ -53,6 +45,14 @@ function ScenarioCard({ scenario, id, printFriendly, measurementsOn, deploymentT
   const interactions = scenario.interactions ?? [];
   const objectives = scenario.objectives ?? [];
   const zones = scenario.zones ?? [];
+
+  const objectiveBase = printFriendly
+    ? `/images/objectives/print-friendly`
+    : `/images/objectives`;
+
+  const zoneBase = printFriendly
+  ? `/images/zones/print-friendly`
+  : `/images/zones`;
 
   return (
     <article className="print-scenario">
@@ -98,12 +98,13 @@ function ScenarioCard({ scenario, id, printFriendly, measurementsOn, deploymentT
             >
               <img
                 className={`marker objective ${marker.alignment}`}
-                src={`/images/objectives/${marker.size}-${marker.alignment}.svg`}
+                src={`${objectiveBase}/${marker.size}-${marker.alignment}.svg`}
                 alt=""
-                style={{
-                  ...markerStyle(marker, marker.size / MM_PER_INCH, true),
-                  "--marker-src": `url("/images/objectives/${marker.size}-${marker.alignment}.svg")`,
-                }}
+                style={markerStyle(
+                  marker,
+                  marker.size / MM_PER_INCH,
+                  true,
+                )}
               />
               {measurementsOn && (
                 <span className="marker-measurement">
@@ -120,12 +121,9 @@ function ScenarioCard({ scenario, id, printFriendly, measurementsOn, deploymentT
             >
               <img
                 className={`marker zone ${marker.alignment}`}
-                src={`/images/zones/${marker.size}-${marker.alignment}.svg`}
+                src={`${zoneBase}/${marker.size}-${marker.alignment}.svg`}
                 alt=""
-                style={{
-                  ...markerStyle(marker, marker.size),
-                  "--marker-src": `url("/images/zones/${marker.size}-${marker.alignment}.svg")`,
-                }}
+                style={markerStyle(marker, marker.size)}
               />
               {measurementsOn && (
                 <span className="marker-measurement">
