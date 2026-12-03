@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { parse } from "yaml";
 import { MM_PER_INCH, markerStyle, parseSavedCustomScenarios } from "./common";
+import { loadScenarioFiles } from "./scenarios";
 import "./PrintScenarios.css";
 
 function displayValue(value) {
@@ -51,8 +51,8 @@ function ScenarioCard({ scenario, id, printFriendly, measurementsOn, deploymentT
     : `/images/objectives`;
 
   const zoneBase = printFriendly
-  ? `/images/zones/print-friendly`
-  : `/images/zones`;
+    ? `/images/zones/print-friendly`
+    : `/images/zones`;
 
   return (
     <article className="print-scenario">
@@ -185,6 +185,7 @@ function ScenarioCard({ scenario, id, printFriendly, measurementsOn, deploymentT
 
 export default function PrintScenarios() {
   const [defaults, setDefaults] = useState(null);
+  const [scenarioGroups, setScenarioGroups] = useState({});
   const [customScenarios, setCustomScenarios] = useState({});
   const [selectedIds, setSelectedIds] = useState(() => new Set());
   const [deploymentOverrides, setDeploymentOverrides] = useState({});
@@ -193,19 +194,10 @@ export default function PrintScenarios() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("/tournament-pack.yaml")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`Could not load tournament-pack.yaml (${response.status})`);
-        }
-        return response.text();
-      })
-      .then((text) => {
-        const parsed = parse(text);
-        if (!parsed || typeof parsed !== "object") {
-          throw new Error("tournament-pack.yaml contains no scenario data");
-        }
-        setDefaults(parsed);
+    loadScenarioFiles()
+      .then(({ scenarios, scenarioGroups: loadedGroups }) => {
+        setDefaults(scenarios);
+        setScenarioGroups(loadedGroups);
         setCustomScenarios(parseSavedCustomScenarios());
       })
       .catch((loadError) => setError(loadError.message));
@@ -288,31 +280,66 @@ export default function PrintScenarios() {
 
       <fieldset className="print-selection-panel">
         <legend>Choose scenarios</legend>
-        {allScenarios.map(([id, scenario]) => (
-          <label className="print-scenario-option" key={id}>
-            <input
-              type="checkbox"
-              checked={selectedIds.has(id)}
-              onChange={() => toggleScenario(id)}
-            />
-            <span className="print-scenario-title">{scenario.title || "Untitled scenario"}</span>
-            {!scenario.deploymentType && (
-              <select
-                className="deployment-type-select"
-                aria-label={`Deployment type for ${scenario.title || "Untitled scenario"}`}
-                value={deploymentOverrides[id] ?? ""}
-                onClick={(event) => event.stopPropagation()}
-                onChange={(event) => updateDeploymentType(id, event.target.value)}
-              >
-                <option value="">Add deployment type</option>
-                <option value="baseline">Baseline</option>
-                <option value="cornerEdge">Corner Edge</option>
-                <option value="cornerSquare">Corner Square</option>
-              </select>
-            )}
-            <small>{Object.hasOwn(defaults, id) ? "Default" : "Custom"}</small>
-          </label>
+        {Object.entries(scenarioGroups).map(([filename, entries]) => (
+          <section className="print-scenario-group" key={filename}>
+            <h2>{filename}</h2>
+            {entries.map(([id, scenario]) => (
+              <label className="print-scenario-option" key={id}>
+                <input
+                  type="checkbox"
+                  checked={selectedIds.has(id)}
+                  onChange={() => toggleScenario(id)}
+                />
+                <span className="print-scenario-title">{scenario.title || "Untitled scenario"}</span>
+                {!scenario.deploymentType && (
+                  <select
+                    className="deployment-type-select"
+                    aria-label={`Deployment type for ${scenario.title || "Untitled scenario"}`}
+                    value={deploymentOverrides[id] ?? ""}
+                    onClick={(event) => event.stopPropagation()}
+                    onChange={(event) => updateDeploymentType(id, event.target.value)}
+                  >
+                    <option value="">Add deployment type</option>
+                    <option value="baseline">Baseline</option>
+                    <option value="cornerEdge">Corner Edge</option>
+                    <option value="cornerSquare">Corner Square</option>
+                  </select>
+                )}
+                <small>Default</small>
+              </label>
+            ))}
+          </section>
         ))}
+        {Object.keys(customScenarios).length > 0 && (
+          <section className="print-scenario-group">
+            <h2>My custom scenarios</h2>
+            {Object.entries(customScenarios).map(([id, scenario]) => (
+              <label className="print-scenario-option" key={id}>
+                <input
+                  type="checkbox"
+                  checked={selectedIds.has(id)}
+                  onChange={() => toggleScenario(id)}
+                />
+                <span className="print-scenario-title">{scenario.title || "Untitled scenario"}</span>
+                {!scenario.deploymentType && (
+                  <select
+                    className="deployment-type-select"
+                    aria-label={`Deployment type for ${scenario.title || "Untitled scenario"}`}
+                    value={deploymentOverrides[id] ?? ""}
+                    onClick={(event) => event.stopPropagation()}
+                    onChange={(event) => updateDeploymentType(id, event.target.value)}
+                  >
+                    <option value="">Add deployment type</option>
+                    <option value="baseline">Baseline</option>
+                    <option value="cornerEdge">Corner Edge</option>
+                    <option value="cornerSquare">Corner Square</option>
+                  </select>
+                )}
+                <small>Custom</small>
+              </label>
+            ))}
+          </section>
+        )}
       </fieldset>
 
       <section className="print-preview-list" aria-label="Selected scenarios preview">

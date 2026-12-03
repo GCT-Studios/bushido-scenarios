@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { parse } from "yaml";
 import {
   ALIGNMENTS,
   BOARD_SIZE,
@@ -11,10 +10,12 @@ import {
   saveCustomScenarios,
   updateListItem,
 } from "./common";
+import { loadScenarioFiles } from "./scenarios";
 import "./App.css";
 
 export default function App() {
   const [scenarios, setScenarios] = useState(null);
+  const [scenarioGroups, setScenarioGroups] = useState({});
   const [customScenarios, setCustomScenarios] = useState({});
   const [selectedId, setSelectedId] = useState("");
   const [draft, setDraft] = useState(null);
@@ -34,39 +35,24 @@ export default function App() {
   }, [customScenarios, loaded]);
 
   useEffect(() => {
-    fetch("/tournament-pack.yaml")
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`Could not load tournament-pack.yaml (${response.status})`);
-      }
-      return response.text();
-    })
-    .then((text) => {
-      const parsed = parse(text);
+    loadScenarioFiles()
+      .then(({ scenarios: loadedScenarios, scenarioGroups: loadedGroups }) => {
+        const savedCustomScenarios = parseSavedCustomScenarios();
+        const firstId = Object.keys(loadedScenarios)[0];
 
-      if (
-        !parsed ||
-        typeof parsed !== "object" ||
-        Object.keys(parsed).length === 0
-      ) {
-        throw new Error("tournament-pack.yaml contains no scenario data");
-      }
-
-      const savedCustomScenarios = parseSavedCustomScenarios();
-      const firstId = Object.keys(parsed)[0];
-
-      setScenarios(parsed);
-      setCustomScenarios(savedCustomScenarios);
-      setSelectedId(firstId);
-      setDraft(clone(parsed[firstId]));
-      setLoaded(true);
-    })
-    .catch((err) => setError(err.message));
+        setScenarios(loadedScenarios);
+        setScenarioGroups(loadedGroups);
+        setCustomScenarios(savedCustomScenarios);
+        setSelectedId(firstId);
+        setDraft(clone(loadedScenarios[firstId]));
+        setLoaded(true);
+      })
+      .catch((err) => setError(err.message));
   }, []);
 
   function updateDraft(updater) {
     const next =
-    typeof updater === "function" ? updater(draft) : { ...draft, ...updater };
+      typeof updater === "function" ? updater(draft) : { ...draft, ...updater };
 
     if (isCustomScenario) {
       setDraft(next);
@@ -177,11 +163,11 @@ export default function App() {
       ...current,
       [kind]: [
         ...(current[kind] ?? []),
-                              {
-                                xy: [12, 12],
-                                size: kind === "objectives" ? 30 : 4,
-                                alignment: "neutral",
-                              },
+        {
+          xy: [12, 12],
+          size: kind === "objectives" ? 30 : 4,
+          alignment: "neutral",
+        },
       ],
     }));
   }
@@ -207,7 +193,7 @@ export default function App() {
       ...current,
       interactions: [
         ...(current.interactions ?? []),
-                              { action: "influence", type: "simple" },
+        { action: "influence", type: "simple" },
       ],
     }));
   }
@@ -225,7 +211,7 @@ export default function App() {
     updateDraft((current) => ({
       ...current,
       vps: (current.vps ?? []).map((vp, vpIndex) =>
-      vpIndex === index ? value : vp,
+        vpIndex === index ? value : vp,
       ),
     }));
   }
@@ -251,9 +237,9 @@ export default function App() {
         if (ruleIndex !== index) return originalRule;
 
         const rule =
-        typeof originalRule === "string"
-        ? { rule: originalRule }
-        : originalRule;
+          typeof originalRule === "string"
+            ? { rule: originalRule }
+            : originalRule;
 
         return { ...rule, ...patch };
       }),
@@ -267,9 +253,9 @@ export default function App() {
         if (ruleIndex !== index) return originalRule;
 
         const rule =
-        typeof originalRule === "string"
-        ? { rule: originalRule }
-        : originalRule;
+          typeof originalRule === "string"
+            ? { rule: originalRule }
+            : originalRule;
 
         if (type === "resetSP" || type === "resetA") {
           return { rule: type, turns: rule.turns ?? [] };
@@ -320,440 +306,395 @@ export default function App() {
 
   return (
     <main className="app">
-    <h1>Scenario Composer</h1>
+      <h1>Scenario Composer</h1>
 
-    <div className="toolbar">
-    <fieldset>
-    <legend>Scenario</legend>
-    <label>
-    <select
-    value={selectedId}
-    onChange={(event) => selectScenario(event.target.value)}
-    >
-    <optgroup label="Default scenarios">
-    {Object.entries(scenarios).map(([id, scenario]) => (
-      <option key={id} value={id}>
-      {scenario.title ?? id}
-      </option>
-    ))}
-    </optgroup>
-
-    {Object.keys(customScenarios).length > 0 && (
-      <optgroup label="My custom scenarios">
-      {Object.entries(customScenarios).map(([id, scenario]) => (
-        <option key={id} value={id}>
-        {scenario.title || "Untitled scenario"}
-        </option>
-      ))}
-      </optgroup>
-    )}
-    </select>
-    </label>
-
-    <span className="scenario-buttons">
-    <button type="button" className="create-button" onClick={createCustomScenario}>
-    +
-    </button>
-
-    {isCustomScenario && (
-      <button
-      type="button"
-      className="danger-button"
-      onClick={deleteCustomScenario}
-      >
-      -
-      </button>
-    )}
-
-    {Object.keys(customScenarios).length > 0 && (
-      <button
-      type="button"
-      className="danger-button"
-      onClick={deleteAllCustomScenarios}
-      >
-      - *
-      </button>
-    )}
-    </span>
-    </fieldset>
-    </div>
-
-    <div className="workspace">
-    <section className="left-column" aria-label="Scenario settings">
-    <fieldset>
-    <legend>VIM</legend>
-    <label className="checkbox-label">
-    <input
-    type="checkbox"
-    checked={Boolean(draft.vim)}
-    onChange={(event) => updateDraft({ vim: event.target.checked })}
-    />
-    VIM
-    </label>
-    </fieldset>
-
-    {["objectives", "zones"].map((kind) => {
-      const markers = draft[kind] ?? [];
-      const isObjective = kind === "objectives";
-
-      return (
-        <fieldset key={kind}>
-        <legend>{isObjective ? "Objectives" : "Zones"}</legend>
-
-        {markers.map((marker, index) => (
-          <div className="marker-editor" key={`${kind}-${index}`}>
-          <p className="component-title">
-          {isObjective ? "Objective" : "Zone"} {index + 1}
-          <button
-          type="button"
-          className="danger-button"
-          onClick={() => removeMarker(kind, index)}
-          >
-          X
-          </button>
-          </p>
-
-          <div className="fields-2col">
+      <div className="toolbar">
+        <fieldset>
+          <legend>Scenario</legend>
           <label>
-          X {isObjective ? "centre" : "top-left"} (inches)
-          <input
-          type="number"
-          min="0"
-          max={BOARD_SIZE}
-          step="1"
-          value={marker.xy[0]}
-          onChange={(event) =>
-            updateMarkerCoordinate(
-              kind,
-              index,
-              0,
-              event.target.value,
-            )
-          }
-          />
+            <select
+              value={selectedId}
+              onChange={(event) => selectScenario(event.target.value)}
+            >
+              {Object.entries(scenarioGroups).map(([filename, entries]) => (
+                <optgroup key={filename} label={filename}>
+                  {entries.map(([id, scenario]) => (
+                    <option key={id} value={id}>
+                      {scenario.title ?? id}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+
+              {Object.keys(customScenarios).length > 0 && (
+                <optgroup label="My custom scenarios">
+                  {Object.entries(customScenarios).map(([id, scenario]) => (
+                    <option key={id} value={id}>
+                      {scenario.title || "Untitled scenario"}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+            </select>
           </label>
 
-          <label>
-          Y {isObjective ? "centre" : "top-left"} (inches)
-          <input
-          type="number"
-          min="0"
-          max={BOARD_SIZE}
-          step="1"
-          value={marker.xy[1]}
-          onChange={(event) =>
-            updateMarkerCoordinate(
-              kind,
-              index,
-              1,
-              event.target.value,
-            )
-          }
-          />
-          </label>
-          </div>
+          <span className="scenario-buttons">
+            <button type="button" className="create-button" onClick={createCustomScenario}>
+              +
+            </button>
 
-          <div className="fields-2col">
-          <select
-          value={marker.size}
-          onChange={(event) =>
-            updateMarker(kind, index, {
-              size: Number(event.target.value),
-            })
-          }
-          >
-          {isObjective ? (
-            <>
-            <option value="30">30 mm</option>
-            <option value="50">50 mm</option>
-            </>
-          ) : (
-            <>
-            <option value="4">4 inches</option>
-            <option value="8">8 inches</option>
-            </>
-          )}
-          </select>
+            {isCustomScenario && (
+              <button
+                type="button"
+                className="danger-button"
+                onClick={deleteCustomScenario}
+              >
+                -
+              </button>
+            )}
 
-          <select
-          value={marker.alignment}
-          onChange={(event) =>
-            updateMarker(kind, index, {
-              alignment: event.target.value,
-            })
-          }
-          >
-          {ALIGNMENTS.map((alignment) => (
-            <option key={alignment} value={alignment}>
-            {alignment}
-            </option>
-          ))}
-          </select>
-          </div>
-          </div>
-        ))}
-
-        <button type="button" className="create-button" onClick={() => addMarker(kind)}>
-        +
-        </button>
+            {Object.keys(customScenarios).length > 0 && (
+              <button
+                type="button"
+                className="danger-button"
+                onClick={deleteAllCustomScenarios}
+              >
+                - *
+              </button>
+            )}
+          </span>
         </fieldset>
-      );
-    })}
-
-    <fieldset>
-    <legend>Interactions</legend>
-
-    {(draft.interactions ?? []).map((interaction, index) => (
-      <div className="list-editor" key={`interaction-${index}`}>
-      <p className="component-title">
-      Interaction {index + 1}
-      <button
-      type="button"
-      className="secondary-button danger-button"
-      onClick={() => removeInteraction(index)}
-      >
-      X
-      </button>
-      </p>
-
-      <div className="fields-2col">
-      <select
-      value={interaction.action ?? ""}
-      onChange={(event) =>
-        updateInteraction(index, {
-          action: event.target.value,
-        })
-      }
-      >
-      <option value="">Select an action</option>
-      <option value="prayer">Prayer</option>
-      <option value="influence">Influence</option>
-      </select>
-      <select
-      value={interaction.type ?? ""}
-      onChange={(event) =>
-        updateInteraction(index, {
-          type: event.target.value,
-        })
-      }
-      >
-      <option value="">Select a type</option>
-      <option value="simple">Simple</option>
-      <option value="complex">Complex</option>
-      </select>
       </div>
 
-      <label>
-      Quantity (optional)
-      <select
-      value={interaction.quantity ?? ""}
-      onChange={(event) =>
-        updateInteraction(index, {
-          quantity: event.target.value
-          ? Number(event.target.value)
-          : undefined,
-        })
-      }
-      >
-      <option value="">None</option>
-      <option value="5">5</option>
-      <option value="6">6</option>
-      </select>
-      </label>
+      <div className="workspace">
+        <section className="left-column" aria-label="Scenario settings">
+          <fieldset>
+            <legend>VIM</legend>
+            <label className="checkbox-label">
+              <input
+                type="checkbox"
+                checked={Boolean(draft.vim)}
+                onChange={(event) => updateDraft({ vim: event.target.checked })}
+              />
+              VIM
+            </label>
+          </fieldset>
+
+          {["objectives", "zones"].map((kind) => {
+            const markers = draft[kind] ?? [];
+            const isObjective = kind === "objectives";
+
+            return (
+              <fieldset key={kind}>
+                <legend>{isObjective ? "Objectives" : "Zones"}</legend>
+
+                {markers.map((marker, index) => (
+                  <div className="marker-editor" key={`${kind}-${index}`}>
+                    <p className="component-title">
+                      {isObjective ? "Objective" : "Zone"} {index + 1}
+                      <button
+                        type="button"
+                        className="danger-button"
+                        onClick={() => removeMarker(kind, index)}
+                      >
+                        X
+                      </button>
+                    </p>
+
+                    <div className="fields-2col">
+                      <label>
+                        X {isObjective ? "centre" : "top-left"} (inches)
+                        <input
+                          type="number"
+                          min="0"
+                          max={BOARD_SIZE}
+                          step="1"
+                          value={marker.xy[0]}
+                          onChange={(event) =>
+                            updateMarkerCoordinate(kind, index, 0, event.target.value)
+                          }
+                        />
+                      </label>
+
+                      <label>
+                        Y {isObjective ? "centre" : "top-left"} (inches)
+                        <input
+                          type="number"
+                          min="0"
+                          max={BOARD_SIZE}
+                          step="1"
+                          value={marker.xy[1]}
+                          onChange={(event) =>
+                            updateMarkerCoordinate(kind, index, 1, event.target.value)
+                          }
+                        />
+                      </label>
+                    </div>
+
+                    <div className="fields-2col">
+                      <select
+                        value={marker.size}
+                        onChange={(event) =>
+                          updateMarker(kind, index, { size: Number(event.target.value) })
+                        }
+                      >
+                        {isObjective ? (
+                          <>
+                            <option value="30">30 mm</option>
+                            <option value="50">50 mm</option>
+                          </>
+                        ) : (
+                          <>
+                            <option value="4">4 inches</option>
+                            <option value="8">8 inches</option>
+                          </>
+                        )}
+                      </select>
+
+                      <select
+                        value={marker.alignment}
+                        onChange={(event) =>
+                          updateMarker(kind, index, { alignment: event.target.value })
+                        }
+                      >
+                        {ALIGNMENTS.map((alignment) => (
+                          <option key={alignment} value={alignment}>
+                            {alignment}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                ))}
+
+                <button type="button" className="create-button" onClick={() => addMarker(kind)}>
+                  +
+                </button>
+              </fieldset>
+            );
+          })}
+
+          <fieldset>
+            <legend>Interactions</legend>
+
+            {(draft.interactions ?? []).map((interaction, index) => (
+              <div className="list-editor" key={`interaction-${index}`}>
+                <p className="component-title">
+                  Interaction {index + 1}
+                  <button
+                    type="button"
+                    className="secondary-button danger-button"
+                    onClick={() => removeInteraction(index)}
+                  >
+                    X
+                  </button>
+                </p>
+
+                <div className="fields-2col">
+                  <select
+                    value={interaction.action ?? ""}
+                    onChange={(event) => updateInteraction(index, { action: event.target.value })}
+                  >
+                    <option value="">Select an action</option>
+                    <option value="prayer">Prayer</option>
+                    <option value="influence">Influence</option>
+                  </select>
+                  <select
+                    value={interaction.type ?? ""}
+                    onChange={(event) => updateInteraction(index, { type: event.target.value })}
+                  >
+                    <option value="">Select a type</option>
+                    <option value="simple">Simple</option>
+                    <option value="complex">Complex</option>
+                  </select>
+                </div>
+
+                <label>
+                  Quantity (optional)
+                  <select
+                    value={interaction.quantity ?? ""}
+                    onChange={(event) =>
+                      updateInteraction(index, {
+                        quantity: event.target.value ? Number(event.target.value) : undefined,
+                      })
+                    }
+                  >
+                    <option value="">None</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                  </select>
+                </label>
+              </div>
+            ))}
+
+            <button type="button" className="create-button" onClick={addInteraction}>
+              +
+            </button>
+          </fieldset>
+
+          <fieldset>
+            <legend>Rules</legend>
+
+            {(draft.rules ?? []).map((originalRule, index) => {
+              const rule =
+                typeof originalRule === "string" ? { rule: originalRule } : originalRule;
+
+              return (
+                <div className="list-editor" key={`rule-${index}`}>
+                  <p className="component-title">
+                    Rule {index + 1}
+                    <button
+                      type="button"
+                      className="secondary-button danger-button"
+                      onClick={() => removeRule(index)}
+                    >
+                      X
+                    </button>
+                  </p>
+
+                  <label>
+                    <select
+                      value={rule.rule ?? ""}
+                      onChange={(event) => changeRuleType(index, event.target.value)}
+                    >
+                      <option value="decreasing">Decreasing</option>
+                      <option value="resetSP">Reset SP</option>
+                      <option value="resetA">Reset A</option>
+                      <option value="special">Special</option>
+                    </select>
+                  </label>
+
+                  {(rule.rule === "resetSP" || rule.rule === "resetA") && (
+                    <label>
+                      Turns (comma-separated)
+                      <input
+                        value={(rule.turns ?? []).join(", ")}
+                        onChange={(event) => {
+                          const turns = event.target.value
+                            .split(",")
+                            .map((turn) => turn.trim())
+                            .filter(Boolean)
+                            .map(Number)
+                            .filter(Number.isFinite);
+
+                          updateRule(index, { turns });
+                        }}
+                      />
+                    </label>
+                  )}
+
+                  {rule.rule === "special" && (
+                    <>
+                      <label>
+                        Description
+                        <textarea
+                          rows="2"
+                          value={rule.description ?? ""}
+                          onChange={(event) => updateRule(index, { description: event.target.value })}
+                        />
+                      </label>
+
+                      <label>
+                        Value
+                        <input
+                          value={rule.value ?? ""}
+                          onChange={(event) => updateRule(index, { value: event.target.value })}
+                        />
+                      </label>
+                    </>
+                  )}
+                </div>
+              );
+            })}
+
+            <button type="button" className="create-button" onClick={addRule}>
+              +
+            </button>
+          </fieldset>
+        </section>
+
+        <section className="right-column" aria-label="Scenario preview">
+          <fieldset>
+            <legend>Preview</legend>
+            <input
+              type="text"
+              value={draft.title ?? ""}
+              placeholder={selectedId}
+              onChange={(event) => updateDraft({ title: event.target.value })}
+            />
+
+            <div className="preview" role="img" aria-label={`${title} scenario preview`}>
+              {(draft.objectives ?? []).map((marker, index) => (
+                <img
+                  key={`objective-${index}`}
+                  className="marker objective"
+                  src={`/images/objectives/${marker.size}-${marker.alignment}.svg`}
+                  alt=""
+                  style={markerStyle(marker, 50 / MM_PER_INCH, true)}
+                />
+              ))}
+
+              {(draft.zones ?? []).map((marker, index) => (
+                <img
+                  key={`zone-${index}`}
+                  className="marker zone"
+                  src={`/images/zones/${marker.size}-${marker.alignment}.svg`}
+                  alt=""
+                  style={markerStyle(marker, marker.size)}
+                />
+              ))}
+            </div>
+          </fieldset>
+
+          {draft.length && (
+            <fieldset>
+              <legend>Game Length</legend>
+
+              <div className="fields-2col">
+                <select
+                  value={draft.length.mode}
+                  onChange={(event) => updateLength("mode", event.target.value)}
+                >
+                  <option value="fixed">Fixed</option>
+                  <option value="variable">Variable</option>
+                </select>
+
+                <input
+                  type="number"
+                  min="1"
+                  value={draft.length.turns}
+                  onChange={(event) => updateLength("turns", event.target.value)}
+                />
+              </div>
+            </fieldset>
+          )}
+
+          <fieldset>
+            <legend>Victory Points</legend>
+
+            {(draft.vps ?? []).map((vp, index) => (
+              <div className="list-editor" key={`vp-${index}`}>
+                <p className="component-title">
+                  VP {index + 1}
+                  <button
+                    type="button"
+                    className="secondary-button danger-button"
+                    onClick={() => removeVp(index)}
+                  >
+                    X
+                  </button>
+                </p>
+
+                <textarea rows="2" value={vp} onChange={(event) => updateVp(index, event.target.value)} />
+              </div>
+            ))}
+
+            <button type="button" className="create-button" onClick={addVp}>
+              +
+            </button>
+          </fieldset>
+        </section>
       </div>
-    ))}
-
-    <button type="button" className="create-button" onClick={addInteraction}>
-    +
-    </button>
-    </fieldset>
-
-    <fieldset>
-    <legend>Rules</legend>
-
-    {(draft.rules ?? []).map((originalRule, index) => {
-      const rule =
-      typeof originalRule === "string"
-      ? { rule: originalRule }
-      : originalRule;
-
-      return (
-        <div className="list-editor" key={`rule-${index}`}>
-        <p className="component-title">
-        Rule {index + 1}
-        <button
-        type="button"
-        className="secondary-button danger-button"
-        onClick={() => removeRule(index)}
-        >
-        X
-        </button>
-        </p>
-
-        <label>
-        <select
-        value={rule.rule ?? ""}
-        onChange={(event) =>
-          changeRuleType(index, event.target.value)
-        }
-        >
-        <option value="decreasing">Decreasing</option>
-        <option value="resetSP">Reset SP</option>
-        <option value="resetA">Reset A</option>
-        <option value="special">Special</option>
-        </select>
-        </label>
-
-        {(rule.rule === "resetSP" || rule.rule === "resetA") && (
-          <label>
-          Turns (comma-separated)
-          <input
-          value={(rule.turns ?? []).join(", ")}
-          onChange={(event) => {
-            const turns = event.target.value
-            .split(",")
-            .map((turn) => turn.trim())
-            .filter(Boolean)
-            .map(Number)
-            .filter(Number.isFinite);
-
-            updateRule(index, { turns });
-          }}
-          />
-          </label>
-        )}
-
-        {rule.rule === "special" && (
-          <>
-          <label>
-          Description
-          <textarea
-          rows="2"
-          value={rule.description ?? ""}
-          onChange={(event) =>
-            updateRule(index, {
-              description: event.target.value,
-            })
-          }
-          />
-          </label>
-
-          <label>
-          Value
-          <input
-          value={rule.value ?? ""}
-          onChange={(event) =>
-            updateRule(index, {
-              value: event.target.value,
-            })
-          }
-          />
-          </label>
-          </>
-        )}
-        </div>
-      );
-    })}
-
-    <button type="button" className="create-button" onClick={addRule}>
-    +
-    </button>
-    </fieldset>
-    </section>
-
-    <section className="right-column" aria-label="Scenario preview">
-    <fieldset>
-    <legend>Preview</legend>
-    <input
-    type="text"
-    value={draft.title ?? ""}
-    placeholder={selectedId}
-    onChange={(event) => updateDraft({ title: event.target.value })}
-    />
-
-
-    <div
-    className="preview"
-    role="img"
-    aria-label={`${title} scenario preview`}
-    >
-    {(draft.objectives ?? []).map((marker, index) => (
-      <img
-      key={`objective-${index}`}
-      className="marker objective"
-      src={`/images/objectives/${marker.size}-${marker.alignment}.svg`}
-      alt=""
-      style={markerStyle(marker, 50 / MM_PER_INCH, true)}
-      />
-    ))}
-
-    {(draft.zones ?? []).map((marker, index) => (
-      <img
-      key={`zone-${index}`}
-      className="marker zone"
-      src={`/images/zones/${marker.size}-${marker.alignment}.svg`}
-      alt=""
-      style={markerStyle(marker, marker.size)}
-      />
-    ))}
-    </div>
-    </fieldset>
-
-    {draft.length && (
-      <fieldset>
-      <legend>Game Length</legend>
-
-      <div className="fields-2col">
-      <select
-      value={draft.length.mode}
-      onChange={(event) => updateLength("mode", event.target.value)}
-      >
-      <option value="fixed">Fixed</option>
-      <option value="variable">Variable</option>
-      </select>
-
-      <input
-      type="number"
-      min="1"
-      value={draft.length.turns}
-      onChange={(event) =>
-        updateLength("turns", event.target.value)
-      }
-      />
-      </div>
-      </fieldset>
-    )}
-
-    <fieldset>
-    <legend>Victory Points</legend>
-
-    {(draft.vps ?? []).map((vp, index) => (
-      <div className="list-editor" key={`vp-${index}`}>
-      <p className="component-title">
-      VP {index + 1}
-      <button
-      type="button"
-      className="secondary-button danger-button"
-      onClick={() => removeVp(index)}
-      >
-      X
-      </button>
-      </p>
-
-      <textarea
-      rows="2"
-      value={vp}
-      onChange={(event) => updateVp(index, event.target.value)}
-      />
-      </div>
-    ))}
-
-    <button type="button" className="create-button" onClick={addVp}>
-    +
-    </button>
-    </fieldset>
-    </section>
-    </div>
     </main>
   );
 }
