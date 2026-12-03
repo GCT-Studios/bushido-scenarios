@@ -43,6 +43,6 @@ depletion:
     - rule: custom2
       description: Purple can only Pray at the black objective.
     - rule: custom3
-    description: Black can only Pray at the green objective.
+      description: Black can only Pray at the green objective.
     - rule: custom4
       description: Green can only Pray at the white objective.
