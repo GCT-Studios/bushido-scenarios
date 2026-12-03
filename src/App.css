@@ -82,6 +82,7 @@ label {
 
 .toolbar {
   width: 100%
+  margin-bottom: 1rem;
 }
 
 .toolbar > fieldset {
@@ -89,6 +90,11 @@ label {
   max-width: 100%;
   min-width: 0;
   display: flex;
+  margin-bottom: 1rem;
+}
+
+.toolbar label {
+  width: min(100%, 20rem);
 }
 
 .scenario-buttons {
@@ -97,8 +103,8 @@ label {
   grid-column-gap: 0.9rem;
 }
 
-.toolbar label {
-  width: min(100%, 20rem);
+.scenario-buttons button {
+  width: 3rem;
 }
 
 .workspace {
@@ -116,6 +122,7 @@ label {
 .right-column {
   position: sticky;
   top: 1rem;
+  display: grid;
   gap: 1rem;
 }
 

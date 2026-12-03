@@ -10,6 +10,7 @@ import {
   parseSavedCustomScenarios,
   saveCustomScenarios,
   updateListItem,
+  sentenceCase,
 } from "./scenarioFunctions";
 import "./App.css";
 
@@ -66,7 +67,9 @@ export default function App() {
 
   function updateDraft(updater) {
     const next =
-    typeof updater === "function" ? updater(draft) : { ...draft, ...updater };
+    typeof updater === "function"
+    ? updater(draft)
+    : { ...draft, ...updater };
 
     if (isCustomScenario) {
       setDraft(next);
@@ -78,11 +81,21 @@ export default function App() {
     }
 
     const id = `custom-${crypto.randomUUID()}`;
-    setDraft(next);
+    const sourceTitle =
+    scenarios[selectedId]?.title ??
+    draft.title ??
+    selectedId;
+
+    const custom = {
+      ...next,
+      title: makeUniqueCustomTitle(sourceTitle),
+    };
+
+    setDraft(custom);
     setSelectedId(id);
     setCustomScenarios((current) => ({
       ...current,
-      [id]: next,
+      [id]: custom,
     }));
   }
 
@@ -95,10 +108,31 @@ export default function App() {
     setDraft(clone(scenario));
   }
 
+  function makeUniqueCustomTitle(title) {
+    const baseTitle = title || "Untitled";
+    const existingTitles = new Set(
+      Object.values(customScenarios).map((scenario) =>
+      (scenario.title ?? "").trim().toLowerCase(),
+      ),
+    );
+
+    const firstChoice = `${baseTitle} (edit)`;
+    if (!existingTitles.has(firstChoice.toLowerCase())) {
+      return firstChoice;
+    }
+
+    let number = 2;
+    while (existingTitles.has(`${baseTitle} (edit ${number})`.toLowerCase())) {
+      number += 1;
+    }
+
+    return `${baseTitle} (edit ${number})`;
+  }
+
   function deleteCustomScenario() {
     if (!isCustomScenario) return;
 
-    if (!window.confirm(`Delete "${draft.title || "Untitled scenario"}"?`)) {
+    if (!window.confirm(`Delete "${draft.title || "Untitled"}"?`)) {
       return;
     }
 
@@ -140,6 +174,16 @@ export default function App() {
 
     setSelectedId(id);
     setDraft(clone(scenario));
+  }
+
+  function updateVim(enabled) {
+    updateDraft((current) => ({
+      ...current,
+      vim: enabled,
+      ...(enabled && !current.vimType
+      ? { vimType: "open" }
+      : {}),
+    }));
   }
 
   function updateLength(field, value) {
@@ -380,16 +424,57 @@ export default function App() {
 
     <div className="workspace">
     <section className="left-column" aria-label="Scenario settings">
+
+    <fieldset>
+    <legend>Name</legend>
+    <input
+    type="text"
+    value={draft.title ?? ""}
+    placeholder={selectedId}
+    onChange={(event) => updateDraft({ title: event.target.value })}
+    />
+    </fieldset>
+
+    <fieldset>
+    <legend>Deployment</legend>
+    <select
+    value={draft.deploymentType ?? ""}
+    onChange={(event) =>
+      updateDraft({deploymentType: event.target.value || undefined})
+    }
+    >
+    <option value="">unspecified</option>
+    <option value="baseline">Baseline</option>
+    <option value="cornerEdge">Corner Edge</option>
+    <option value="cornerSquare">Corner Square</option>
+    </select>
+    </fieldset>
+
     <fieldset>
     <legend>VIM</legend>
+    <div className="fields-2col">
     <label className="checkbox-label">
     <input
     type="checkbox"
     checked={Boolean(draft.vim)}
-    onChange={(event) => updateDraft({ vim: event.target.checked })}
+    onChange={(event) => updateVim(event.target.checked)}
     />
     VIM
     </label>
+    {draft.vim && (
+      <select
+      value={draft.vimType ?? ""}
+      onChange={(event) =>
+        updateDraft({ vimType: event.target.value || undefined})
+      }
+      >
+      <option value="">unspecified</option>
+      <option value="open">Open</option>
+      <option value="hidden">Hidden</option>
+      <option value="nominated">Nominated</option>
+      </select>
+    )}
+    </div>
     </fieldset>
 
     {["objectives", "zones"].map((kind) => {
@@ -485,7 +570,7 @@ export default function App() {
           >
           {ALIGNMENTS.map((alignment) => (
             <option key={alignment} value={alignment}>
-            {alignment}
+            {sentenceCase(alignment)}
             </option>
           ))}
           </select>
@@ -664,13 +749,6 @@ export default function App() {
     <section className="right-column" aria-label="Scenario preview">
     <fieldset>
     <legend>Preview</legend>
-    <input
-    type="text"
-    value={draft.title ?? ""}
-    placeholder={selectedId}
-    onChange={(event) => updateDraft({ title: event.target.value })}
-    />
-
 
     <div
     className="preview"
