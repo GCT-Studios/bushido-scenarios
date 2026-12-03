@@ -10,7 +10,7 @@ import {
   parseSavedCustomScenarios,
   saveCustomScenarios,
   updateListItem,
-} from "./scenarioFunctions";
+} from "./common";
 import "./App.css";
 
 export default function App() {
