@@ -1,14 +1,15 @@
 import { parse } from "yaml";
 
 export async function loadScenarioFiles() {
-  const manifestResponse = await fetch("/scenarios/manifest.json");
+  const manifestResponse = await fetch("/scenarios/manifest.yaml");
   if (!manifestResponse.ok) {
-    throw new Error(`Could not load scenarios/manifest.json (${manifestResponse.status})`);
+    throw new Error(`Could not load scenarios/manifest.yaml (${manifestResponse.status})`);
   }
 
-  const filenames = await manifestResponse.json();
+  const manifest = parse(await manifestResponse.text());
+  const filenames = Array.isArray(manifest) ? manifest : manifest?.files;
   if (!Array.isArray(filenames) || filenames.length === 0) {
-    throw new Error("scenarios/manifest.json contains no scenario files");
+    throw new Error("scenarios/manifest.yaml contains no scenario files");
   }
 
   const scenarioGroups = {};
