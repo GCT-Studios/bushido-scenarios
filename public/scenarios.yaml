@@ -283,7 +283,7 @@ ichi no riten:
     - player with most Scenario Points in the End Phase of Turn 3.
     - player with most Scenario Points in the End Phase of Turn 5.
     - >-
-      player whose vim is closest to the Opponent’s Table Edge in the End Phase
+      player whose VIM is closest to the Opponent’s Table Edge in the End Phase
       of the Last Turn.
   rules:
     - rule: resetSP
@@ -336,7 +336,7 @@ muzukashi:
     - player with most player1 Scenario Objectives in the End Phase of Turn 3.
     - player with most Scenario Points in the End Phase of Turn 5.
     - >-
-      player whose vim is closest to a Scenario Objective in the End Phase of
+      player whose VIM is closest to a Scenario Objective in the End Phase of
       the Last Turn.
   rules:
     - rule: decreasing
