@@ -94,7 +94,7 @@ function ScenarioCard({ scenario, id, printFriendly, measurementsOn, deploymentT
                 alt=""
               />
               {measurementsOn && (
-                <span class="marker-measurement">
+                <span className="marker-measurement">
                   O{index + 1}: {marker.xy[0]}, {marker.xy[1]} in
                 </span>
               )}
@@ -302,7 +302,7 @@ export default function PrintScenarios() {
                 <option value="cornerSquare">Corner Square</option>
               </select>
             )}
-            <small>{index < Object.keys(defaults).length ? "Default" : "Custom"}</small>
+            <small>{Object.hasOwn(defaults, id) ? "Default" : "Custom"}</small>
           </label>
         ))}
       </fieldset>
