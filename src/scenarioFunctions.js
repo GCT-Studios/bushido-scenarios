@@ -2,10 +2,6 @@ export const BOARD_SIZE = 24;
 export const MM_PER_INCH = 25.4;
 export const ALIGNMENTS = ["friendly", "neutral", "enemy"];
 
-export function sentenceCase(value = "") {
-    return value.charAt(0).toUpperCase() + value.slice(1).toLowerCase();
-}
-
 export function clone(value) {
     return structuredClone(value);
 }
@@ -28,7 +24,7 @@ export function markerStyle(position, sizeInches, centered = false) {
 
 export function createEmptyScenario() {
     return {
-        title: "Untitled",
+        title: "Untitled scenario",
         objectives: [],
         zones: [],
         vim: false,
