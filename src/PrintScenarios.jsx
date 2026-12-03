@@ -94,7 +94,7 @@ function ScenarioCard({ scenario, id, printFriendly, measurementsOn, deploymentT
                 alt=""
               />
               {measurementsOn && (
-                <span className="marker-measurement">
+                <span class="marker-measurement">
                   O{index + 1}: {marker.xy[0]}, {marker.xy[1]} in
                 </span>
               )}
@@ -205,10 +205,7 @@ export default function PrintScenarios() {
 
   const allScenarios = useMemo(() => {
     if (!defaults) return [];
-    return [
-      ...Object.entries(defaults),
-      ...Object.entries(customScenarios),
-    ];
+    return [...Object.entries(defaults), ...Object.entries(customScenarios)];
   }, [defaults, customScenarios]);
 
   const selectedScenarios = allScenarios.filter(([id]) => selectedIds.has(id));
@@ -283,19 +280,21 @@ export default function PrintScenarios() {
 
       <fieldset className="print-selection-panel">
         <legend>Choose scenarios</legend>
-        {allScenarios.map(([id, scenario], index) => (
+        {allScenarios.map(([id, scenario]) => (
           <label className="print-scenario-option" key={id}>
             <input
               type="checkbox"
               checked={selectedIds.has(id)}
               onChange={() => toggleScenario(id)}
             />
-            <span>{scenario.title || "Untitled scenario"}</span>
-            <small>{index < Object.keys(defaults).length ? "Default" : "Custom"}</small>
+            <span className="print-scenario-title">{scenario.title || "Untitled scenario"}</span>
+            <small>{scenario.deploymentType ? "Default" : "Custom"}</small>
             {!scenario.deploymentType && (
               <select
+                className="deployment-type-select"
                 aria-label={`Deployment type for ${scenario.title || "Untitled scenario"}`}
                 value={deploymentOverrides[id] ?? ""}
+                onClick={(event) => event.stopPropagation()}
                 onChange={(event) => updateDeploymentType(id, event.target.value)}
               >
                 <option value="">Add deployment type</option>
