@@ -34,10 +34,10 @@ export default function App() {
   }, [customScenarios, loaded]);
 
   useEffect(() => {
-    fetch("/scenarios.yaml")
+    fetch("/tournament-pack.yaml")
     .then((response) => {
       if (!response.ok) {
-        throw new Error(`Could not load scenarios.yaml (${response.status})`);
+        throw new Error(`Could not load tournament-pack.yaml (${response.status})`);
       }
       return response.text();
     })
@@ -49,7 +49,7 @@ export default function App() {
         typeof parsed !== "object" ||
         Object.keys(parsed).length === 0
       ) {
-        throw new Error("scenarios.yaml contains no scenario data");
+        throw new Error("tournament-pack.yaml contains no scenario data");
       }
 
       const savedCustomScenarios = parseSavedCustomScenarios();

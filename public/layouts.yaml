@@ -1,0 +1,100 @@
+obj6-circle-p2:
+  objectives:
+    - xy:
+        - 16
+        - 18
+      size: any
+      alignment: player1
+    - xy:
+        - 8
+        - 18
+      size: any
+      alignment: player1
+    - xy:
+        - 6
+        - 12
+      size: any
+      alignment: neutral
+    - xy:
+        - 18
+        - 12
+      size: any
+      alignment: neutral
+    - xy:
+        - 8
+        - 6
+      size: any
+      alignment: player2
+    - xy:
+        - 16
+        - 6
+      size: any
+      alignment: player2
+obj3-centreline:
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 12
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 18
+        - 12
+      size: 30
+      alignment: neutral
+obj46-square-p4:
+  objectives:
+    - xy:
+        - 7
+        - 17
+      size: any
+      alignment: player1
+    - xy:
+        - 17
+        - 7
+      size: any
+      alignment: player2
+    - xy:
+        - 7
+        - 7
+      size: any
+      alignment: player3
+    - xy:
+        - 17
+        - 17
+      size: any
+      alignment: player4
+zon4-centreline3:
+  zones:
+    - xy:
+        - 3
+        - 10
+      size: 4
+      alignment: neutral
+    - xy:
+        - 10
+        - 10
+      size: 4
+      alignment: neutral
+    - xy:
+        - 17
+        - 10
+      size: 4
+      alignment: neutral
+zon8-centreline2:
+  zones:
+    - xy:
+        - 2
+        - 8
+      size: 8
+      alignment: neutral
+    - xy:
+        - 14
+        - 8
+      size: 8
+      alignment: neutral

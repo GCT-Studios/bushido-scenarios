@@ -193,17 +193,17 @@ export default function PrintScenarios() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("/scenarios.yaml")
+    fetch("/tournament-pack.yaml")
       .then((response) => {
         if (!response.ok) {
-          throw new Error(`Could not load scenarios.yaml (${response.status})`);
+          throw new Error(`Could not load tournament-pack.yaml (${response.status})`);
         }
         return response.text();
       })
       .then((text) => {
         const parsed = parse(text);
         if (!parsed || typeof parsed !== "object") {
-          throw new Error("scenarios.yaml contains no scenario data");
+          throw new Error("tournament-pack.yaml contains no scenario data");
         }
         setDefaults(parsed);
         setCustomScenarios(parseSavedCustomScenarios());
