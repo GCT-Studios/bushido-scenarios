@@ -3,6 +3,14 @@ import { parse } from "yaml";
 import { MM_PER_INCH, markerStyle, parseSavedCustomScenarios } from "./scenarioFunctions";
 import "./PrintScenarios.css";
 
+const markerColors = {
+  neutral: "#DCCB76",
+  player1: "#FFFFFF",
+  player2: "#000000",
+  player3: "#8A00FF",
+  player4: "#00FF39",
+};
+
 function displayValue(value) {
   if (!value) return "Unspecified";
   const labels = {
@@ -89,9 +97,13 @@ function ScenarioCard({ scenario, id, printFriendly, measurementsOn, deploymentT
               style={markerStyle(marker, marker.size / MM_PER_INCH, true)}
             >
               <img
-                className="marker objective"
+                className={`marker objective ${marker.alignment}`}
                 src={`/images/objectives/${marker.size}-${marker.alignment}.svg`}
                 alt=""
+                style={{
+                  ...markerStyle(marker, marker.size / MM_PER_INCH, true),
+                  "--marker-src": `url("/images/objectives/${marker.size}-${marker.alignment}.svg")`,
+                }}
               />
               {measurementsOn && (
                 <span className="marker-measurement">
@@ -107,9 +119,13 @@ function ScenarioCard({ scenario, id, printFriendly, measurementsOn, deploymentT
               style={markerStyle(marker, marker.size)}
             >
               <img
-                className="marker zone"
+                className={`marker zone ${marker.alignment}`}
                 src={`/images/zones/${marker.size}-${marker.alignment}.svg`}
                 alt=""
+                style={{
+                  ...markerStyle(marker, marker.size / MM_PER_INCH, true),
+                  "--marker-src": `url("/images/zones/${marker.size}-${marker.alignment}.svg")`,
+                }}
               />
               {measurementsOn && (
                 <span className="marker-measurement">
