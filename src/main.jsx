@@ -16,14 +16,14 @@ function Root() {
           aria-current={page === "editor" ? "page" : undefined}
           onClick={() => setPage("editor")}
         >
-          Scenario editor
+          Composer
         </button>
         <button
           type="button"
           aria-current={page === "print" ? "page" : undefined}
           onClick={() => setPage("print")}
         >
-          Print scenarios
+          Print
         </button>
       </nav>
       {page === "editor" ? <App /> : <PrintScenarios />}
