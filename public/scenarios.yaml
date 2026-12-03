@@ -140,7 +140,7 @@ shin keii:
       size: 50
       alignment: neutral
     - xy:
-        - 18
+        - 16
         - 18
       size: 50
       alignment: player1
@@ -313,7 +313,7 @@ muzukashi:
       size: 50
       alignment: neutral
     - xy:
-        - 18
+        - 16
         - 18
       size: 50
       alignment: player1
@@ -364,7 +364,7 @@ ninki:
       size: 50
       alignment: neutral
     - xy:
-        - 18
+        - 16
         - 18
       size: 50
       alignment: player1
