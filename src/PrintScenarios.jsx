@@ -37,7 +37,7 @@ function formatRule(originalRule) {
   }
 }
 
-function ScenarioCard({ scenario, id }) {
+function ScenarioCard({ scenario, id, printFriendly, measurementsOn }) {
   const title = scenario.title ?? id;
   const length = scenario.length
     ? `${displayValue(scenario.length.mode)} game, ${scenario.length.turns} turns`
@@ -55,27 +55,68 @@ function ScenarioCard({ scenario, id }) {
 
       <div className="print-scenario-layout">
         <div
-          className="print-board"
+          className={`print-board${printFriendly ? " print-friendly" : ""}${measurementsOn ? " with-measurements" : ""}`}
           role="img"
-          aria-label={`${title} board layout`}
+          aria-label={`${title} board layout${measurementsOn ? " with measurements" : ""}`}
         >
+          {measurementsOn && (
+            <div className="board-measurements" aria-hidden="true">
+              {[0, 4, 8, 12, 16, 20, 24].map((value) => (
+                <span
+                  key={`x-${value}`}
+                  className="board-x-label"
+                  style={{ left: `${(value / 24) * 100}%` }}
+                >
+                  {value}
+                </span>
+              ))}
+              {[0, 4, 8, 12, 16, 20, 24].map((value) => (
+                <span
+                  key={`y-${value}`}
+                  className="board-y-label"
+                  style={{ top: `${(value / 24) * 100}%` }}
+                >
+                  {value}
+                </span>
+              ))}
+            </div>
+          )}
+
           {objectives.map((marker, index) => (
-            <img
+            <div
+              className="print-marker-wrap"
               key={`objective-${index}`}
-              className="marker objective"
-              src={`/images/objectives/${marker.size}-${marker.alignment}.svg`}
-              alt=""
               style={markerStyle(marker, marker.size / MM_PER_INCH, true)}
-            />
+            >
+              <img
+                className="marker objective"
+                src={`/images/objectives/${marker.size}-${marker.alignment}.svg`}
+                alt=""
+              />
+              {measurementsOn && (
+                <span className="marker-measurement">
+                  O{index + 1}: {marker.xy[0]}, {marker.xy[1]} in
+                </span>
+              )}
+            </div>
           ))}
           {zones.map((marker, index) => (
-            <img
+            <div
+              className="print-marker-wrap"
               key={`zone-${index}`}
-              className="marker zone"
-              src={`/images/zones/${marker.size}-${marker.alignment}.svg`}
-              alt=""
               style={markerStyle(marker, marker.size)}
-            />
+            >
+              <img
+                className="marker zone"
+                src={`/images/zones/${marker.size}-${marker.alignment}.svg`}
+                alt=""
+              />
+              {measurementsOn && (
+                <span className="marker-measurement">
+                  Z{index + 1}: {marker.xy[0]}, {marker.xy[1]} in
+                </span>
+              )}
+            </div>
           ))}
         </div>
 
@@ -138,6 +179,8 @@ export default function PrintScenarios() {
   const [defaults, setDefaults] = useState(null);
   const [customScenarios, setCustomScenarios] = useState({});
   const [selectedIds, setSelectedIds] = useState(() => new Set());
+  const [colour, setColour] = useState(true);
+  const [measurementsOn, setMeasurementsOn] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -194,7 +237,7 @@ export default function PrintScenarios() {
       <header className="print-page-heading">
         <div>
           <h1>Print scenarios</h1>
-          <p>Select the scenarios to print or save as a PDF.</p>
+          <p>Select the scenarios and printing options.</p>
         </div>
         <div className="print-actions">
           <button type="button" onClick={selectAll}>Select all</button>
@@ -209,6 +252,42 @@ export default function PrintScenarios() {
           </button>
         </div>
       </header>
+
+      <fieldset className="print-options-panel">
+        <legend>Print options</legend>
+        <label className="checkbox-label">
+          <input
+            type="checkbox"
+            checked={colour}
+            onChange={(event) => setColour(event.target.checked)}
+          />
+          Colour
+        </label>
+        <label className="checkbox-label">
+          <input
+            type="checkbox"
+            checked={!colour}
+            onChange={(event) => setColour(!event.target.checked)}
+          />
+          Print-friendly
+        </label>
+        <label className="checkbox-label">
+          <input
+            type="checkbox"
+            checked={measurementsOn}
+            onChange={(event) => setMeasurementsOn(event.target.checked)}
+          />
+          Measurements on
+        </label>
+        <label className="checkbox-label">
+          <input
+            type="checkbox"
+            checked={!measurementsOn}
+            onChange={(event) => setMeasurementsOn(!event.target.checked)}
+          />
+          Measurements off
+        </label>
+      </fieldset>
 
       <fieldset className="print-selection-panel">
         <legend>Choose scenarios</legend>
@@ -230,7 +309,13 @@ export default function PrintScenarios() {
           <p className="print-empty-state">Choose one or more scenarios to preview them here.</p>
         ) : (
           selectedScenarios.map(([id, scenario]) => (
-            <ScenarioCard key={id} id={id} scenario={scenario} />
+            <ScenarioCard
+              key={id}
+              id={id}
+              scenario={scenario}
+              printFriendly={!colour}
+              measurementsOn={measurementsOn}
+            />
           ))
         )}
       </section>
