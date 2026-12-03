@@ -288,7 +288,6 @@ export default function PrintScenarios() {
               onChange={() => toggleScenario(id)}
             />
             <span className="print-scenario-title">{scenario.title || "Untitled scenario"}</span>
-            <small>{scenario.deploymentType ? "Default" : "Custom"}</small>
             {!scenario.deploymentType && (
               <select
                 className="deployment-type-select"
@@ -303,6 +302,7 @@ export default function PrintScenarios() {
                 <option value="cornerSquare">Corner Square</option>
               </select>
             )}
+            <small>{index < Object.keys(defaults).length ? "Default" : "Custom"}</small>
           </label>
         ))}
       </fieldset>
