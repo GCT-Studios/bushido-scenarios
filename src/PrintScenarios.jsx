@@ -179,7 +179,7 @@ export default function PrintScenarios() {
   const [defaults, setDefaults] = useState(null);
   const [customScenarios, setCustomScenarios] = useState({});
   const [selectedIds, setSelectedIds] = useState(() => new Set());
-  const [colour, setColour] = useState(true);
+  const [printFriendly, setPrintFriendly] = useState(false);
   const [measurementsOn, setMeasurementsOn] = useState(false);
   const [error, setError] = useState("");
 
@@ -258,16 +258,8 @@ export default function PrintScenarios() {
         <label className="checkbox-label">
           <input
             type="checkbox"
-            checked={colour}
-            onChange={(event) => setColour(event.target.checked)}
-          />
-          Colour
-        </label>
-        <label className="checkbox-label">
-          <input
-            type="checkbox"
-            checked={!colour}
-            onChange={(event) => setColour(!event.target.checked)}
+            checked={printFriendly}
+            onChange={(event) => setPrintFriendly(event.target.checked)}
           />
           Print-friendly
         </label>
@@ -278,14 +270,6 @@ export default function PrintScenarios() {
             onChange={(event) => setMeasurementsOn(event.target.checked)}
           />
           Measurements on
-        </label>
-        <label className="checkbox-label">
-          <input
-            type="checkbox"
-            checked={!measurementsOn}
-            onChange={(event) => setMeasurementsOn(!event.target.checked)}
-          />
-          Measurements off
         </label>
       </fieldset>
 
@@ -313,7 +297,7 @@ export default function PrintScenarios() {
               key={id}
               id={id}
               scenario={scenario}
-              printFriendly={!colour}
+              printFriendly={printFriendly}
               measurementsOn={measurementsOn}
             />
           ))
