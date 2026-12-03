@@ -94,7 +94,7 @@ function ScenarioCard({ scenario, id, printFriendly, measurementsOn, deploymentT
             <div
               className="print-marker-wrap"
               key={`objective-${index}`}
-              style={markerStyle(marker, marker.size / MM_PER_INCH, true)}
+              style={markerStyle(marker, 50 / MM_PER_INCH, true)}
             >
               <img
                 className={`marker objective ${marker.alignment}`}
