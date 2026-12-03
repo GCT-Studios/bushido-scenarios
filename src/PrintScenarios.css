@@ -124,6 +124,16 @@
   object-fit: contain;
 }
 
+.print-board .print-marker-wrap {
+  position: absolute;
+}
+
+.print-board .print-marker-wrap > img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
 .print-scenario-details p {
   margin: 0.2rem 0;
 }
