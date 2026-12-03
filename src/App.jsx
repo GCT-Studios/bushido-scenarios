@@ -350,8 +350,9 @@ export default function App() {
     </select>
     </label>
 
-    <button type="button" onClick={createCustomScenario}>
-    Create blank custom scenario
+    <span className="scenario-buttons">
+    <button type="button" className="create-button" onClick={createCustomScenario}>
+    +
     </button>
 
     {isCustomScenario && (
@@ -360,7 +361,7 @@ export default function App() {
       className="danger-button"
       onClick={deleteCustomScenario}
       >
-      Delete custom scenario
+      -
       </button>
     )}
 
@@ -370,14 +371,17 @@ export default function App() {
       className="danger-button"
       onClick={deleteAllCustomScenarios}
       >
-      Delete all custom scenarios
+      - *
       </button>
     )}
+    </span>
     </fieldset>
     </div>
 
     <div className="workspace">
     <section className="left-column" aria-label="Scenario settings">
+    <fieldset>
+    <legend>VIM</legend>
     <label className="checkbox-label">
     <input
     type="checkbox"
@@ -386,32 +390,7 @@ export default function App() {
     />
     VIM
     </label>
-
-    {draft.length && (
-      <fieldset>
-      <legend>Game Length</legend>
-      <label>
-      <select
-      value={draft.length.mode}
-      onChange={(event) => updateLength("mode", event.target.value)}
-      >
-      <option value="fixed">Fixed</option>
-      <option value="variable">Variable</option>
-      </select>
-      </label>
-
-      <label>
-      <input
-      type="number"
-      min="1"
-      value={draft.length.turns}
-      onChange={(event) =>
-        updateLength("turns", event.target.value)
-      }
-      />
-      </label>
-      </fieldset>
-    )}
+    </fieldset>
 
     {["objectives", "zones"].map((kind) => {
       const markers = draft[kind] ?? [];
@@ -434,7 +413,7 @@ export default function App() {
           </button>
           </p>
 
-          <div className="coordinate-fields">
+          <div className="fields-2col">
           <label>
           X {isObjective ? "centre" : "top-left"} (inches)
           <input
@@ -474,8 +453,7 @@ export default function App() {
           </label>
           </div>
 
-          <label>
-          Size ({isObjective ? "mm" : "inches"})
+          <div className="fields-2col">
           <select
           value={marker.size}
           onChange={(event) =>
@@ -496,10 +474,7 @@ export default function App() {
             </>
           )}
           </select>
-          </label>
 
-          <label>
-          Alignment
           <select
           value={marker.alignment}
           onChange={(event) =>
@@ -514,12 +489,12 @@ export default function App() {
             </option>
           ))}
           </select>
-          </label>
+          </div>
           </div>
         ))}
 
-        <button type="button" onClick={() => addMarker(kind)}>
-        Add {isObjective ? "objective" : "zone"}
+        <button type="button" className="create-button" onClick={() => addMarker(kind)}>
+        +
         </button>
         </fieldset>
       );
@@ -541,8 +516,7 @@ export default function App() {
       </button>
       </p>
 
-      <label>
-      Action
+      <div className="fields-2col">
       <select
       value={interaction.action ?? ""}
       onChange={(event) =>
@@ -555,10 +529,6 @@ export default function App() {
       <option value="prayer">Prayer</option>
       <option value="influence">Influence</option>
       </select>
-      </label>
-
-      <label>
-      Type
       <select
       value={interaction.type ?? ""}
       onChange={(event) =>
@@ -571,7 +541,7 @@ export default function App() {
       <option value="simple">Simple</option>
       <option value="complex">Complex</option>
       </select>
-      </label>
+      </div>
 
       <label>
       Quantity (optional)
@@ -593,8 +563,8 @@ export default function App() {
       </div>
     ))}
 
-    <button type="button" onClick={addInteraction}>
-    Add interaction
+    <button type="button" className="create-button" onClick={addInteraction}>
+    +
     </button>
     </fieldset>
 
@@ -621,7 +591,6 @@ export default function App() {
         </p>
 
         <label>
-        Rule
         <select
         value={rule.rule ?? ""}
         onChange={(event) =>
@@ -686,21 +655,22 @@ export default function App() {
       );
     })}
 
-    <button type="button" onClick={addRule}>
-    Add rule
+    <button type="button" className="create-button" onClick={addRule}>
+    +
     </button>
     </fieldset>
     </section>
 
     <section className="right-column" aria-label="Scenario preview">
-    <label>
+    <fieldset>
+    <legend>Preview</legend>
     <input
     type="text"
     value={draft.title ?? ""}
     placeholder={selectedId}
     onChange={(event) => updateDraft({ title: event.target.value })}
     />
-    </label>
+
 
     <div
     className="preview"
@@ -727,13 +697,40 @@ export default function App() {
       />
     ))}
     </div>
+    </fieldset>
+
+    {draft.length && (
+      <fieldset>
+      <legend>Game Length</legend>
+
+      <div className="fields-2col">
+      <select
+      value={draft.length.mode}
+      onChange={(event) => updateLength("mode", event.target.value)}
+      >
+      <option value="fixed">Fixed</option>
+      <option value="variable">Variable</option>
+      </select>
+
+      <input
+      type="number"
+      min="1"
+      value={draft.length.turns}
+      onChange={(event) =>
+        updateLength("turns", event.target.value)
+      }
+      />
+      </div>
+      </fieldset>
+    )}
+
     <fieldset>
     <legend>Victory Points</legend>
 
     {(draft.vps ?? []).map((vp, index) => (
       <div className="list-editor" key={`vp-${index}`}>
       <p className="component-title">
-      VP condition {index + 1}
+      VP {index + 1}
       <button
       type="button"
       className="secondary-button danger-button"
@@ -751,8 +748,8 @@ export default function App() {
       </div>
     ))}
 
-    <button type="button" onClick={addVp}>
-    Add VP condition
+    <button type="button" className="create-button" onClick={addVp}>
+    +
     </button>
     </fieldset>
     </section>

@@ -41,6 +41,17 @@ button:hover {
   color: #ffff00;
 }
 
+.create-button {
+  background: #0f800f;
+  border-color: #23b418;
+  color: #ccc;
+}
+
+.create-button:hover {
+  background: #00ff00;
+  color: #00ffff;
+}
+
 input,
 select,
 textarea {
@@ -62,17 +73,28 @@ label {
 }
 
 .app {
+  width: 100%;
   max-width: 1400px;
-  margin: 0 auto;
-  padding: 1rem;
+  margin: 0 auto
+  box-sizing: border-box;
+    padding: 1rem;
 }
 
 .toolbar {
+  width: 100%
+}
+
+.toolbar > fieldset {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
   display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+}
+
+.scenario-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-column-gap: 0.9rem;
 }
 
 .toolbar label {
@@ -82,7 +104,7 @@ label {
 .workspace {
   display: grid;
   grid-template-columns: minmax(18rem, 1fr) minmax(18rem, 1fr);
-  gap: 2rem;
+  gap: 1rem;
   align-items: start;
 }
 
@@ -138,7 +160,7 @@ legend {
   text-align: left;
 }
 
-.coordinate-fields {
+.fields-2col {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
