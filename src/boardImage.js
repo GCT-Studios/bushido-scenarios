@@ -41,18 +41,9 @@ async function copyBoardAsImage(scenario, printFriendly) {
     }
 
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-
-    if (typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
-        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-        return;
-    }
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "scenario-board.png";
-    link.click();
-    URL.revokeObjectURL(url);
+    await navigator.clipboard.write([
+        new ClipboardItem({ "image/png": blob }),
+    ]);
 }
 
 export { copyBoardAsImage };
