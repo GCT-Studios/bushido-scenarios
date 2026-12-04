@@ -86,7 +86,7 @@ label {
   height: 5.5rem;
   position: sticky;
   top: 2.5rem;
-  width: 100%
+  width: 100%;
   z-index: 1;
   background-color: var(--bg);
 }
