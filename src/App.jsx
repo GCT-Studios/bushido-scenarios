@@ -11,6 +11,7 @@ import {
   updateListItem,
 } from "./common";
 import { loadScenarioFiles } from "./scenarios";
+import { copyBoardAsImage } from "./boardImage";
 import "./App.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 
@@ -311,7 +312,7 @@ export default function App() {
 
       <div className="toolbar">
         <fieldset>
-          <legend>Scenario</legend>
+          <legend>Scenario Library</legend>
           <label>
             <select
               value={selectedId}
@@ -646,7 +647,10 @@ export default function App() {
                   style={markerStyle(marker, marker.size)}
                 />
               ))}
-            </div>
+              </div>
+              <button onClick={() => copyBoardAsImage(draft, false)}>
+              <i class="bi bi-copy" aria-hidden="true"></i>
+              </button>
           </fieldset>
 
           {draft.length && (
