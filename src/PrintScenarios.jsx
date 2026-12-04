@@ -92,7 +92,7 @@ function ScenarioCard({ scenario, id, printFriendly, measurementsOn, deploymentT
 
           {objectives.map((marker, index) => (
             <div
-              className="print-marker-wrap"
+              className="print-marker-wrap objective"
               key={`objective-${index}`}
               style={markerStyle(marker, 50 / MM_PER_INCH, true)}
             >
@@ -110,7 +110,7 @@ function ScenarioCard({ scenario, id, printFriendly, measurementsOn, deploymentT
           ))}
           {zones.map((marker, index) => (
             <div
-              className="print-marker-wrap"
+              className="print-marker-wrap zone"
               key={`zone-${index}`}
               style={markerStyle(marker, marker.size)}
             >
@@ -305,7 +305,6 @@ export default function PrintScenarios() {
                     <option value="cornerSquare">Corner Square</option>
                   </select>
                 )}
-                <small>Default</small>
               </label>
             ))}
           </section>

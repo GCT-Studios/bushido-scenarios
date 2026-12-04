@@ -1,0 +1,48 @@
+kami seisen:
+  title: Kami Seisen
+  objectives:
+    - xy:
+        - 7
+        - 17
+      size: any
+      alignment: player1
+    - xy:
+        - 17
+        - 7
+      size: any
+      alignment: player2
+    - xy:
+        - 7
+        - 7
+      size: any
+      alignment: player3
+    - xy:
+        - 17
+        - 17
+      size: any
+      alignment: player4
+  vim: false
+  length:
+    mode: fixed
+    turns: 6
+  interactions:
+    - action: prayer
+      type: simple
+      quantity: 5
+  vps:
+    - player with most SP End Phase Turn 2
+    - player with most SP End Phase Turn 4
+    - player with most SP End Phase Turn 6
+  rules:
+    - rule: resetSP
+      turns:
+        - 3
+        - 5
+    - rule: custom1
+      description: White can only Pray at the purple objective.
+    - rule: custom2
+      description: Purple can only Pray at the black objective.
+    - rule: custom3
+      description: Black can only Pray at the green objective.
+    - rule: custom4
+      description: Green can only Pray at the white objective.

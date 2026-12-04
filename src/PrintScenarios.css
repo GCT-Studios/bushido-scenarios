@@ -1,5 +1,230 @@
+.page-nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem 0;
+}
+
+.page-nav button[aria-current="page"] {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.print-page {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: left;
+}
+
+.print-page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.print-page-heading h1 {
+  margin: 0 0 0.25rem;
+  font-size: 2rem;
+}
+
+.print-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.print-selection-panel {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+}
 
 .print-scenario-group h2 {
   margin: 0.75rem 0 0.25rem;
   font-size: 1rem;
+}
+
+.print-scenario-option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.print-scenario-option input {
+  width: auto;
+}
+
+.print-scenario-option small {
+  opacity: 0.75;
+}
+
+.print-preview-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.print-empty-state,
+.print-page-error,
+.print-page-loading {
+  padding: 1rem;
+}
+
+.print-scenario {
+  padding: 1rem;
+  border: 1px solid #999;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #111;
+  break-after: page;
+  page-break-after: always;
+}
+
+.print-scenario:last-child {
+  break-after: auto;
+  page-break-after: auto;
+}
+
+.print-scenario-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #aaa;
+}
+
+.print-scenario-header h2 {
+  margin: 0 0 0.5rem;
+  color: #111;
+}
+
+.print-scenario-layout {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.8fr) minmax(16rem, 1.2fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.print-board {
+  position: relative;
+  width: 100%;
+  max-width: 5.5in;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid #555;
+  background: #f2f2f2;
+}
+
+.print-board img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  object-fit: contain;
+}
+
+.print-board .print-marker-wrap {
+  position: absolute;
+}
+
+.print-board .print-marker-wrap > img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.print-board .print-marker-wrap.objective {
+  z-index: 2;
+}
+
+.print-board .print-marker-wrap.zone {
+  z-index: 1;
+}
+
+.print-scenario-details p {
+  margin: 0.2rem 0;
+}
+
+.print-scenario-details h3 {
+  margin: 0.75rem 0 0.2rem;
+  font-size: 1rem;
+}
+
+.print-scenario-details ul {
+  margin: 0.2rem 0;
+  padding-left: 1.25rem;
+}
+
+@media (max-width: 700px) {
+  .print-scenario-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .print-board {
+    max-width: min(100%, 5.5in);
+  }
+}
+
+@page {
+  size: letter;
+  margin: 0.5in;
+}
+
+@media print {
+  :root,
+  body {
+    color: #111 !important;
+    background: #fff !important;
+  }
+
+  #root {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  display: block;
+  border: 0;
+  }
+
+  .page-nav,
+  .print-page-heading,
+  .print-options-panel,
+  .print-selection-panel,
+  .print-empty-state {
+    display: none !important;
+  }
+
+  .print-page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .print-preview-list {
+    display: block;
+  }
+
+  .print-scenario {
+    min-height: 9.5in;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    color: #111;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-scenario-layout {
+    grid-template-columns: 3.8in 1fr;
+  }
+
+  .print-board {
+    width: 3.8in;
+    max-width: 3.8in;
+  }
 }
