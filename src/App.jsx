@@ -378,6 +378,21 @@ export default function App() {
               />
               VIM
             </label>
+            {draft.vim && (
+              <label>
+                VIM type
+                <select
+                  value={draft.vimType ?? ""}
+                  onChange={(event) => updateDraft({ vimType: event.target.value })}
+                  required
+                >
+                  <option value="" disabled>Select a VIM type</option>
+                  <option value="hidden">Hidden</option>
+                  <option value="open">Open</option>
+                  <option value="nominated">Nominated</option>
+                </select>
+              </label>
+            )}
           </fieldset>
 
           {["objectives", "zones"].map((kind) => {
