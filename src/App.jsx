@@ -419,7 +419,7 @@ export default function App() {
 
                     <div className="component-2columns">
                       <label>
-                        <i class="bi bi-dash-square-fill" aria-hidden="true"></i> {isObjective ? "centre" : "top-left"} (inches)
+                        X </i> {isObjective ? "centre" : "top-left"} (inches)
                         <input
                           type="number"
                           min="0"
