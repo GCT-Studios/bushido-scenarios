@@ -38,7 +38,7 @@ button:hover {
 
 .danger-button:hover {
   background: #ff0000;
-  color: #ffff00;
+  color: #000;
 }
 
 .create-button {
@@ -49,7 +49,7 @@ button:hover {
 
 .create-button:hover {
   background: #00ff00;
-  color: #00ffff;
+  color: #000;
 }
 
 input,
