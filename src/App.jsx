@@ -403,15 +403,15 @@ export default function App() {
           <span className="scenario-buttons">
             <button type="button" className="create-button" onClick={createCustomScenario} aria-label="Create scenario">
               <i className="bi bi-plus-square-fill" aria-hidden="true"></i>
-            </button>
+              </button>
+              <button type="button" className="create-button" onClick={() => importFileRef.current?.click()} aria-label="Import scenario from YAML" title="Import YAML">
+              <i class="bi bi-cloud-arrow-up-fill" aria-hidden="true"></i>
+              </button>
 
             {isCustomScenario && (
               <>
                 <button type="button" onClick={exportScenario} aria-label="Export scenario as YAML" title="Export as YAML">
-                  <i className="bi bi-download" aria-hidden="true"></i>
-                </button>
-                <button type="button" onClick={() => importFileRef.current?.click()} aria-label="Import scenario from YAML" title="Import YAML">
-                  <i className="bi bi-upload" aria-hidden="true"></i>
+                  <i class="bi bi-cloud-arrow-down-fill" aria-hidden="true"></i>
                 </button>
                 <button
                   type="button"

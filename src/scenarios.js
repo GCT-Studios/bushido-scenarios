@@ -7,19 +7,31 @@ export async function loadScenarioFiles() {
   }
 
   const manifest = parse(await manifestResponse.text());
-  const filenames = Array.isArray(manifest) ? manifest : manifest?.files;
-  if (!Array.isArray(filenames) || filenames.length === 0) {
+  if (!Array.isArray(manifest) || manifest.length === 0) {
     throw new Error("scenarios/manifest.yaml contains no scenario files");
   }
+
+  const sources = manifest.map((entry) => {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+      throw new Error("Each manifest item must map a display name to a filename");
+    }
+
+    const [[label, filename]] = Object.entries(entry);
+    if (
+      typeof label !== "string" ||
+      typeof filename !== "string" ||
+      !/^[^/]+\.ya?ml$/i.test(filename)
+    ) {
+      throw new Error(`Invalid scenario source in manifest: ${label}`);
+    }
+
+    return { label, filename };
+  });
 
   const scenarioGroups = {};
   const scenarios = {};
 
-  await Promise.all(filenames.map(async (filename) => {
-    if (typeof filename !== "string" || !/^[^/]+\.ya?ml$/i.test(filename)) {
-      throw new Error(`Invalid scenario filename in manifest: ${filename}`);
-    }
-
+  await Promise.all(sources.map(async ({ label, filename }) => {
     const response = await fetch(`/scenarios/${encodeURIComponent(filename)}`);
     if (!response.ok) {
       throw new Error(`Could not load ${filename} (${response.status})`);
@@ -30,15 +42,15 @@ export async function loadScenarioFiles() {
       throw new Error(`${filename} contains no scenario data`);
     }
 
-    const entries = Object.entries(parsed).map(([id, scenario]) => {
-      const uniqueId = `${filename}:${id}`;
-      return [uniqueId, scenario];
-    });
+    const entries = Object.entries(parsed).map(([id, scenario]) => [
+      `${filename}:${id}`,
+      scenario,
+    ]);
     if (entries.length === 0) {
       throw new Error(`${filename} contains no scenario data`);
     }
 
-    scenarioGroups[filename] = entries;
+    scenarioGroups[label] = entries;
     for (const [id, scenario] of entries) scenarios[id] = scenario;
   }));
 

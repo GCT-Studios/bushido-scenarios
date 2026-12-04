@@ -1,0 +1,49 @@
+keii:
+  title: Keii
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 8
+        - 6
+      size: 30
+      alignment: player2
+    - xy:
+        - 16
+        - 6
+      size: 30
+      alignment: player2
+    - xy:
+        - 18
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 16
+        - 18
+      size: 30
+      alignment: player1
+    - xy:
+        - 8
+        - 18
+      size: 30
+      alignment: player1
+  length:
+    mode: fixed
+    turns: 6
+  interactions:
+    - action: prayer
+      type: simple
+      quantity: 5
+  vps:
+    - player with most Scenario Points in the End Phase of Turn 2.
+    - player with most Scenario Points in the End Phase of Turn 4.
+    - player with most Scenario Points in the End Phase of Turn 6.
+  rules:
+    - rule: resetSP
+      turns:
+        - 3
+        - 5

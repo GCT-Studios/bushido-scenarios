@@ -1,3 +1,4 @@
-- tournament-pack.yaml
-- campaign-book.yaml
-- campaign-update.yaml
+- Rule Book: rulebook.yaml
+- Tournament Pack: tournament-pack.yaml
+- Campaign Book: campaign-book.yaml
+- Campaign Update: campaign-update.yaml
