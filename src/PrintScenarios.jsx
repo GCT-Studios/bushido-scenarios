@@ -190,6 +190,7 @@ export default function PrintScenarios() {
   const [selectedIds, setSelectedIds] = useState(() => new Set());
   const [deploymentOverrides, setDeploymentOverrides] = useState({});
   const [printFriendly, setPrintFriendly] = useState(false);
+  const [gridOn, setGridOn] = useState(false);
   const [measurementsOn, setMeasurementsOn] = useState(false);
   const [error, setError] = useState("");
 
@@ -267,15 +268,23 @@ export default function PrintScenarios() {
             onChange={(event) => setPrintFriendly(event.target.checked)}
           />
           Print-friendly
-        </label>
-        <label className="checkbox-label">
+          </label>
+          <label className="checkbox-label">
           <input
-            type="checkbox"
-            checked={measurementsOn}
-            onChange={(event) => setMeasurementsOn(event.target.checked)}
+          type="checkbox"
+          checked={gridOn}
+          onChange={(event) => setGridOn(event.target.checked)}
           />
-          Measurements on
-        </label>
+          Grid
+          </label>
+          <label className="checkbox-label">
+          <input
+          type="checkbox"
+          checked={measurementsOn}
+          onChange={(event) => setMeasurementsOn(event.target.checked)}
+          />
+          Measurements
+          </label>
       </fieldset>
 
       <fieldset className="print-selection-panel">
@@ -299,7 +308,7 @@ export default function PrintScenarios() {
                     onClick={(event) => event.stopPropagation()}
                     onChange={(event) => updateDeploymentType(id, event.target.value)}
                   >
-                    <option value="">Add deployment type</option>
+                    <option value="" disabled>deployment</option>
                     <option value="baseline">Baseline</option>
                     <option value="cornerEdge">Corner Edge</option>
                     <option value="cornerSquare">Corner Square</option>
@@ -334,7 +343,6 @@ export default function PrintScenarios() {
                     <option value="cornerSquare">Corner Square</option>
                   </select>
                 )}
-                <small>Custom</small>
               </label>
             ))}
           </section>

@@ -372,7 +372,7 @@ export default function App() {
         <section className="left-column" aria-label="Scenario settings">
           <fieldset>
             <legend>VIM</legend>
-            <div className="component-vim">
+            <div className="component-littlebig">
             <label className="checkbox-label">
               <input
                 type="checkbox"
@@ -506,7 +506,7 @@ export default function App() {
                   </button>
                 </p>
 
-                <div className="component-interaction">
+                <div className="component-biglittlebig">
                   <select
                     value={interaction.action ?? ""}
                     onChange={(event) => updateInteraction(index, { action: event.target.value })}
@@ -555,7 +555,7 @@ export default function App() {
 
               return (
                 <div className="list-editor" key={`rule-${index}`}>
-                  <p className="component-title">
+                  <div className="component-title">
                     Rule {index + 1}
                     <button
                       type="button"
@@ -564,50 +564,51 @@ export default function App() {
                     >
                       <i class="bi bi-dash-square-fill" aria-hidden="true"></i>
                     </button>
-                  </p>
-                  <div className={rule.rule === "decreasing" ? ("component-1column") : ("component-rule")}>
-
-                    <select
-                      value={rule.rule ?? ""}
-                      onChange={(event) => changeRuleType(index, event.target.value)}
-                    >
-                      <option value="decreasing">Decreasing</option>
-                      <option value="resetSP">Reset SP</option>
-                      <option value="resetA">Reset A</option>
-                      <option value="special">Special</option>
-                    </select>
-
-                  {(rule.rule === "resetSP" || rule.rule === "resetA") && (
-                      <input
-                        value={(rule.turns ?? []).join(", ")}
-                        onChange={(event) => {
-                          const turns = event.target.value
-                            .split(",")
-                            .map((turn) => turn.trim())
-                            .filter(Boolean)
-                            .map(Number)
-                            .filter(Number.isFinite);
-
-                          updateRule(index, { turns });
-                        }}
-                      />
-                  )}
-
-                  {rule.rule === "special" && (
-                    <>
-                    <input
-                    value={rule.value ?? "#"}
-                    onChange={(event) => updateRule(index, { value: event.target.value })}
-                    />
-                    <textarea
-                      rows="2"
-                      value={rule.description ?? "Description"}
-                      onChange={(event) => updateRule(index, { description: event.target.value })}
-                    />
-                    </>
-                  )}
                   </div>
-                </div>
+                  <div className={rule.rule === "decreasing" ? ("component-1column") : ("component-biglittle")}>
+                      <select
+                        value={rule.rule ?? ""}
+                        onChange={(event) => changeRuleType(index, event.target.value)}
+                      >
+                        <option value="decreasing">Decreasing</option>
+                        <option value="resetSP">Reset SP</option>
+                        <option value="resetA">Reset A</option>
+                        <option value="special">Special</option>
+                      </select>
+
+                    {(rule.rule === "resetSP" || rule.rule === "resetA") && (
+                        <input
+                          value={(rule.turns ?? []).join(", ")}
+                          onChange={(event) => {
+                            const turns = event.target.value
+                              .split(",")
+                              .map((turn) => turn.trim())
+                              .filter(Boolean)
+                              .map(Number)
+                              .filter(Number.isFinite);
+
+                            updateRule(index, { turns });
+                          }}
+                        />
+                    )}
+                    {rule.rule === "special" && (
+                      <input
+                      value={rule.value ?? ""}
+                      onChange={(event) => updateRule(index, { value: event.target.value })}
+                      />
+                    )}
+                  </div>
+
+                  <div className="component-1column">
+                    {rule.rule === "special" && (
+                      <textarea
+                        rows="2"
+                        value={rule.description ?? "Description"}
+                        onChange={(event) => updateRule(index, { description: event.target.value })}
+                      />
+                    )}
+                  </div>
+                  </div>
               );
             })}
 
@@ -657,7 +658,7 @@ export default function App() {
             <fieldset>
               <legend>Game Length</legend>
 
-              <div className="component-rule">
+              <div className="component-biglittle">
                 <select
                   value={draft.length.mode}
                   onChange={(event) => updateLength("mode", event.target.value)}
