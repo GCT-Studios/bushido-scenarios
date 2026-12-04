@@ -615,11 +615,11 @@ export default function App() {
             })
           }
           >
-          {ALIGNMENTS.map((alignment) => (
-            <option key={alignment} value={alignment}>
-            {alignment}
-            </option>
-          ))}
+          <option value="neutral">neutral</option>
+          <option value="player1">player1</option>
+          <option value="player2">player2</option>
+          <option value="player3">player3</option>
+          <option value="player4">player4</option>
           </select>
           </div>
           </div>
