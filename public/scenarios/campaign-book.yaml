@@ -15,7 +15,7 @@ battle of four armies:
         - 4
         - 7
     - rule: custom1
-      description: WVIMs count as 5 models in the End Phase, rather than 1 model, in a Scenario Zone once revealed by their owner.
+      description: VIMs count as 5 models in the End Phase, rather than 1 model, in a Scenario Zone once revealed by their owner.
     - rule: custom2
       description: Players may voluntarily reveal their VIM while the Active Player.
     - rule: custom3

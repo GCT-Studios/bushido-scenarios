@@ -119,6 +119,19 @@
   aspect-ratio: 1;
   overflow: hidden;
   border: 1px solid #555;
+  background-image: url("/images/battlefield.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.print-board.print-friendly {
+  position: relative;
+  width: 100%;
+  max-width: 5.5in;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid #555;
   background: #f2f2f2;
 }
 

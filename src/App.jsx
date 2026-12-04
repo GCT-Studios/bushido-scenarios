@@ -12,6 +12,7 @@ import {
 } from "./common";
 import { loadScenarioFiles } from "./scenarios";
 import "./App.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 export default function App() {
   const [scenarios, setScenarios] = useState(null);
@@ -277,7 +278,7 @@ export default function App() {
   function addRule() {
     updateDraft((current) => ({
       ...current,
-      rules: [...(current.rules ?? []), { rule: "decreasing" }],
+      rules: [...(current.rules ?? []), { rule: "special" }],
     }));
   }
 
@@ -340,7 +341,7 @@ export default function App() {
 
           <span className="scenario-buttons">
             <button type="button" className="create-button" onClick={createCustomScenario}>
-              +
+              <i class="bi bi-plus-square-fill" aria-hidden="true"></i>
             </button>
 
             {isCustomScenario && (
@@ -349,7 +350,7 @@ export default function App() {
                 className="danger-button"
                 onClick={deleteCustomScenario}
               >
-                -
+              <i className="bi bi-trash-fill" aria-hidden="true"></i>
               </button>
             )}
 
@@ -359,7 +360,7 @@ export default function App() {
                 className="danger-button"
                 onClick={deleteAllCustomScenarios}
               >
-                - *
+                <i class="bi bi-exclamation-octagon-fill"></i>
               </button>
             )}
           </span>
@@ -370,6 +371,7 @@ export default function App() {
         <section className="left-column" aria-label="Scenario settings">
           <fieldset>
             <legend>VIM</legend>
+            <div className="component-vim">
             <label className="checkbox-label">
               <input
                 type="checkbox"
@@ -379,8 +381,6 @@ export default function App() {
               VIM
             </label>
             {draft.vim && (
-              <label>
-                VIM type
                 <select
                   value={draft.vimType ?? ""}
                   onChange={(event) => updateDraft({ vimType: event.target.value })}
@@ -391,8 +391,8 @@ export default function App() {
                   <option value="open">Open</option>
                   <option value="nominated">Nominated</option>
                 </select>
-              </label>
             )}
+            </div>
           </fieldset>
 
           {["objectives", "zones"].map((kind) => {
@@ -412,13 +412,13 @@ export default function App() {
                         className="danger-button"
                         onClick={() => removeMarker(kind, index)}
                       >
-                        X
+                        <i class="bi bi-dash-square-fill" aria-hidden="true"></i>
                       </button>
                     </p>
 
-                    <div className="fields-2col">
+                    <div className="component-2columns">
                       <label>
-                        X {isObjective ? "centre" : "top-left"} (inches)
+                        <i class="bi bi-dash-square-fill" aria-hidden="true"></i> {isObjective ? "centre" : "top-left"} (inches)
                         <input
                           type="number"
                           min="0"
@@ -446,7 +446,7 @@ export default function App() {
                       </label>
                     </div>
 
-                    <div className="fields-2col">
+                    <div className="component-2columns">
                       <select
                         value={marker.size}
                         onChange={(event) =>
@@ -483,7 +483,7 @@ export default function App() {
                 ))}
 
                 <button type="button" className="create-button" onClick={() => addMarker(kind)}>
-                  +
+                  <i class="bi bi-plus-square-fill" aria-hidden="true"></i>
                 </button>
               </fieldset>
             );
@@ -501,11 +501,11 @@ export default function App() {
                     className="secondary-button danger-button"
                     onClick={() => removeInteraction(index)}
                   >
-                    X
+                    <i class="bi bi-dash-square-fill" aria-hidden="true"></i>
                   </button>
                 </p>
 
-                <div className="fields-2col">
+                <div className="component-interaction">
                   <select
                     value={interaction.action ?? ""}
                     onChange={(event) => updateInteraction(index, { action: event.target.value })}
@@ -513,7 +513,21 @@ export default function App() {
                     <option value="">Select an action</option>
                     <option value="prayer">Prayer</option>
                     <option value="influence">Influence</option>
-                  </select>
+                    </select>
+
+                    <select
+                    value={interaction.quantity ?? ""}
+                    onChange={(event) =>
+                      updateInteraction(index, {
+                        quantity: event.target.value ? Number(event.target.value) : undefined,
+                      })
+                    }
+                    >
+                    <option value="">None</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    </select>
+
                   <select
                     value={interaction.type ?? ""}
                     onChange={(event) => updateInteraction(index, { type: event.target.value })}
@@ -523,27 +537,11 @@ export default function App() {
                     <option value="complex">Complex</option>
                   </select>
                 </div>
-
-                <label>
-                  Quantity (optional)
-                  <select
-                    value={interaction.quantity ?? ""}
-                    onChange={(event) =>
-                      updateInteraction(index, {
-                        quantity: event.target.value ? Number(event.target.value) : undefined,
-                      })
-                    }
-                  >
-                    <option value="">None</option>
-                    <option value="5">5</option>
-                    <option value="6">6</option>
-                  </select>
-                </label>
               </div>
             ))}
 
             <button type="button" className="create-button" onClick={addInteraction}>
-              +
+              <i class="bi bi-plus-square-fill" aria-hidden="true"></i>
             </button>
           </fieldset>
 
@@ -563,11 +561,11 @@ export default function App() {
                       className="secondary-button danger-button"
                       onClick={() => removeRule(index)}
                     >
-                      X
+                      <i class="bi bi-dash-square-fill" aria-hidden="true"></i>
                     </button>
                   </p>
+                  <div className={rule.rule === "decreasing" ? ("component-1column") : ("component-rule")}>
 
-                  <label>
                     <select
                       value={rule.rule ?? ""}
                       onChange={(event) => changeRuleType(index, event.target.value)}
@@ -577,11 +575,8 @@ export default function App() {
                       <option value="resetA">Reset A</option>
                       <option value="special">Special</option>
                     </select>
-                  </label>
 
                   {(rule.rule === "resetSP" || rule.rule === "resetA") && (
-                    <label>
-                      Turns (comma-separated)
                       <input
                         value={(rule.turns ?? []).join(", ")}
                         onChange={(event) => {
@@ -595,35 +590,28 @@ export default function App() {
                           updateRule(index, { turns });
                         }}
                       />
-                    </label>
                   )}
 
                   {rule.rule === "special" && (
                     <>
-                      <label>
-                        Description
-                        <textarea
-                          rows="2"
-                          value={rule.description ?? ""}
-                          onChange={(event) => updateRule(index, { description: event.target.value })}
-                        />
-                      </label>
-
-                      <label>
-                        Value
-                        <input
-                          value={rule.value ?? ""}
-                          onChange={(event) => updateRule(index, { value: event.target.value })}
-                        />
-                      </label>
+                    <input
+                    value={rule.value ?? "#"}
+                    onChange={(event) => updateRule(index, { value: event.target.value })}
+                    />
+                    <textarea
+                      rows="2"
+                      value={rule.description ?? "Description"}
+                      onChange={(event) => updateRule(index, { description: event.target.value })}
+                    />
                     </>
                   )}
+                  </div>
                 </div>
               );
             })}
 
             <button type="button" className="create-button" onClick={addRule}>
-              +
+              <i class="bi bi-plus-square-fill" aria-hidden="true"></i>
             </button>
           </fieldset>
         </section>
@@ -665,7 +653,7 @@ export default function App() {
             <fieldset>
               <legend>Game Length</legend>
 
-              <div className="fields-2col">
+              <div className="component-rule">
                 <select
                   value={draft.length.mode}
                   onChange={(event) => updateLength("mode", event.target.value)}
@@ -696,7 +684,7 @@ export default function App() {
                     className="secondary-button danger-button"
                     onClick={() => removeVp(index)}
                   >
-                    X
+                    <i class="bi bi-dash-square-fill" aria-hidden="true"></i>
                   </button>
                 </p>
 
@@ -705,7 +693,7 @@ export default function App() {
             ))}
 
             <button type="button" className="create-button" onClick={addVp}>
-              +
+              <i class="bi bi-plus-square-fill" aria-hidden="true"></i>
             </button>
           </fieldset>
         </section>

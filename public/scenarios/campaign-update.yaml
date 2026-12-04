@@ -38,11 +38,11 @@ kami seisen:
       turns:
         - 3
         - 5
-    - rule: custom1
+    - rule: special
       description: White can only Pray at the purple objective.
-    - rule: custom2
+    - rule: special
       description: Purple can only Pray at the black objective.
-    - rule: custom3
+    - rule: special
       description: Black can only Pray at the green objective.
-    - rule: custom4
+    - rule: special
       description: Green can only Pray at the white objective.
