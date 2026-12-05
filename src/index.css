@@ -78,7 +78,7 @@ h1 {
   margin: 0 1rem 1rem 0;
   text-align: left;
   @media (max-width: 1024px) {
-    font-size: 2rem;
+    font-size: 1rem;
     margin: 0 1rem 1rem 0;
   }
 }
