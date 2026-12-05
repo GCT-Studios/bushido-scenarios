@@ -21,7 +21,6 @@ kami seisen:
         - 17
       size: any
       alignment: player4
-  vim: false
   length:
     mode: fixed
     turns: 6
@@ -46,3 +45,79 @@ kami seisen:
       description: Black can only Pray at the green objective.
     - rule: special
       description: Green can only Pray at the white objective.
+mittsu-tattaki:
+  title: Mittsu-Tattaki
+  objectives:
+    - xy:
+        - 12
+        - 18
+      size: any
+      alignment: player1
+    - xy:
+        - 7
+        - 9
+      size: any
+      alignment: player2
+    - xy:
+        - 17
+        - 9
+      size: any
+      alignment: player3
+  length:
+    mode: fixed
+    turns: 6
+  interactions:
+    - action: prayer
+      type: simple
+      quantity: 6
+  vps:
+    - player with most SP End Phase Turn 2
+    - player with most SP End Phase Turn 4
+    - player with most SP End Phase Turn 6
+  rules:
+    - rule: resetSP
+      turns:
+        - 3
+        - 5
+    - rule: special
+      description: White can only Pray at the purple objective.
+    - rule: special
+      description: Purple can only Pray at the black objective.
+    - rule: special
+      description: Black can only Pray at the white objective.
+daisansha akunin:
+  title: Daisansha Akunin
+  zones:
+    - xy:
+        - 10
+        - 16
+      size: 4
+      alignment: player1
+    - xy:
+        - 5
+        - 7
+      size: 4
+      alignment: player2
+    - xy:
+        - 15
+        - 7
+      size: 4
+      alignment: player3
+  length:
+    mode: fixed
+    turns: 5
+  vps:
+    - player with most SP End Phase Turn 3
+    - player with most SP End Phase Turn 4
+    - player with most SP End Phase Turn 5
+  rules:
+    - rule: resetSP
+      turns:
+        - 4
+        - 5
+    - rule: special
+      description: White can only score in the purple zones.
+    - rule: special
+      description: Purple can only score in the black zone.
+    - rule: special
+      description: Black can only score in the white zones.

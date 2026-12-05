@@ -1,3 +1,88 @@
+kingmaker:
+  title: Kingmaker
+  vim: true
+  vimType: hidden
+  length:
+    mode: fixed
+    turns: 6
+  vps:
+    - player whose VIM is in play End Phase last Turn.
+    - for Killing or removing from play an opponent's VIM (may only be scored once per player)
+    - while the Active Player, reveal your VIM on the Centre Point.
+  rules:
+    - rule: special
+      description: Players may not place terrain within 3" of the Centre Point.
+  deployment: 4P baseline
+he who wields the knife:
+  title: He Who Wields the Knife
+  length:
+    mode: fixed
+    turns: 6
+  objectives:
+    - xy:
+        - 12
+        - 12
+      size: any
+      alignment: neutral
+  zones:
+    - xy:
+        - 10
+        - 16
+      size: 4
+      alignment: player1
+    - xy:
+        - 5
+        - 7
+      size: 4
+      alignment: player2
+    - xy:
+        - 15
+        - 7
+      size: 4
+      alignment: player3
+  interactions:
+    - action: resetSP
+      type: Simple
+  vps:
+    - player whose VIM is in play End Phase last Turn.
+    - for Killing or removing from play an opponent's VIM (may only be scored once per player)
+    - while the Active Player, reveal your VIM on the Centre Point.
+  rules:
+    - rule: special
+      description: Performing a Simple Scenario Action on the Scenario Objective will Reset Scenario Points immediately.
+  deployment: 3P baseline
+teki no gunzei:
+  title: Teki no Gunzei
+  vim: true
+  length:
+    mode: fixed
+    turns: 6
+  objectives:
+    - xy:
+        - 12
+        - 12
+      size: any
+      alignment: neutral
+  interactions:
+    - action: influence
+      type: Simple
+  vps:
+    - player with most SP End Phase Turn 2.
+    - player with most SP End Phase Turn 4.
+    - player with most SP End Phase Turn 6.
+  rules:
+    - rule: resetSP
+      turns:
+        - 3
+        - 5
+    - rule: Recurring VIM
+    - rule: special
+      description: Only the VIM may declare Scenario Actions.
+    - rule: special
+      description: Players cannot use effects on Profile and Special cards that allow additional Scenario Points to be scored.
+    - rule: special
+      description: In the End Phase of each Turn score one Scenario Point if you control the Scenario Objective.
+  deployment: 4P corner square
 battle of four armies:
   title: Battle of Four Armies
   vim: true
@@ -14,9 +99,154 @@ battle of four armies:
       turns:
         - 4
         - 7
-    - rule: custom1
+    - rule: special
       description: VIMs count as 5 models in the End Phase, rather than 1 model, in a Scenario Zone once revealed by their owner.
-    - rule: custom2
+    - rule: special
       description: Players may voluntarily reveal their VIM while the Active Player.
-    - rule: custom3
+    - rule: special
       description: Deployment Zones are also Scenario Zones Friendly to that player.
+  deployment: 4P corner square
+alliances:
+  title: Alliances
+  vim: true
+  length:
+    mode: fixed
+    turns: 10
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 12
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 18
+        - 12
+      size: 30
+      alignment: neutral
+  interactions:
+    - action: influence
+      type: Simple
+  vps:
+    - team with most Friendly Scenario Objectives End Phase Turn 3.
+    - team with most Friendly Scenario Objectives End Phase Turn 6.
+    - team with most Friendly Scenario Objectives End Phase Turn 10.
+  rules:
+    - rule: special
+      description: Only VIMs may perform Scenario Actions.
+    - rule: special
+      description: After deployment, players consider allied Warband models as Friendly models.
+  deployment: 4P corner square
+ma jan:
+  title: Mâ Jan
+  length:
+    mode: fixed
+    turns: 10
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: any
+      alignment: neutral
+    - xy:
+        - 12
+        - 6
+      size: any
+      alignment: neutral
+    - xy:
+        - 18
+        - 12
+      size: any
+      alignment: neutral
+    - xy:
+        - 12
+        - 18
+      size: any
+      alignment: neutral
+  interactions:
+    - action: influence
+      type: Simple
+  vps:
+    - team with most Friendly Scenario Objectives End Phase Turn 3.
+    - team with most Friendly Scenario Objectives End Phase Turn 6.
+    - team with most Friendly Scenario Objectives End Phase Turn 10.
+  rules:
+    - rule: special
+      description: Allied players deploy opposite each other.
+    - rule: special
+      description: After deployment, players consider allied Warband models as Friendly models.
+  deployment: 4P baseline
+last stand:
+  title: Last Stand
+  length:
+    mode: fixed
+    turns: 4
+  objectives:
+    - xy:
+        - 6
+        - 6
+      size: 30
+      alignment: player2
+    - xy:
+        - 12
+        - 6
+      size: 30
+      alignment: player2
+    - xy:
+        - 18
+        - 6
+      size: 30
+      alignment: player2
+  vps:
+    - White player gains 1 VP for each Scenario Objective destroyed by the end of the game.
+    - Black player gains 1 VP for each Scenario Objective not destroyed by the end of the game.
+  rules:
+    - rule: special
+      description: Black Player has half the Rice the White Player has to recruit their Warband.
+    - rule: special
+      description: Black player sets up Pool Terrain.
+    - rule: special
+      description: Scenario Objectives are [Destructible].
+  deployment: baseline centreline
+infiltration:
+  title: Infiltration
+  length:
+    mode: fixed
+    turns: 10
+  objectives:
+    - xy:
+        - 6
+        - 6
+      size: 30
+      alignment: player2
+    - xy:
+        - 12
+        - 6
+      size: 30
+      alignment: player2
+    - xy:
+        - 18
+        - 6
+      size: 30
+      alignment: player2
+  interactions:
+    - action: influence
+      type: simple
+  vps:
+    - Each player gains 1VP for each Friendly Scenario Objective at the end of the game.
+  rules:
+    - rule: special
+      description: Sound the Alarm [Black]
+    - rule: special
+      description: Black player sets up Pool Terrain.
+    - rule: special
+      description: Only White may make Sceario Actions.
+    - rule: special
+      description: White's models gain Scout (0/0").
+    - rule: special
+      description: Models may only draw LoS up to 4" until the alarm is sounded.
+  deployment: baseline

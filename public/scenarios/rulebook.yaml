@@ -32,19 +32,82 @@ keii:
       size: 30
       alignment: player1
   length:
-    mode: fixed
+    mode: Fixed
     turns: 6
   interactions:
-    - action: prayer
-      type: simple
+    - action: Prayer
+      type: Simple
       quantity: 5
   vps:
     - player with most Scenario Points in the End Phase of Turn 2.
     - player with most Scenario Points in the End Phase of Turn 4.
     - player with most Scenario Points in the End Phase of Turn 6.
   rules:
-    - rule: resetSP
+    - rule: Reset Scenario Points
       turns:
         - 3
         - 5
-  deployment: baseline
+  deployment: Baseline
+seikyu:
+  title: Seikyu
+  zones:
+    - xy:
+        - 3
+        - 10
+      size: 4
+      alignment: neutral
+    - xy:
+        - 10
+        - 10
+      size: 4
+      alignment: neutral
+    - xy:
+        - 17
+        - 10
+      size: 4
+      alignment: neutral
+  length:
+    mode: Fixed
+    turns: 6
+  vps:
+    - player who has the most scenario points at the end of turn 2.
+    - player who has the most scenario points at the end of turn 4.
+    - player who has the most scenario points at the end of turn 6.
+  rules:
+    - rule: Reset Scenario Points
+      turns:
+        - 2
+        - 4
+        - 6
+  deployment: Baseline
+idols:
+  title: Idols
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 12
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 18
+        - 12
+      size: 30
+      alignment: neutral
+  length:
+    mode: Fixed
+    turns: 6
+  interactions:
+    - action: Influence
+      type: Simple
+  vps:
+    - player with the most Friendly Scenario Objectives at the end of Turn 2.
+    - player with the most Friendly Scenario Objectives at the end of Turn 4 .
+    - player with the most Friendly Scenario Objectives at the end of Turn 6.
+  rules:
+    - rule: Decreasing Scorer
+  deployment: Corner Square
