@@ -4,12 +4,12 @@ obj6-circle-p2:
         - 16
         - 18
       size: any
-      alignment: player1
+      alignment: White
     - xy:
         - 8
         - 18
       size: any
-      alignment: player1
+      alignment: White
     - xy:
         - 6
         - 12
@@ -24,12 +24,12 @@ obj6-circle-p2:
         - 8
         - 6
       size: any
-      alignment: player2
+      alignment: Black
     - xy:
         - 16
         - 6
       size: any
-      alignment: player2
+      alignment: Black
 obj3-centreline:
   objectives:
     - xy:
@@ -53,22 +53,22 @@ obj46-square-p4:
         - 7
         - 17
       size: any
-      alignment: player1
+      alignment: White
     - xy:
         - 17
         - 7
       size: any
-      alignment: player2
+      alignment: Black
     - xy:
         - 7
         - 7
       size: any
-      alignment: player3
+      alignment: Purple
     - xy:
         - 17
         - 17
       size: any
-      alignment: player4
+      alignment: Green
 zon4-centreline3:
   zones:
     - xy:

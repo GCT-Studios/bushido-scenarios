@@ -736,10 +736,10 @@ export default function App() {
           }
           >
           <option value="neutral">neutral</option>
-          <option value="player1">player1</option>
-          <option value="player2">player2</option>
-          <option value="player3">player3</option>
-          <option value="player4">player4</option>
+          <option value="White">White</option>
+          <option value="Black">Black</option>
+          <option value="Purple">Purple</option>
+          <option value="Green">Green</option>
           </select>
           </div>
           </div>

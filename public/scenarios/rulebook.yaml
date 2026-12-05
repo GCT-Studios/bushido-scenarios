@@ -10,12 +10,12 @@ keii:
         - 8
         - 6
       size: 30
-      alignment: player2
+      alignment: Black
     - xy:
         - 16
         - 6
       size: 30
-      alignment: player2
+      alignment: Black
     - xy:
         - 18
         - 12
@@ -25,12 +25,12 @@ keii:
         - 16
         - 18
       size: 30
-      alignment: player1
+      alignment: White
     - xy:
         - 8
         - 18
       size: 30
-      alignment: player1
+      alignment: White
   length:
     mode: Fixed
     turns: 6

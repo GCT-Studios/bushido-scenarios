@@ -10,12 +10,12 @@ depletion:
         - 8
         - 6
       size: any
-      alignment: player2
+      alignment: Black
     - xy:
         - 16
         - 6
       size: any
-      alignment: player2
+      alignment: Black
     - xy:
         - 18
         - 12
@@ -25,12 +25,12 @@ depletion:
         - 16
         - 18
       size: any
-      alignment: player1
+      alignment: White
     - xy:
         - 8
         - 18
       size: any
-      alignment: player1
+      alignment: White
   vim: false
   length:
     mode: variable
@@ -75,9 +75,9 @@ omaju:
     - action: influence
       type: simple
   vps:
-    - player with most player1 Scenario Objectives in the End Phase of Turn 2.
-    - player with most player1 Scenario Objectives in the End Phase of Turn 4.
-    - player with most player1 Scenario Objectives in the End Phase of Turn 6.
+    - player with most White Scenario Objectives in the End Phase of Turn 2.
+    - player with most White Scenario Objectives in the End Phase of Turn 4.
+    - player with most White Scenario Objectives in the End Phase of Turn 6.
   rules:
     - rule: resetA
       turns:
@@ -111,9 +111,9 @@ sacred idols:
     - action: influence
       type: simple
   vps:
-    - player with most player1 Scenario Objectives in the End Phase of Turn 4.
-    - player with most player1 Scenario Objectives in the End Phase of Turn 5.
-    - player with most player1 Scenario Objectives in the End Phase of Turn 6.
+    - player with most White Scenario Objectives in the End Phase of Turn 4.
+    - player with most White Scenario Objectives in the End Phase of Turn 5.
+    - player with most White Scenario Objectives in the End Phase of Turn 6.
   rules:
     - rule: decreasing
 shin keii:
@@ -128,12 +128,12 @@ shin keii:
         - 8
         - 6
       size: any
-      alignment: player2
+      alignment: Black
     - xy:
         - 16
         - 6
       size: any
-      alignment: player2
+      alignment: Black
     - xy:
         - 18
         - 12
@@ -143,12 +143,12 @@ shin keii:
         - 16
         - 18
       size: any
-      alignment: player1
+      alignment: White
     - xy:
         - 8
         - 18
       size: any
-      alignment: player1
+      alignment: White
   vim: false
   length:
     mode: fixed
@@ -173,7 +173,7 @@ ryodo:
         - 2
         - 6
       size: 4
-      alignment: player2
+      alignment: Black
     - xy:
         - 10
         - 10
@@ -183,7 +183,7 @@ ryodo:
         - 18
         - 14
       size: 4
-      alignment: player1
+      alignment: White
   vim: false
   length:
     mode: fixed
@@ -236,12 +236,12 @@ botoku:
         - 18
         - 6
       size: 30
-      alignment: player1
+      alignment: White
     - xy:
         - 6
         - 18
       size: 30
-      alignment: player2
+      alignment: Black
   zones:
     - xy:
         - 10
@@ -269,12 +269,12 @@ ichi no riten:
         - 3
         - 10
       size: 8
-      alignment: player1
+      alignment: White
     - xy:
         - 13
         - 6
       size: 8
-      alignment: player2
+      alignment: Black
   vim: true
   length:
     mode: variable
@@ -301,12 +301,12 @@ muzukashi:
         - 8
         - 6
       size: any
-      alignment: player2
+      alignment: Black
     - xy:
         - 16
         - 6
       size: any
-      alignment: player2
+      alignment: Black
     - xy:
         - 18
         - 12
@@ -316,12 +316,12 @@ muzukashi:
         - 16
         - 18
       size: any
-      alignment: player1
+      alignment: White
     - xy:
         - 8
         - 18
       size: any
-      alignment: player1
+      alignment: White
   vim: true
   length:
     mode: variable
@@ -333,7 +333,7 @@ muzukashi:
     - action: influence
       type: simple
   vps:
-    - player with most player1 Scenario Objectives in the End Phase of Turn 3.
+    - player with most White Scenario Objectives in the End Phase of Turn 3.
     - player with most Scenario Points in the End Phase of Turn 5.
     - >-
       player whose VIM is closest to a Scenario Objective in the End Phase of
@@ -352,12 +352,12 @@ ninki:
         - 8
         - 6
       size: any
-      alignment: player2
+      alignment: Black
     - xy:
         - 16
         - 6
       size: any
-      alignment: player2
+      alignment: Black
     - xy:
         - 18
         - 12
@@ -367,12 +367,12 @@ ninki:
         - 16
         - 18
       size: any
-      alignment: player1
+      alignment: White
     - xy:
         - 8
         - 18
       size: any
-      alignment: player1
+      alignment: White
   vim: false
   length:
     mode: fixed
@@ -384,7 +384,7 @@ ninki:
     - action: influence
       type: simple
   vps:
-    - player with most player1 Scenario Objectives in the End Phase of Turn 4.
+    - player with most White Scenario Objectives in the End Phase of Turn 4.
     - player with most Scenario Points in the End Phase of Turn 5.
     - player with most Scenario Points in the End Phase of Turn 6.
   rules:
@@ -428,7 +428,7 @@ osatsu:
     - action: influence
       type: complex
   vps:
-    - player with most player1 Scenario Objectives in the End Phase of Turn 4.
+    - player with most White Scenario Objectives in the End Phase of Turn 4.
     - player with most Scenario Points in the End Phase of Turn 5.
     - player with most Scenario Points in the End Phase of Turn 6.
   rules:

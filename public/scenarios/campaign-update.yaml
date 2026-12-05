@@ -5,22 +5,22 @@ kami seisen:
         - 7
         - 17
       size: any
-      alignment: player1
+      alignment: White
     - xy:
         - 17
         - 7
       size: any
-      alignment: player2
+      alignment: Black
     - xy:
         - 7
         - 7
       size: any
-      alignment: player3
+      alignment: Purple
     - xy:
         - 17
         - 17
       size: any
-      alignment: player4
+      alignment: Green
   length:
     mode: fixed
     turns: 6
@@ -52,17 +52,17 @@ mittsu-tattaki:
         - 12
         - 18
       size: any
-      alignment: player1
+      alignment: White
     - xy:
         - 7
         - 9
       size: any
-      alignment: player2
+      alignment: Black
     - xy:
         - 17
         - 9
       size: any
-      alignment: player3
+      alignment: Purple
   length:
     mode: fixed
     turns: 6
@@ -92,17 +92,17 @@ daisansha akunin:
         - 10
         - 16
       size: 4
-      alignment: player1
+      alignment: White
     - xy:
         - 5
         - 7
       size: 4
-      alignment: player2
+      alignment: Black
     - xy:
         - 15
         - 7
       size: 4
-      alignment: player3
+      alignment: Purple
   length:
     mode: fixed
     turns: 5
