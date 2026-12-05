@@ -202,11 +202,11 @@ last stand:
       size: 30
       alignment: Black
   vps:
-    - White player gains 1 VP for each Scenario Objective destroyed by the end of the game.
-    - Black player gains 1 VP for each Scenario Objective not destroyed by the end of the game.
+    - White gains 1 VP for each Scenario Objective destroyed by the end of the game.
+    - Black gains 1 VP for each Scenario Objective not destroyed by the end of the game.
   rules:
     - rule: special
-      description: Black has half the Rice the White Player has to recruit their Warband.
+      description: Black has half the Rice as White to recruit their Warband.
     - rule: special
       description: Black sets up Pool Terrain.
     - rule: special
@@ -237,7 +237,7 @@ infiltration:
     - action: influence
       type: simple
   vps:
-    - Each player gains 1VP for each Friendly Scenario Objective at the end of the game.
+    - Each player gains 1 VP for each Friendly Scenario Objective at the end of the game.
   rules:
     - rule: special
       description: Sound the Alarm [Black]
@@ -249,4 +249,199 @@ infiltration:
       description: White's models gain Scout (0/0").
     - rule: special
       description: Models may only draw LoS up to 4" until the alarm is sounded.
+  deployment: baseline
+recon mission:
+  title: Recon Mission
+  length:
+    mode: fixed
+    turns: 10
+  objectives:
+    - xy:
+        - 6
+        - 6
+      size: 30
+      alignment: Black
+    - xy:
+        - 12
+        - 6
+      size: 30
+      alignment: Black
+    - xy:
+        - 18
+        - 6
+      size: 30
+      alignment: Black
+  interactions:
+    - action: influence
+      type: simple
+  vps:
+    - Each player gains 1 VP for each Friendly Scenario Objective at the end of the game.
+  rules:
+    - rule: special
+      description: Sound the Alarm [Black]
+    - rule: special
+      description: Black sets up Pool Terrain.
+    - rule: special
+      description: Only White may make Sceario Actions.
+    - rule: special
+      description: The first Scenario Action of the game is Complex.
+attack the camp:
+  title: Attack the Camp
+  length:
+    mode: fixed
+    turns: 9
+  objectives:
+    - xy:
+        - 6
+        - 6
+      size: 30
+      alignment: Black
+    - xy:
+        - 12
+        - 6
+      size: 30
+      alignment: Black
+    - xy:
+        - 18
+        - 6
+      size: 30
+      alignment: Black
+  interactions:
+    - action: prayer
+      type: simple
+      value: 5
+  vps:
+    - player with most SP End Phase Turn 3.
+    - player with most SP End Phase Turn 6.
+    - player with most SP End Phase Turn 9.
+  rules:
+    - rule: resetSP
+      turns: 
+        - 4
+        - 7
+    - rule: special
+      description: Black sets up Pool Terrain.
+  deployment: baseline
+destroy the towers:
+  title: Destroy the Towers
+  length:
+    mode: fixed
+    turns: 10
+  objectives:
+    - xy:
+        - 6
+        - 6
+      size: 30
+      alignment: Black
+    - xy:
+        - 12
+        - 6
+      size: 30
+      alignment: Black
+    - xy:
+        - 18
+        - 6
+      size: 30
+      alignment: Black
+  vps:
+    - White gains 1 VP for each Scenario Objective destroyed by the end of the game.
+    - Black gains 1 VP for each Scenario Objective not destroyed by the end of the game.
+  rules:
+    - rule: resetSP
+      turns: 
+        - 4
+        - 7
+    - rule: special
+      description: Black sets up Pool Terrain.
+    - rule: special
+      description: Scenario Objectives are [Destructible].
+  deployment: baseline
+ambush:
+  title: Ambush
+  length:
+    mode: fixed
+    turns: 4
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 12
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 18
+        - 12
+      size: 30
+      alignment: neutral
+  vps:
+    - White gains 1 VP for each Scenario Objective destroyed by the end of the game.
+    - Black gains 1 VP for each Scenario Objective not destroyed by the end of the game.
+  rules:
+    - rule: resetSP
+      turns: 
+        - 4
+        - 7
+    - rule: special
+      description: Black sets up Pool Terrain.
+    - rule: special
+      description: Scenario Objectives are [Destructible].
+  deployment: baseline centreline
+raid supply lines:
+  title: Raid Supply Lines
+  length:
+    mode: fixed
+    turns: 4
+  zones:
+    - xy:
+        - 2
+        - 6
+      size: 4
+      alignment: Black
+    - xy:
+        - 10
+        - 10
+      size: 4
+      alignment: Black
+    - xy:
+        - 18
+        - 14
+      size: 4
+      alignment: Black
+  vps:
+    - player with most SP End Phase Turn 2.
+    - player with most SP End Phase Turn 3.
+    - player with most SP End Phase Turn 4.
+  rules:
+    - rule: resetSP
+      turns: 
+        - 4
+        - 7
+    - rule: special
+      description: Black has half the Rice as White to recruit their Warband.
+  deployment: corner edge
+assassination:
+  title: Assassination
+  length:
+    mode: fixed
+    turns: 4
+  vim: true
+  vps:
+    - At the end of Turn 2, 3, & 4 Black scores 1 VP in the End Phase if their VIM is on the battlefield
+    - If the VIM was Killed or Removed From Play at the end of Turn 1 or 2, in the End Phase White Player scores 3 VP.
+    - If the VIM was Killed or Removed From Play at the end of Turn 3, in the End Phase White Player scores 2 VPs.
+    - If the VIM was Killed or Removed From Play at the end of Turn 4, in the End Phase White Player scores 1 VP.
+    - White Player loses one Victory Point if they Killed or Removed from Play any Enemy model other than the VIM (excluding Insignificant models).
+  rules:
+    - rule: special
+      description: Sound the Alarm [Black].
+    - rule: special
+      description: Black sets up Pool Terrain.
+    - rule: special
+      description: Black has a Nominated VIM.
+    - rule: special
+      description: White has no VIM.
   deployment: baseline

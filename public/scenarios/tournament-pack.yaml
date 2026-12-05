@@ -75,9 +75,9 @@ omaju:
     - action: influence
       type: simple
   vps:
-    - player with most White Scenario Objectives in the End Phase of Turn 2.
-    - player with most White Scenario Objectives in the End Phase of Turn 4.
-    - player with most White Scenario Objectives in the End Phase of Turn 6.
+    - player with most Friendly Scenario Objectives in the End Phase of Turn 2.
+    - player with most Friendly Scenario Objectives in the End Phase of Turn 4.
+    - player with most Friendly Scenario Objectives in the End Phase of Turn 6.
   rules:
     - rule: resetA
       turns:
@@ -111,9 +111,9 @@ sacred idols:
     - action: influence
       type: simple
   vps:
-    - player with most White Scenario Objectives in the End Phase of Turn 4.
-    - player with most White Scenario Objectives in the End Phase of Turn 5.
-    - player with most White Scenario Objectives in the End Phase of Turn 6.
+    - player with most Friendly Scenario Objectives in the End Phase of Turn 4.
+    - player with most Friendly Scenario Objectives in the End Phase of Turn 5.
+    - player with most Friendly Scenario Objectives in the End Phase of Turn 6.
   rules:
     - rule: decreasing
 shin keii:
@@ -333,7 +333,7 @@ muzukashi:
     - action: influence
       type: simple
   vps:
-    - player with most White Scenario Objectives in the End Phase of Turn 3.
+    - player with most Friendly Scenario Objectives in the End Phase of Turn 3.
     - player with most Scenario Points in the End Phase of Turn 5.
     - >-
       player whose VIM is closest to a Scenario Objective in the End Phase of
@@ -384,7 +384,7 @@ ninki:
     - action: influence
       type: simple
   vps:
-    - player with most White Scenario Objectives in the End Phase of Turn 4.
+    - player with most Friendly Scenario Objectives in the End Phase of Turn 4.
     - player with most Scenario Points in the End Phase of Turn 5.
     - player with most Scenario Points in the End Phase of Turn 6.
   rules:
@@ -428,7 +428,7 @@ osatsu:
     - action: influence
       type: complex
   vps:
-    - player with most White Scenario Objectives in the End Phase of Turn 4.
+    - player with most Friendly Scenario Objectives in the End Phase of Turn 4.
     - player with most Scenario Points in the End Phase of Turn 5.
     - player with most Scenario Points in the End Phase of Turn 6.
   rules:
