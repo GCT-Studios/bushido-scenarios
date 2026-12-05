@@ -37,7 +37,7 @@ function formatRule(originalRule) {
   }
 }
 
-function ScenarioCard({ scenario, id, printFriendly, measurementsOn, deploymentType }) {
+function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, deploymentType }) {
   const title = scenario.title ?? id;
   const length = scenario.length
     ? `${displayValue(scenario.length.mode)} game, ${scenario.length.turns} turns`
@@ -65,29 +65,15 @@ function ScenarioCard({ scenario, id, printFriendly, measurementsOn, deploymentT
         <div
           className={`print-board${printFriendly ? " print-friendly" : ""}${measurementsOn ? " with-measurements" : ""}`}
           role="img"
-          aria-label={`${title} board layout${measurementsOn ? " with measurements" : ""}`}
+          aria-label={`${title} board layout${measurementsOn ? " with measurements" : ""}${gridOn ? " with grid" : ""}`}
         >
-          {measurementsOn && (
-            <div className="board-measurements" aria-hidden="true">
-              {[0, 4, 8, 12, 16, 20, 24].map((value) => (
-                <span
-                  key={`x-${value}`}
-                  className="board-x-label"
-                  style={{ left: `${(value / 24) * 100}%` }}
-                >
-                  {value}
-                </span>
-              ))}
-              {[0, 4, 8, 12, 16, 20, 24].map((value) => (
-                <span
-                  key={`y-${value}`}
-                  className="board-y-label"
-                  style={{ top: `${(value / 24) * 100}%` }}
-                >
-                  {value}
-                </span>
-              ))}
-            </div>
+          {gridOn && (
+            <img
+              className="battlefield-grid"
+              src="/images/battlefield-grid.svg"
+              alt=""
+              aria-hidden="true"
+            />
           )}
 
           {objectives.map((marker, index) => (
@@ -240,11 +226,7 @@ export default function PrintScenarios() {
 
   return (
     <main className="print-page">
-      <header className="print-page-heading">
-        <div>
-          <h1>Print scenarios</h1>
-          <p>Select the scenarios and printing options.</p>
-        </div>
+      <header className="page-heading">
         <div className="print-actions">
           <button type="button" onClick={selectAll}>Select all</button>
           <button type="button" onClick={clearSelection}>Clear selection</button>
@@ -275,7 +257,7 @@ export default function PrintScenarios() {
           checked={gridOn}
           onChange={(event) => setGridOn(event.target.checked)}
           />
-          Grid
+          Grid (WiP)
           </label>
           <label className="checkbox-label">
           <input
@@ -283,7 +265,7 @@ export default function PrintScenarios() {
           checked={measurementsOn}
           onChange={(event) => setMeasurementsOn(event.target.checked)}
           />
-          Measurements
+          Measurements (WiP)
           </label>
       </fieldset>
 
@@ -337,7 +319,7 @@ export default function PrintScenarios() {
                     onClick={(event) => event.stopPropagation()}
                     onChange={(event) => updateDeploymentType(id, event.target.value)}
                   >
-                    <option value="">Add deployment type</option>
+                    <option value="" disabled>deployment</option>
                     <option value="baseline">Baseline</option>
                     <option value="cornerEdge">Corner Edge</option>
                     <option value="cornerSquare">Corner Square</option>
@@ -359,6 +341,7 @@ export default function PrintScenarios() {
               id={id}
               scenario={scenario}
               printFriendly={printFriendly}
+              gridOn={gridOn}
               measurementsOn={measurementsOn}
               deploymentType={deploymentOverrides[id] ?? scenario.deploymentType}
             />

@@ -11,19 +11,20 @@ function Root() {
   return (
     <>
       <nav className="page-nav" aria-label="Main navigation">
+      <h1>Bushido Scenario Tool</h1>
         <button
           type="button"
           aria-current={page === "editor" ? "page" : undefined}
           onClick={() => setPage("editor")}
         >
-          Composer
+          Editor
         </button>
         <button
           type="button"
           aria-current={page === "print" ? "page" : undefined}
           onClick={() => setPage("print")}
         >
-          Print
+          Printer
         </button>
       </nav>
       {page === "editor" ? <App /> : <PrintScenarios />}

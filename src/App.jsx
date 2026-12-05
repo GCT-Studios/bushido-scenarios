@@ -30,6 +30,7 @@ function isScenario(value) {
       "interactions",
       "vps",
       "rules",
+      "deployment",
     ].some((key) => Object.hasOwn(value, key))
   );
 }
@@ -389,11 +390,9 @@ export default function App() {
 
   return (
     <main className="app">
-    <h1>Scenario Composer</h1>
-
     <div className="toolbar">
     <fieldset>
-    <legend>Scenario Library</legend>
+    <legend>Library</legend>
     <label>
     <select
     value={selectedId}
@@ -488,21 +487,126 @@ export default function App() {
     </div>
 
     <div className="workspace">
-    <section className="left-column" aria-label="Scenario settings">
+
+    <section className="left-column" aria-label="Scenario preview">
     <fieldset>
-    <legend>VIM</legend>
-    <div className="component-littlebig">
-    <label className="checkbox-label">
+    <legend>Preview</legend>
     <input
-    type="checkbox"
-    checked={Boolean(draft.vim)}
-    onChange={(event) =>
-      updateDraft({ vim: event.target.checked })
-    }
+    type="text"
+    aria-label="Scenario title"
+    value={draft.title ?? ""}
+    placeholder={selectedId}
+    onChange={(event) => updateDraft({ title: event.target.value })}
     />
-    VIM
-    </label>
-    {draft.vim && (
+    <div
+    className="preview"
+    role="img"
+    aria-label={`${title} scenario preview`}
+    >
+    <img
+      className="battlefield-grid"
+      src="/images/battlefield-grid.svg"
+      alt=""
+      aria-hidden="true"
+    />
+    {(draft.objectives ?? []).map((marker, index) => (
+      <img
+      key={`objective-${index}`}
+      className="marker objective"
+      src={`/images/objectives/${marker.size}-${marker.alignment}.svg`}
+      alt=""
+      style={markerStyle(marker, 50 / MM_PER_INCH, true)}
+      />
+    ))}
+    {(draft.zones ?? []).map((marker, index) => (
+      <img
+      key={`zone-${index}`}
+      className="marker zone"
+      src={`/images/zones/${marker.size}-${marker.alignment}.svg`}
+      alt=""
+      style={markerStyle(marker, marker.size)}
+      />
+    ))}
+    </div>
+   {/* 
+    <button
+    type="button"
+    onClick={() => copyBoardAsImage(draft, false)}
+    aria-label="Copy board image"
+    title="Copy board image"
+    >
+    <i className="bi bi-copy" aria-hidden="true"></i>
+    </button>
+     */}
+    </fieldset>
+
+    <fieldset>
+    <legend>Victory Points</legend>
+    {(draft.vps ?? []).map((vp, index) => (
+      <div className="list-editor" key={`vp-${index}`}>
+      <p className="component-title">
+      VP {index + 1}
+      <button
+      type="button"
+      className="secondary-button danger-button"
+      onClick={() => removeVp(index)}
+      aria-label={`Remove victory point ${index + 1}`}
+      >
+      <i
+      className="bi bi-dash-square-fill"
+      aria-hidden="true"
+      ></i>
+      </button>
+      </p>
+      <textarea
+      rows="2"
+      aria-label={`Victory point ${index + 1}`}
+      value={vp}
+      onChange={(event) => updateVp(index, event.target.value)}
+      />
+      </div>
+    ))}
+    <button
+    type="button"
+    className="create-button"
+    onClick={addVp}
+    aria-label="Add victory point"
+    >
+    <i className="bi bi-plus-square-fill" aria-hidden="true"></i>
+    </button>
+    </fieldset>
+    </section>
+    
+    <section className="right-column" aria-label="Scenario settings">
+
+    {draft.length && (
+      <fieldset>
+      <legend>Game Length</legend>
+      <div className="component-biglittle">
+      <select
+      aria-label="Game length mode"
+      value={draft.length.mode}
+      onChange={(event) => updateLength("mode", event.target.value)}
+      >
+      <option value="fixed">Fixed</option>
+      <option value="variable">Variable</option>
+      </select>
+      <input
+      aria-label="Game length turns"
+      type="number"
+      min="1"
+      value={draft.length.turns}
+      onChange={(event) =>
+        updateLength("turns", event.target.value)
+      }
+      />
+      </div>
+      </fieldset>
+    )}
+    
+    <fieldset>
+    <legend>Options</legend>
+    <div className="component-2columns">
       <select
       aria-label="VIM type"
       value={draft.vimType ?? ""}
@@ -511,14 +615,24 @@ export default function App() {
       }
       required
       >
-      <option value="" disabled>
-      Select a VIM type
-      </option>
+      <option value="" disabled>Define VIM type</option>
       <option value="hidden">Hidden</option>
       <option value="open">Open</option>
       <option value="nominated">Nominated</option>
       </select>
-    )}
+      <select
+      aria-label="Deployment"
+      value={draft.deployment ?? ""}
+      onChange={(event) =>
+        updateDraft({ deployment: event.target.value })
+      }
+      required
+      >
+      <option value="" disabled>Define deployment type</option>
+      <option value="baseline">Baseline</option>
+      <option value="corner edge">Corner Edge</option>
+      <option value="corner square">Corner Square</option>
+      </select>
     </div>
     </fieldset>
 
@@ -636,74 +750,77 @@ export default function App() {
       );
     })}
 
-    <fieldset>
-    <legend>Interactions</legend>
-    {(draft.interactions ?? []).map((interaction, index) => (
-      <div className="list-editor" key={`interaction-${index}`}>
-      <p className="component-title">
-      Interaction {index + 1}
+    {(draft.objectives ?? []).length > 0 && (
+      <fieldset>
+      <legend>Interactions</legend>
+      {(draft.interactions ?? []).map((interaction, index) => (
+        <div className="list-editor" key={`interaction-${index}`}>
+        <p className="component-title">
+        Interaction {index + 1}
+        <button
+        type="button"
+        className="secondary-button danger-button"
+        onClick={() => removeInteraction(index)}
+        aria-label={`Remove interaction ${index + 1}`}
+        >
+        <i
+        className="bi bi-dash-square-fill"
+        aria-hidden="true"
+        ></i>
+        </button>
+        </p>
+        <div className="component-biglittlebig">
+        <select
+        aria-label={`Interaction ${index + 1} action`}
+        value={interaction.action ?? ""}
+        onChange={(event) =>
+          updateInteraction(index, { action: event.target.value })
+        }
+        >
+        <option value="">Select an action</option>
+        <option value="prayer">Prayer</option>
+        <option value="influence">Influence</option>
+        </select>
+        <select
+        aria-label={`Interaction ${index + 1} quantity`}
+        value={interaction.quantity ?? ""}
+        onChange={(event) =>
+          updateInteraction(index, {
+            quantity: event.target.value
+            ? Number(event.target.value)
+            : undefined,
+          })
+        }
+        >
+        <option value="">None</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        </select>
+        <select
+        aria-label={`Interaction ${index + 1} type`}
+        value={interaction.type ?? ""}
+        onChange={(event) =>
+          updateInteraction(index, { type: event.target.value })
+        }
+        >
+        <option value="">Select a type</option>
+        <option value="simple">Simple</option>
+        <option value="complex">Complex</option>
+        </select>
+        </div>
+        </div>
+      ))}
+
       <button
       type="button"
-      className="secondary-button danger-button"
-      onClick={() => removeInteraction(index)}
-      aria-label={`Remove interaction ${index + 1}`}
+      className="create-button"
+      onClick={addInteraction}
+      aria-label="Add interaction"
       >
-      <i
-      className="bi bi-dash-square-fill"
-      aria-hidden="true"
-      ></i>
+      <i className="bi bi-plus-square-fill" aria-hidden="true"></i>
       </button>
-      </p>
-      <div className="component-biglittlebig">
-      <select
-      aria-label={`Interaction ${index + 1} action`}
-      value={interaction.action ?? ""}
-      onChange={(event) =>
-        updateInteraction(index, { action: event.target.value })
-      }
-      >
-      <option value="">Select an action</option>
-      <option value="prayer">Prayer</option>
-      <option value="influence">Influence</option>
-      </select>
-      <select
-      aria-label={`Interaction ${index + 1} quantity`}
-      value={interaction.quantity ?? ""}
-      onChange={(event) =>
-        updateInteraction(index, {
-          quantity: event.target.value
-          ? Number(event.target.value)
-          : undefined,
-        })
-      }
-      >
-      <option value="">None</option>
-      <option value="5">5</option>
-      <option value="6">6</option>
-      </select>
-      <select
-      aria-label={`Interaction ${index + 1} type`}
-      value={interaction.type ?? ""}
-      onChange={(event) =>
-        updateInteraction(index, { type: event.target.value })
-      }
-      >
-      <option value="">Select a type</option>
-      <option value="simple">Simple</option>
-      <option value="complex">Complex</option>
-      </select>
-      </div>
-      </div>
-    ))}
-    <button
-    type="button"
-    className="create-button"
-    onClick={addInteraction}
-    aria-label="Add interaction"
-    >
-    <i className="bi bi-plus-square-fill" aria-hidden="true"></i>
-    </button>
-    </fieldset>
+      </fieldset>
+    )}
 
     <fieldset>
     <legend>Rules</legend>
@@ -798,111 +915,6 @@ export default function App() {
     </fieldset>
     </section>
 
-    <section className="right-column" aria-label="Scenario preview">
-    <fieldset>
-    <legend>Preview</legend>
-    <input
-    type="text"
-    aria-label="Scenario title"
-    value={draft.title ?? ""}
-    placeholder={selectedId}
-    onChange={(event) => updateDraft({ title: event.target.value })}
-    />
-    <div
-    className="preview"
-    role="img"
-    aria-label={`${title} scenario preview`}
-    >
-    {(draft.objectives ?? []).map((marker, index) => (
-      <img
-      key={`objective-${index}`}
-      className="marker objective"
-      src={`/images/objectives/${marker.size}-${marker.alignment}.svg`}
-      alt=""
-      style={markerStyle(marker, 50 / MM_PER_INCH, true)}
-      />
-    ))}
-    {(draft.zones ?? []).map((marker, index) => (
-      <img
-      key={`zone-${index}`}
-      className="marker zone"
-      src={`/images/zones/${marker.size}-${marker.alignment}.svg`}
-      alt=""
-      style={markerStyle(marker, marker.size)}
-      />
-    ))}
-    </div>
-    <button
-    type="button"
-    onClick={() => copyBoardAsImage(draft, false)}
-    aria-label="Copy board image"
-    title="Copy board image"
-    >
-    <i className="bi bi-copy" aria-hidden="true"></i>
-    </button>
-    </fieldset>
-
-    {draft.length && (
-      <fieldset>
-      <legend>Game Length</legend>
-      <div className="component-biglittle">
-      <select
-      aria-label="Game length mode"
-      value={draft.length.mode}
-      onChange={(event) => updateLength("mode", event.target.value)}
-      >
-      <option value="fixed">Fixed</option>
-      <option value="variable">Variable</option>
-      </select>
-      <input
-      aria-label="Game length turns"
-      type="number"
-      min="1"
-      value={draft.length.turns}
-      onChange={(event) =>
-        updateLength("turns", event.target.value)
-      }
-      />
-      </div>
-      </fieldset>
-    )}
-
-    <fieldset>
-    <legend>Victory Points</legend>
-    {(draft.vps ?? []).map((vp, index) => (
-      <div className="list-editor" key={`vp-${index}`}>
-      <p className="component-title">
-      VP {index + 1}
-      <button
-      type="button"
-      className="secondary-button danger-button"
-      onClick={() => removeVp(index)}
-      aria-label={`Remove victory point ${index + 1}`}
-      >
-      <i
-      className="bi bi-dash-square-fill"
-      aria-hidden="true"
-      ></i>
-      </button>
-      </p>
-      <textarea
-      rows="2"
-      aria-label={`Victory point ${index + 1}`}
-      value={vp}
-      onChange={(event) => updateVp(index, event.target.value)}
-      />
-      </div>
-    ))}
-    <button
-    type="button"
-    className="create-button"
-    onClick={addVp}
-    aria-label="Add victory point"
-    >
-    <i className="bi bi-plus-square-fill" aria-hidden="true"></i>
-    </button>
-    </fieldset>
-    </section>
     </div>
     </main>
   );

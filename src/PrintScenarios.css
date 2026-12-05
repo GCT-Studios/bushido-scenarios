@@ -8,18 +8,13 @@
   text-align: left;
 }
 
-.print-page-heading {
+.page-heading {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1rem;
-}
-
-.print-page-heading h1 {
-  margin: 0 0 0.25rem;
-  font-size: 2rem;
 }
 
 .print-actions {
@@ -115,6 +110,15 @@
   background-size: 100% 100%;
 }
 
+.battlefield-grid {
+  position: absolute;
+  inset: 2;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .print-board.print-friendly {
   position: relative;
   width: 100%;
@@ -140,14 +144,6 @@
   position: relative;
   width: 100%;
   height: 100%;
-}
-
-.print-board .print-marker-wrap.objective {
-  z-index: 2;
-}
-
-.print-board .print-marker-wrap.zone {
-  z-index: 1;
 }
 
 .print-scenario-details p {
@@ -194,7 +190,6 @@
   border: 0;
   }
 
-  .page-nav,
   .print-page-heading,
   .print-options-panel,
   .print-selection-panel,
