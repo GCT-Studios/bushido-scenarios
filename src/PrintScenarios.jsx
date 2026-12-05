@@ -67,6 +67,15 @@ function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, dep
           role="img"
           aria-label={`${title} board layout${measurementsOn ? " with measurements" : ""}${gridOn ? " with grid" : ""}`}
         >
+          {printFriendly ? "" : (
+            <img
+              className="battlefield"
+              src="/images/battlefield.webp"
+              alt=""
+              aria-hidden="true"
+            />
+          )}
+
           {gridOn && (
             <img
               className="battlefield-grid"

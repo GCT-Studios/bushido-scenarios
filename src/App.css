@@ -219,7 +219,6 @@ legend {
   overflow: hidden;
   border: 1px solid #aaa;
   background: #f2f2f2;
-  background-image: url("/images/battlefield.webp");
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100% 100%;
@@ -228,9 +227,18 @@ legend {
 .preview img {
   position: absolute;
   display: block;
-  max-width: none;
   object-fit: contain;
   pointer-events: none;
+}
+
+.battlefield {
+  max-width: 100%;
+  z-index: 1;
+}
+
+.battlefield-grid {
+  max-width: 100%;
+  z-index: 2;
 }
 
 .objective {

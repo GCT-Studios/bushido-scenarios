@@ -504,6 +504,12 @@ export default function App() {
     aria-label={`${title} scenario preview`}
     >
     <img
+      className="battlefield"
+      src="/images/battlefield.webp"
+      alt=""
+      aria-hidden="true"
+    />
+    <img
       className="battlefield-grid"
       src="/images/battlefield-grid.svg"
       alt=""

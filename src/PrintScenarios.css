@@ -104,19 +104,9 @@
   aspect-ratio: 1;
   overflow: hidden;
   border: 1px solid #555;
-  background-image: url("/images/battlefield.webp");
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100% 100%;
-}
-
-.battlefield-grid {
-  position: absolute;
-  inset: 2;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
 }
 
 .print-board.print-friendly {
@@ -132,7 +122,6 @@
 .print-board img {
   position: absolute;
   display: block;
-  max-width: none;
   object-fit: contain;
 }
 
