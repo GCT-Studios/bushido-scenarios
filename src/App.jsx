@@ -25,7 +25,7 @@ function isScenario(value) {
       "title",
       "objectives",
       "zones",
-      "vim",
+      "format",
       "length",
       "interactions",
       "vps",
@@ -393,7 +393,6 @@ export default function App() {
     <div className="toolbar">
     <fieldset>
     <legend>Library</legend>
-    <label>
     <select
     value={selectedId}
     onChange={(event) => selectScenario(event.target.value)}
@@ -418,7 +417,6 @@ export default function App() {
       </optgroup>
     )}
     </select>
-    </label>
 
     <span className="scenario-buttons">
     <button
@@ -585,6 +583,26 @@ export default function App() {
     
     <section className="right-column" aria-label="Scenario settings">
 
+    {draft.format && (
+      <fieldset>
+      <legend>Format</legend>
+      <div className="component-2columns">
+        <input
+          aria-label={`Format ${index + 1} format`}
+          value={(format ?? []).join(", ")}
+          onChange={(event) => {
+            const format = event.target.value
+            .split(",")
+            .map((format) => turn.format())
+            .filter(Boolean)
+            .map(Text)
+            updateRule(index, { format });
+          }}
+          />
+      </div>
+      </fieldset>
+    )}
+
     {draft.length && (
       <fieldset>
       <legend>Game Length</legend>
@@ -594,7 +612,7 @@ export default function App() {
       value={draft.length.mode}
       onChange={(event) => updateLength("mode", event.target.value)}
       >
-      <option value="fixed">Fixed</option>
+      <option value="Fixed">Fixed</option>
       <option value="Variable">Variable</option>
       </select>
       <input

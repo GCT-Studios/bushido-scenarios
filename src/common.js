@@ -27,7 +27,7 @@ export function createEmptyScenario() {
         title: "Untitled scenario",
         objectives: [],
         zones: [],
-        vim: false,
+        format: [],
         length: { mode: "fixed", turns: 6 },
         interactions: [],
         vps: [],

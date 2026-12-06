@@ -127,7 +127,7 @@ function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, dep
           <p><strong>Deployment:</strong> {displayValue(deploymentType)}</p>
           <p>
             <strong>VIM:</strong>{" "}
-            {scenario.vim
+            {scenario.format?.includes("VIM")
               ? `Yes${scenario.vimType ? ` — ${displayValue(scenario.vimType)}` : ""}`
               : "No"}
           </p>
