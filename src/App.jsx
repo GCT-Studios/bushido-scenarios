@@ -585,22 +585,7 @@ export default function App() {
 
     <fieldset>
       <legend>Format</legend>
-      {(draft.format ?? []).map((format, index) => (
-    <div className="list-editor" key={`format-${index}`}>
-      <input
-        aria-label={`Format ${index + 1}`}
-        value={format}
-        onChange={(event) =>
-          updateDraft((current) => ({
-            ...current,
-            format: (current.format ?? []).map((item, itemIndex) =>
-              itemIndex === index ? event.target.value : item,
-            ),
-          }))
-        }
-      />
-      </div>
-  ))}
+
     </fieldset>
 
     {draft.length && (
