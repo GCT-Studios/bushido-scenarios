@@ -1,6 +1,6 @@
 depletion:
   title: Depletion
-  type: 2 players
+  format: 2 players
   objectives:
     - xy:
         - 6
@@ -51,7 +51,7 @@ depletion:
         - 4
 omaju:
   title: Omaju
-  type: 2 players
+  format: 2 players
   objectives:
     - xy:
         - 6
@@ -87,7 +87,7 @@ omaju:
       description: The first Influence Action of the game (not per player) is Complex.
 sacred idols:
   title: Sacred Idols
-  type: 2 players
+  format: 2 players
   objectives:
     - xy:
         - 6
@@ -118,7 +118,7 @@ sacred idols:
     - rule: decreasing
 shin keii:
   title: Shin Keii
-  type: 2 players
+  format: 2 players
   objectives:
     - xy:
         - 6
@@ -168,7 +168,7 @@ shin keii:
         - 5
 ryodo:
   title: Ryodo
-  type: 2 players
+  format: 2 players
   zones:
     - xy:
         - 2
@@ -199,7 +199,7 @@ ryodo:
         - 5
 ryu-seikyuu:
   title: Ryu-Seikyuu
-  type: 2 players
+  format: 2 players
   zones:
     - xy:
         - 3
@@ -231,7 +231,7 @@ ryu-seikyuu:
         - 6
 botoku:
   title: Botokū
-  type: 2 players
+  format: 2 players
   objectives:
     - xy:
         - 18
@@ -342,7 +342,7 @@ muzukashi:
     - rule: decreasing
 ninki:
   title: Ninki
-  type: 2 players
+  format: 2 players
   objectives:
     - xy:
         - 6
@@ -393,7 +393,7 @@ ninki:
         - 6
 osatsu:
   title: Ōsatsu
-  type: 2 players
+  format: 2 players
   objectives:
     - xy:
         - 6

@@ -1,6 +1,6 @@
 keii-chan:
   title: Keii-Chan
-  type: 2 players
+  format: 2 players
   objectives:
     - xy:
         - 6
@@ -43,7 +43,7 @@ keii-chan:
     - 3 VPs to the player with the most Scenario Points in the End Phase of the last Turn.
 idols-chan:
   title: Idols-Chan
-  type: 2 players
+  format: 2 players
   objectives:
     - xy:
         - 6
@@ -135,7 +135,7 @@ seigyo-chan:
     - player whose VIM is closest to a Scenario Objective End Phase of the last Turn.
 osatsu-chan:
   title: Ōsatsu-Chan
-  type: 2 players
+  format: 2 players
   objectives:
     - xy:
         - 6

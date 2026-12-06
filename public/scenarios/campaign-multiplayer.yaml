@@ -154,7 +154,7 @@ alliances:
   deployment: 4P corner square
 ma jan:
   title: Mâ Jan
-  type: 4 players
+  format: 4 players
   length:
     mode: fixed
     turns: 10
@@ -194,7 +194,7 @@ ma jan:
   deployment: 4P baseline
 kami seisen:
   title: Kami Seisen
-  type: 4 players
+  format: 4 players
   objectives:
     - xy:
         - 7
@@ -242,7 +242,7 @@ kami seisen:
       description: Green can only Pray at the white objective.
 mittsu-tattaki:
   title: Mittsu-Tattaki
-  type: 3 players
+  format: 3 players
   objectives:
     - xy:
         - 12
@@ -283,7 +283,7 @@ mittsu-tattaki:
       description: Black can only Pray at the white objective.
 daisansha akunin:
   title: Daisansha Akunin
-  type: 3 players
+  format: 3 players
   zones:
     - xy:
         - 10
