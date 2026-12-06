@@ -1,0 +1,229 @@
+keii-chan:
+  title: Keii-Chan
+  type: 2 players
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 8
+        - 6
+      size: 30
+      alignment: Black
+    - xy:
+        - 16
+        - 6
+      size: 30
+      alignment: Black
+    - xy:
+        - 18
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 16
+        - 18
+      size: 30
+      alignment: White
+    - xy:
+        - 8
+        - 18
+      size: 30
+      alignment: White
+  length:
+    mode: Variable
+    turns: 3
+  interactions:
+    - action: Prayer
+      type: Simple
+      quantity: 5
+  vps:
+    - 3 VPs to the player with the most Scenario Points in the End Phase of the last Turn.
+idols-chan:
+  title: Idols-Chan
+  type: 2 players
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 12
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 18
+        - 12
+      size: 30
+      alignment: neutral
+  length:
+    mode: Variable
+    turns: 3
+  interactions:
+    - action: Influence
+      type: Simple
+  vps:
+    - each player receives 1 VP for each Friendly Scenario Objectives in the End Phase of the last Turn.
+  deployment: Corner Square
+ryodo-chan:
+  title: Ryodo-Chan
+  type:
+    - 2 players
+    - VIM
+  zones:
+    - xy:
+        - 2
+        - 6
+      size: 4
+      alignment: neutral
+    - xy:
+        - 10
+        - 10
+      size: 4
+      alignment: neutral
+    - xy:
+        - 18
+        - 14
+      size: 4
+      alignment: neutral
+  interactions:
+    - action: Influence
+      type: Simple
+  length:
+    mode: Variable
+    turns: 3
+  vps:
+    - player with the most Friendly Scenario Objectives End Phase Turn 2.
+    - player with the most Friendly Scenario Objectives End Phase Turn 3.
+    - player whose VIM is closest to a Scenario Objective End Phase of the final Turn.
+  rules:
+    - rule: Decreasing
+seigyo-chan:
+  title: Seigyo-Chan
+  type:
+    - 2 players
+    - VIM
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 12
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 18
+        - 12
+      size: 30
+      alignment: neutral
+  length:
+    mode: Variable
+    turns: 3
+  interactions:
+    - action: Influence
+      type: Simple
+  vps:
+    - player with the most Friendly Scenario Objective End Phase of Turn 2.
+    - player with the most Friendly Scenario Objective End Phase of Turn 3.
+    - player whose VIM is closest to a Scenario Objective End Phase of the last Turn.
+osatsu-chan:
+  title: Ōsatsu-Chan
+  type: 2 players
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 12
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 18
+        - 12
+      size: 30
+      alignment: neutral
+  zones:
+    - xy:
+        - 2
+        - 8
+      size: 8
+      alignment: neutral
+    - xy:
+        - 14
+        - 8
+      size: 8
+      alignment: neutral
+  length:
+    mode: Fixed
+    turns: 4
+  interactions:
+    - action: Influence
+      type: Complex
+  vps:
+    - player with most Friendly Scenario Objectives End Phase Turn 2.
+    - player with most Scenario Points End Phase Turn 3.
+    - player with most Scenario Points End Phase Turn 4.
+  rules:
+    - rule: Reset Scenario Points
+      turns:
+        - 3
+        - 4
+    - rule: special
+      description: The Alignment of the Zones changes to match the Alignment of the Objective at the centre of that Zone.
+cardio-chan:
+  title: Cardio-Chan
+  type:
+    - 2 players
+    - VIM
+  objectives:
+    - xy:
+        - 8
+        - 6
+      size: any
+      alignment: neutral1
+    - xy:
+        - 16
+        - 6
+      size: any
+      alignment: neutral2
+    - xy:
+        - 18
+        - 12
+      size: any
+      alignment: neutral3
+    - xy:
+        - 16
+        - 18
+      size: any
+      alignment: neutral4
+    - xy:
+        - 8
+        - 18
+      size: any
+      alignment: neutral5
+    - xy:
+        - 6
+        - 12
+      size: any
+      alignment: neutral6
+  length:
+    mode: Fixed
+    turns: 4
+  vps:
+    - player whose VIM is closest to the Primary Scenario Objective End Phase of Turn 2.
+    - player whose VIM is closest to the Primary Scenario Objective End Phase of Turn 3.
+    - player whose VIM is closest to the Primary Scenario Objective End Phase of Turn 4.
+  rules:
+    - rule: Recurring VIM
+    - rule: special
+      description: After the Tactical Test, at the start of Turns 1, 2, and 3, the Active Player rolls one D6. The result is the Primary Scenario Objective for that Turn and cannot be again. Re-roll as necessary.

@@ -1,191 +1,3 @@
-kingmaker:
-  title: Kingmaker
-  type: 3 players
-  vim: true
-  vimType: hidden
-  length:
-    mode: fixed
-    turns: 6
-  vps:
-    - player whose VIM is in play End Phase last Turn.
-    - for Killing or removing from play an opponent's VIM (may only be scored once per player)
-    - while the Active Player, reveal your VIM on the Centre Point.
-  rules:
-    - rule: special
-      description: Players may not place terrain within 3" of the Centre Point.
-  deployment: 4P baseline
-he who wields the knife:
-  title: He Who Wields the Knife
-  type: 3 players
-  length:
-    mode: fixed
-    turns: 6
-  objectives:
-    - xy:
-        - 12
-        - 12
-      size: any
-      alignment: neutral
-  zones:
-    - xy:
-        - 10
-        - 16
-      size: 4
-      alignment: White
-    - xy:
-        - 5
-        - 7
-      size: 4
-      alignment: Black
-    - xy:
-        - 15
-        - 7
-      size: 4
-      alignment: Purple
-  interactions:
-    - action: resetSP
-      type: Simple
-  vps:
-    - player whose VIM is in play End Phase last Turn.
-    - for Killing or removing from play an opponent's VIM (may only be scored once per player)
-    - while the Active Player, reveal your VIM on the Centre Point.
-  rules:
-    - rule: special
-      description: Performing a Simple Scenario Action on the Scenario Objective will Reset Scenario Points immediately.
-  deployment: 3P baseline
-teki no gunzei:
-  title: Teki no Gunzei
-  type: 4 players
-  vim: true
-  length:
-    mode: fixed
-    turns: 6
-  objectives:
-    - xy:
-        - 12
-        - 12
-      size: any
-      alignment: neutral
-  interactions:
-    - action: influence
-      type: Simple
-  vps:
-    - player with most SP End Phase Turn 2.
-    - player with most SP End Phase Turn 4.
-    - player with most SP End Phase Turn 6.
-  rules:
-    - rule: resetSP
-      turns:
-        - 3
-        - 5
-    - rule: Recurring VIM
-    - rule: special
-      description: Only the VIM may declare Scenario Actions.
-    - rule: special
-      description: Players cannot use effects on Profile and Special cards that allow additional Scenario Points to be scored.
-    - rule: special
-      description: In the End Phase of each Turn score one Scenario Point if you control the Scenario Objective.
-  deployment: 4P corner square
-battle of four armies:
-  title: Battle of Four Armies
-  type: 4 players
-  vim: true
-  vimType: hidden
-  length:
-    mode: fixed
-    turns: 10
-  vps:
-    - player with most SP End Phase Turn 3
-    - player with most SP End Phase Turn 6
-    - player with most SP End Phase Turn 10
-  rules:
-    - rule: resetSP
-      turns:
-        - 4
-        - 7
-    - rule: special
-      description: VIMs count as 5 models in the End Phase, rather than 1 model, in a Scenario Zone once revealed by their owner.
-    - rule: special
-      description: Players may voluntarily reveal their VIM while the Active Player.
-    - rule: special
-      description: Deployment Zones are also Scenario Zones Friendly to that player.
-  deployment: 4P corner square
-alliances:
-  title: Alliances
-  type: 4 players
-  vim: true
-  length:
-    mode: fixed
-    turns: 10
-  objectives:
-    - xy:
-        - 6
-        - 12
-      size: 30
-      alignment: neutral
-    - xy:
-        - 12
-        - 12
-      size: 30
-      alignment: neutral
-    - xy:
-        - 18
-        - 12
-      size: 30
-      alignment: neutral
-  interactions:
-    - action: influence
-      type: Simple
-  vps:
-    - team with most Friendly Scenario Objectives End Phase Turn 3.
-    - team with most Friendly Scenario Objectives End Phase Turn 6.
-    - team with most Friendly Scenario Objectives End Phase Turn 10.
-  rules:
-    - rule: special
-      description: Only VIMs may perform Scenario Actions.
-    - rule: special
-      description: After deployment, players consider allied Warband models as Friendly models.
-  deployment: 4P corner square
-ma jan:
-  title: Mâ Jan
-  type: 4 players
-  length:
-    mode: fixed
-    turns: 10
-  objectives:
-    - xy:
-        - 6
-        - 12
-      size: any
-      alignment: neutral
-    - xy:
-        - 12
-        - 6
-      size: any
-      alignment: neutral
-    - xy:
-        - 18
-        - 12
-      size: any
-      alignment: neutral
-    - xy:
-        - 12
-        - 18
-      size: any
-      alignment: neutral
-  interactions:
-    - action: influence
-      type: Simple
-  vps:
-    - team with most Friendly Scenario Objectives End Phase Turn 3.
-    - team with most Friendly Scenario Objectives End Phase Turn 6.
-    - team with most Friendly Scenario Objectives End Phase Turn 10.
-  rules:
-    - rule: special
-      description: Allied players deploy opposite each other.
-    - rule: special
-      description: After deployment, players consider allied Warband models as Friendly models.
-  deployment: 4P baseline
 last stand:
   title: Last Stand
   type:
@@ -246,8 +58,8 @@ infiltration:
       size: 30
       alignment: Black
   interactions:
-    - action: influence
-      type: simple
+    - action: Influence
+      type: Simple
   vps:
     - Each player gains 1 VP for each Friendly Scenario Objective at the end of the game.
   rules:
@@ -287,8 +99,8 @@ recon mission:
       size: 30
       alignment: Black
   interactions:
-    - action: influence
-      type: simple
+    - action: Influence
+      type: Simple
   vps:
     - Each player gains 1 VP for each Friendly Scenario Objective at the end of the game.
   rules:
@@ -325,15 +137,15 @@ attack the camp:
       size: 30
       alignment: Black
   interactions:
-    - action: prayer
-      type: simple
+    - action: Prayer
+      type: Simple
       value: 5
   vps:
     - player with most SP End Phase Turn 3.
     - player with most SP End Phase Turn 6.
     - player with most SP End Phase Turn 9.
   rules:
-    - rule: resetSP
+    - rule: Reset Scenario Points
       turns: 
         - 4
         - 7
@@ -368,7 +180,7 @@ destroy the towers:
     - White gains 1 VP for each Scenario Objective destroyed by the end of the game.
     - Black gains 1 VP for each Scenario Objective not destroyed by the end of the game.
   rules:
-    - rule: resetSP
+    - rule: Reset Scenario Points
       turns: 
         - 4
         - 7
@@ -405,7 +217,7 @@ ambush:
     - White gains 1 VP for each Scenario Objective destroyed by the end of the game.
     - Black gains 1 VP for each Scenario Objective not destroyed by the end of the game.
   rules:
-    - rule: resetSP
+    - rule: Reset Scenario Points
       turns: 
         - 4
         - 7
@@ -443,7 +255,7 @@ raid supply lines:
     - player with most SP End Phase Turn 3.
     - player with most SP End Phase Turn 4.
   rules:
-    - rule: resetSP
+    - rule: Reset Scenario Points
       turns: 
         - 4
         - 7
@@ -455,10 +267,10 @@ assassination:
   type:
     - 2 players
     - asymmetrical
+    - VIM
   length:
     mode: fixed
     turns: 4
-  vim: true
   vps:
     - At the end of Turn 2, 3, & 4 Black scores 1 VP in the End Phase if their VIM is on the battlefield
     - If the VIM was Killed or Removed From Play at the end of Turn 1 or 2, in the End Phase White Player scores 3 VP.

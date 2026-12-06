@@ -24,10 +24,10 @@ function formatRule(originalRule) {
   switch (rule.rule) {
     case "decreasing":
       return "Decreasing";
-    case "resetSP":
-      return `Reset SP${rule.turns?.length ? ` on turns ${rule.turns.join(", ")}` : ""}`;
-    case "resetA":
-      return `Reset A${rule.turns?.length ? ` on turns ${rule.turns.join(", ")}` : ""}`;
+    case "Reset Scenario Points":
+      return `Reset Scenario Points${rule.turns?.length ? ` on turns ${rule.turns.join(", ")}` : ""}`;
+    case "Reset Alignment":
+      return `Reset Alignment${rule.turns?.length ? ` on turns ${rule.turns.join(", ")}` : ""}`;
     case "special":
       return [rule.description, rule.value ? `Value: ${rule.value}` : ""]
         .filter(Boolean)
@@ -40,7 +40,7 @@ function formatRule(originalRule) {
 function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, deploymentType }) {
   const title = scenario.title ?? id;
   const length = scenario.length
-    ? `${displayValue(scenario.length.mode)} game, ${scenario.length.turns} turns`
+    ? `${displayValue(scenario.length.mode)} (${scenario.length.turns})`
     : "Not specified";
   const interactions = scenario.interactions ?? [];
   const objectives = scenario.objectives ?? [];
@@ -58,7 +58,6 @@ function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, dep
     <article className="print-scenario">
       <header className="print-scenario-header">
         <h2>{title}</h2>
-        <p>{length}</p>
       </header>
 
       <div className="print-scenario-layout">
@@ -124,6 +123,7 @@ function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, dep
         </div>
 
         <div className="print-scenario-details">
+          <p><strong>Game length:</strong> {length}</p>
           <p><strong>Deployment:</strong> {displayValue(deploymentType)}</p>
           <p>
             <strong>VIM:</strong>{" "}
@@ -131,15 +131,12 @@ function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, dep
               ? `Yes${scenario.vimType ? ` — ${displayValue(scenario.vimType)}` : ""}`
               : "No"}
           </p>
-          <p><strong>Objectives:</strong> {objectives.length}</p>
-          <p><strong>Zones:</strong> {zones.length}</p>
 
           {interactions.length > 0 && (
             <section>
-              <h3>Interactions</h3>
-              <ul>
+              <h3>Interactions:</h3>
                 {interactions.map((interaction, index) => (
-                  <li key={`interaction-${index}`}>
+                  <p key={`interaction-${index}`}>
                     {[interaction.action, interaction.type]
                       .filter(Boolean)
                       .map(displayValue)
@@ -147,29 +144,25 @@ function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, dep
                     {interaction.quantity != null
                       ? ` (quantity: ${interaction.quantity})`
                       : ""}
-                  </li>
+                  </p>
                 ))}
-              </ul>
             </section>
           )}
 
           {(scenario.vps ?? []).length > 0 && (
             <section>
-              <h3>Victory Points</h3>
-              <ul>
+              <h3>Victory Points:</h3>
+              <ol>
                 {scenario.vps.map((vp, index) => <li key={`vp-${index}`}>{vp}</li>)}
-              </ul>
+              </ol>
             </section>
           )}
 
           {(scenario.rules ?? []).length > 0 && (
             <section>
-              <h3>Rules</h3>
-              <ul>
                 {scenario.rules.map((rule, index) => (
-                  <li key={`rule-${index}`}>{formatRule(rule)}</li>
+                  <p key={`rule-${index}`}>{formatRule(rule)}</p>
                 ))}
-              </ul>
             </section>
           )}
         </div>

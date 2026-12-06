@@ -277,7 +277,7 @@ export default function App() {
       ...current,
       interactions: [
         ...(current.interactions ?? []),
-                              { action: "influence", type: "simple" },
+                              { action: "Influence", type: "Simple" },
       ],
     }));
   }
@@ -341,7 +341,7 @@ export default function App() {
         ? { rule: originalRule }
         : originalRule;
 
-        if (type === "resetSP" || type === "resetA") {
+        if (type === "Reset Scenario Points" || type === "Reset Alignment") {
           return { rule: type, turns: rule.turns ?? [] };
         }
 
@@ -595,7 +595,7 @@ export default function App() {
       onChange={(event) => updateLength("mode", event.target.value)}
       >
       <option value="fixed">Fixed</option>
-      <option value="variable">Variable</option>
+      <option value="Variable">Variable</option>
       </select>
       <input
       aria-label="Game length turns"
@@ -784,8 +784,8 @@ export default function App() {
         }
         >
         <option value="">Select an action</option>
-        <option value="prayer">Prayer</option>
-        <option value="influence">Influence</option>
+        <option value="Prayer">Prayer</option>
+        <option value="Influence">Influence</option>
         </select>
         <select
         aria-label={`Interaction ${index + 1} quantity`}
@@ -810,8 +810,8 @@ export default function App() {
         }
         >
         <option value="">Select a type</option>
-        <option value="simple">Simple</option>
-        <option value="complex">Complex</option>
+        <option value="Simple">Simple</option>
+        <option value="Complex">Complex</option>
         </select>
         </div>
         </div>
@@ -866,11 +866,11 @@ export default function App() {
         }
         >
         <option value="decreasing">Decreasing</option>
-        <option value="resetSP">Reset SP</option>
-        <option value="resetA">Reset A</option>
+        <option value="Reset Scenario Points">Reset SP</option>
+        <option value="Reset Alignment">Reset A</option>
         <option value="special">Special</option>
         </select>
-        {(rule.rule === "resetSP" || rule.rule === "resetA") && (
+        {(rule.rule === "Reset Scenario Points" || rule.rule === "Reset Alignment") && (
           <input
           aria-label={`Rule ${index + 1} turns`}
           value={(rule.turns ?? []).join(", ")}

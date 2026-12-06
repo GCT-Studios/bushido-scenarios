@@ -1,0 +1,320 @@
+kingmaker:
+  title: Kingmaker
+  type:
+    - 3 players
+    - VIM
+  vimType: hidden
+  length:
+    mode: fixed
+    turns: 6
+  vps:
+    - player whose VIM is in play End Phase last Turn.
+    - for Killing or removing from play an opponent's VIM (may only be scored once per player)
+    - while the Active Player, reveal your VIM on the Centre Point.
+  rules:
+    - rule: special
+      description: Players may not place terrain within 3" of the Centre Point.
+  deployment: 4P baseline
+he who wields the knife:
+  title: He Who Wields the Knife
+  type:
+    - 3 players
+    - VIM
+  length:
+    mode: fixed
+    turns: 6
+  objectives:
+    - xy:
+        - 12
+        - 12
+      size: any
+      alignment: neutral
+  zones:
+    - xy:
+        - 10
+        - 16
+      size: 4
+      alignment: White
+    - xy:
+        - 5
+        - 7
+      size: 4
+      alignment: Black
+    - xy:
+        - 15
+        - 7
+      size: 4
+      alignment: Purple
+  interactions:
+    - action: Reset Scenario Points
+      type: Simple
+  vps:
+    - player whose VIM is in play End Phase last Turn.
+    - for Killing or removing from play an opponent's VIM (may only be scored once per player)
+    - while the Active Player, reveal your VIM on the Centre Point.
+  rules:
+    - rule: special
+      description: Performing a Simple Scenario Action on the Scenario Objective will Reset Scenario Points immediately.
+  deployment: 3P baseline
+teki no gunzei:
+  title: Teki no Gunzei
+  type:
+    - 4 players
+    - VIM
+  length:
+    mode: fixed
+    turns: 6
+  objectives:
+    - xy:
+        - 12
+        - 12
+      size: any
+      alignment: neutral
+  interactions:
+    - action: Influence
+      type: Simple
+  vps:
+    - player with most SP End Phase Turn 2.
+    - player with most SP End Phase Turn 4.
+    - player with most SP End Phase Turn 6.
+  rules:
+    - rule: Reset Scenario Points
+      turns:
+        - 3
+        - 5
+    - rule: Recurring VIM
+    - rule: special
+      description: Only the VIM may declare Scenario Actions.
+    - rule: special
+      description: Players cannot use effects on Profile and Special cards that allow additional Scenario Points to be scored.
+    - rule: special
+      description: In the End Phase of each Turn score one Scenario Point if you control the Scenario Objective.
+  deployment: 4P corner square
+battle of four armies:
+  title: Battle of Four Armies
+  type:
+    - 4 players
+    - VIM
+  vimType: hidden
+  length:
+    mode: fixed
+    turns: 10
+  vps:
+    - player with most SP End Phase Turn 3
+    - player with most SP End Phase Turn 6
+    - player with most SP End Phase Turn 10
+  rules:
+    - rule: Reset Scenario Points
+      turns:
+        - 4
+        - 7
+    - rule: special
+      description: VIMs count as 5 models in the End Phase, rather than 1 model, in a Scenario Zone once revealed by their owner.
+    - rule: special
+      description: Players may voluntarily reveal their VIM while the Active Player.
+    - rule: special
+      description: Deployment Zones are also Scenario Zones Friendly to that player.
+  deployment: 4P corner square
+alliances:
+  title: Alliances
+  type:
+    - 4 players
+    - VIM
+  length:
+    mode: fixed
+    turns: 10
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 12
+        - 12
+      size: 30
+      alignment: neutral
+    - xy:
+        - 18
+        - 12
+      size: 30
+      alignment: neutral
+  interactions:
+    - action: Influence
+      type: Simple
+  vps:
+    - team with most Friendly Scenario Objectives End Phase Turn 3.
+    - team with most Friendly Scenario Objectives End Phase Turn 6.
+    - team with most Friendly Scenario Objectives End Phase Turn 10.
+  rules:
+    - rule: special
+      description: Only VIMs may perform Scenario Actions.
+    - rule: special
+      description: After deployment, players consider allied Warband models as Friendly models.
+  deployment: 4P corner square
+ma jan:
+  title: Mâ Jan
+  type: 4 players
+  length:
+    mode: fixed
+    turns: 10
+  objectives:
+    - xy:
+        - 6
+        - 12
+      size: any
+      alignment: neutral
+    - xy:
+        - 12
+        - 6
+      size: any
+      alignment: neutral
+    - xy:
+        - 18
+        - 12
+      size: any
+      alignment: neutral
+    - xy:
+        - 12
+        - 18
+      size: any
+      alignment: neutral
+  interactions:
+    - action: Influence
+      type: Simple
+  vps:
+    - team with most Friendly Scenario Objectives End Phase Turn 3.
+    - team with most Friendly Scenario Objectives End Phase Turn 6.
+    - team with most Friendly Scenario Objectives End Phase Turn 10.
+  rules:
+    - rule: special
+      description: Allied players deploy opposite each other.
+    - rule: special
+      description: After deployment, players consider allied Warband models as Friendly models.
+  deployment: 4P baseline
+kami seisen:
+  title: Kami Seisen
+  type: 4 players
+  objectives:
+    - xy:
+        - 7
+        - 17
+      size: any
+      alignment: White
+    - xy:
+        - 17
+        - 7
+      size: any
+      alignment: Black
+    - xy:
+        - 7
+        - 7
+      size: any
+      alignment: Purple
+    - xy:
+        - 17
+        - 17
+      size: any
+      alignment: Green
+  length:
+    mode: fixed
+    turns: 6
+  interactions:
+    - action: Prayer
+      type: Simple
+      quantity: 5
+  vps:
+    - player with most SP End Phase Turn 2
+    - player with most SP End Phase Turn 4
+    - player with most SP End Phase Turn 6
+  rules:
+    - rule: Reset Scenario Points
+      turns:
+        - 3
+        - 5
+    - rule: special
+      description: White can only Pray at the purple objective.
+    - rule: special
+      description: Purple can only Pray at the black objective.
+    - rule: special
+      description: Black can only Pray at the green objective.
+    - rule: special
+      description: Green can only Pray at the white objective.
+mittsu-tattaki:
+  title: Mittsu-Tattaki
+  type: 3 players
+  objectives:
+    - xy:
+        - 12
+        - 18
+      size: any
+      alignment: White
+    - xy:
+        - 7
+        - 9
+      size: any
+      alignment: Black
+    - xy:
+        - 17
+        - 9
+      size: any
+      alignment: Purple
+  length:
+    mode: fixed
+    turns: 6
+  interactions:
+    - action: Prayer
+      type: Simple
+      quantity: 6
+  vps:
+    - player with most SP End Phase Turn 2
+    - player with most SP End Phase Turn 4
+    - player with most SP End Phase Turn 6
+  rules:
+    - rule: Reset Scenario Points
+      turns:
+        - 3
+        - 5
+    - rule: special
+      description: White can only Pray at the purple objective.
+    - rule: special
+      description: Purple can only Pray at the black objective.
+    - rule: special
+      description: Black can only Pray at the white objective.
+daisansha akunin:
+  title: Daisansha Akunin
+  type: 3 players
+  zones:
+    - xy:
+        - 10
+        - 16
+      size: 4
+      alignment: White
+    - xy:
+        - 5
+        - 7
+      size: 4
+      alignment: Black
+    - xy:
+        - 15
+        - 7
+      size: 4
+      alignment: Purple
+  length:
+    mode: fixed
+    turns: 5
+  vps:
+    - player with most SP End Phase Turn 3
+    - player with most SP End Phase Turn 4
+    - player with most SP End Phase Turn 5
+  rules:
+    - rule: Reset Scenario Points
+      turns:
+        - 4
+        - 5
+    - rule: special
+      description: White can only score in the purple zones.
+    - rule: special
+      description: Purple can only score in the black zone.
+    - rule: special
+      description: Black can only score in the white zones.

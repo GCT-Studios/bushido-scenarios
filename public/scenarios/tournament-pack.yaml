@@ -33,11 +33,11 @@ depletion:
       size: any
       alignment: White
   length:
-    mode: variable
+    mode: Variable
     turns: 5
   interactions:
-    - action: prayer
-      type: simple
+    - action: Prayer
+      type: Simple
       quantity: 5
   vps:
     - player with most Scenario Points in the End Phase of Turn 2.
@@ -45,7 +45,7 @@ depletion:
     - player with most Scenario Points in the End Phase of the Last Turn.
   rules:
     - rule: decreasing
-    - rule: resetSP
+    - rule: Reset Scenario Points
       turns:
         - 3
         - 4
@@ -69,17 +69,17 @@ omaju:
       size: 30
       alignment: neutral
   length:
-    mode: fixed
+    mode: Fixed
     turns: 6
   interactions:
-    - action: influence
-      type: simple
+    - action: Influence
+      type: Simple
   vps:
     - player with most Friendly Scenario Objectives in the End Phase of Turn 2.
     - player with most Friendly Scenario Objectives in the End Phase of Turn 4.
     - player with most Friendly Scenario Objectives in the End Phase of Turn 6.
   rules:
-    - rule: resetA
+    - rule: Reset Alignment
       turns:
         - 3
         - 5
@@ -105,11 +105,11 @@ sacred idols:
       size: 30
       alignment: neutral
   length:
-    mode: fixed
+    mode: Fixed
     turns: 6
   interactions:
-    - action: influence
-      type: simple
+    - action: Influence
+      type: Simple
   vps:
     - player with most Friendly Scenario Objectives in the End Phase of Turn 4.
     - player with most Friendly Scenario Objectives in the End Phase of Turn 5.
@@ -151,18 +151,18 @@ shin keii:
       size: any
       alignment: White
   length:
-    mode: fixed
+    mode: Fixed
     turns: 6
   interactions:
-    - action: prayer
-      type: simple
+    - action: Prayer
+      type: Simple
       quantity: 5
   vps:
     - player with most Scenario Points in the End Phase of Turn 2.
     - player with most Scenario Points in the End Phase of Turn 4.
     - player with most Scenario Points in the End Phase of Turn 6.
   rules:
-    - rule: resetSP
+    - rule: Reset Scenario Points
       turns:
         - 3
         - 5
@@ -186,14 +186,14 @@ ryodo:
       size: 4
       alignment: White
   length:
-    mode: fixed
+    mode: Fixed
     turns: 6
   vps:
     - player with most Scenario Points in the End Phase of Turn 2.
     - player with most Scenario Points in the End Phase of Turn 4.
     - player with most Scenario Points in the End Phase of Turn 6.
   rules:
-    - rule: resetSP
+    - rule: Reset Scenario Points
       turns:
         - 3
         - 5
@@ -217,14 +217,14 @@ ryu-seikyuu:
       size: 4
       alignment: neutral
   length:
-    mode: fixed
+    mode: Fixed
     turns: 6
   vps:
     - player with most Scenario Points in the End Phase of Turn 2.
     - player with most Scenario Points in the End Phase of Turn 4.
     - player with most Scenario Points in the End Phase of Turn 6.
   rules:
-    - rule: resetSP
+    - rule: Reset Scenario Points
       turns:
         - 2
         - 4
@@ -250,11 +250,11 @@ botoku:
       size: 4
       alignment: neutral
   length:
-    mode: fixed
+    mode: Fixed
     turns: 6
   interactions:
-    - action: prayer
-      type: simple
+    - action: Prayer
+      type: Simple
       quantity: 6
   vps:
     - player with most Scenario Points in the End Phase of Turn 4.
@@ -264,7 +264,9 @@ botoku:
     - rule: decreasing
 ichi no riten:
   title: Ichi no Riten
-  type: 2 players
+  type:
+    - 2 players
+    - VIM
   zones:
     - xy:
         - 3
@@ -276,23 +278,22 @@ ichi no riten:
         - 6
       size: 8
       alignment: Black
-  vim: true
   length:
-    mode: variable
+    mode: Variable
     turns: 6
   vps:
     - player with most Scenario Points in the End Phase of Turn 3.
     - player with most Scenario Points in the End Phase of Turn 5.
-    - >-
-      player whose VIM is closest to the Opponent’s Table Edge in the End Phase
-      of the Last Turn.
+    - player whose VIM is closest to the Opponent's Table Edge in the End Phase of the Last Turn.
   rules:
-    - rule: resetSP
+    - rule: Reset Scenario Points
       turns:
         - 4
 muzukashi:
   title: Muzukashi
-  type: 2 players
+  type:
+    - 2 players
+    - VIM
   objectives:
     - xy:
         - 6
@@ -324,22 +325,19 @@ muzukashi:
         - 18
       size: any
       alignment: White
-  vim: true
   length:
-    mode: variable
+    mode: Variable
     turns: 5
   interactions:
-    - action: prayer
-      type: simple
+    - action: Prayer
+      type: Simple
       quantity: 5
-    - action: influence
-      type: simple
+    - action: Influence
+      type: Simple
   vps:
     - player with most Friendly Scenario Objectives in the End Phase of Turn 3.
     - player with most Scenario Points in the End Phase of Turn 5.
-    - >-
-      player whose VIM is closest to a Scenario Objective in the End Phase of
-      the Last Turn.
+    - player whose VIM is closest to a Scenario Objective in the End Phase of the Last Turn.
   rules:
     - rule: decreasing
 ninki:
@@ -377,20 +375,20 @@ ninki:
       size: any
       alignment: White
   length:
-    mode: fixed
+    mode: Fixed
     turns: 6
   interactions:
-    - action: prayer
-      type: simple
+    - action: Prayer
+      type: Simple
       quantity: 5
-    - action: influence
-      type: simple
+    - action: Influence
+      type: Simple
   vps:
     - player with most Friendly Scenario Objectives in the End Phase of Turn 4.
     - player with most Scenario Points in the End Phase of Turn 5.
     - player with most Scenario Points in the End Phase of Turn 6.
   rules:
-    - rule: resetSP
+    - rule: Reset Scenario Points
       turns:
         - 6
 osatsu:
@@ -424,17 +422,17 @@ osatsu:
       size: 8
       alignment: neutral
   length:
-    mode: fixed
+    mode: Fixed
     turns: 6
   interactions:
-    - action: influence
-      type: complex
+    - action: Influence
+      type: Complex
   vps:
     - player with most Friendly Scenario Objectives in the End Phase of Turn 4.
     - player with most Scenario Points in the End Phase of Turn 5.
     - player with most Scenario Points in the End Phase of Turn 6.
   rules:
-    - rule: resetSP
+    - rule: Reset Scenario Points
       turns:
         - 5
         - 6

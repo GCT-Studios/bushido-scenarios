@@ -1,4 +1,5 @@
 - Rule Book: rulebook.yaml
 - Tournament Pack: tournament-pack.yaml
-- Campaign Book: campaign-book.yaml
-- Campaign Update: campaign-update.yaml
+- Campaign Multiplayer: campaign-multiplayer.yaml
+- Campaign Asymmetrical: campaign-asymmetrical.yaml
+- Campaign Four Turns: campaign-four-turns.yaml
