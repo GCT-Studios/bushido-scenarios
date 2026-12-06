@@ -1,5 +1,6 @@
 depletion:
   title: Depletion
+  type: 2 players
   objectives:
     - xy:
         - 6
@@ -31,7 +32,6 @@ depletion:
         - 18
       size: any
       alignment: White
-  vim: false
   length:
     mode: variable
     turns: 5
@@ -51,6 +51,7 @@ depletion:
         - 4
 omaju:
   title: Omaju
+  type: 2 players
   objectives:
     - xy:
         - 6
@@ -67,7 +68,6 @@ omaju:
         - 12
       size: 30
       alignment: neutral
-  vim: false
   length:
     mode: fixed
     turns: 6
@@ -87,6 +87,7 @@ omaju:
       description: The first Influence Action of the game (not per player) is Complex.
 sacred idols:
   title: Sacred Idols
+  type: 2 players
   objectives:
     - xy:
         - 6
@@ -103,7 +104,6 @@ sacred idols:
         - 12
       size: 30
       alignment: neutral
-  vim: false
   length:
     mode: fixed
     turns: 6
@@ -118,6 +118,7 @@ sacred idols:
     - rule: decreasing
 shin keii:
   title: Shin Keii
+  type: 2 players
   objectives:
     - xy:
         - 6
@@ -149,7 +150,6 @@ shin keii:
         - 18
       size: any
       alignment: White
-  vim: false
   length:
     mode: fixed
     turns: 6
@@ -168,6 +168,7 @@ shin keii:
         - 5
 ryodo:
   title: Ryodo
+  type: 2 players
   zones:
     - xy:
         - 2
@@ -184,7 +185,6 @@ ryodo:
         - 14
       size: 4
       alignment: White
-  vim: false
   length:
     mode: fixed
     turns: 6
@@ -199,6 +199,7 @@ ryodo:
         - 5
 ryu-seikyuu:
   title: Ryu-Seikyuu
+  type: 2 players
   zones:
     - xy:
         - 3
@@ -215,7 +216,6 @@ ryu-seikyuu:
         - 10
       size: 4
       alignment: neutral
-  vim: false
   length:
     mode: fixed
     turns: 6
@@ -231,6 +231,7 @@ ryu-seikyuu:
         - 6
 botoku:
   title: Botokū
+  type: 2 players
   objectives:
     - xy:
         - 18
@@ -248,7 +249,6 @@ botoku:
         - 10
       size: 4
       alignment: neutral
-  vim: false
   length:
     mode: fixed
     turns: 6
@@ -264,6 +264,7 @@ botoku:
     - rule: decreasing
 ichi no riten:
   title: Ichi no Riten
+  type: 2 players
   zones:
     - xy:
         - 3
@@ -291,6 +292,7 @@ ichi no riten:
         - 4
 muzukashi:
   title: Muzukashi
+  type: 2 players
   objectives:
     - xy:
         - 6
@@ -342,6 +344,7 @@ muzukashi:
     - rule: decreasing
 ninki:
   title: Ninki
+  type: 2 players
   objectives:
     - xy:
         - 6
@@ -373,7 +376,6 @@ ninki:
         - 18
       size: any
       alignment: White
-  vim: false
   length:
     mode: fixed
     turns: 6
@@ -393,6 +395,7 @@ ninki:
         - 6
 osatsu:
   title: Ōsatsu
+  type: 2 players
   objectives:
     - xy:
         - 6
@@ -420,7 +423,6 @@ osatsu:
         - 8
       size: 8
       alignment: neutral
-  vim: false
   length:
     mode: fixed
     turns: 6

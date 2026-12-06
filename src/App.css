@@ -79,7 +79,9 @@ label {
   max-width: 1400px;
   margin: 0 auto;
   box-sizing: border-box;
-    padding: 1rem;
+  padding: 0.5rem 1rem;
+  gap: .5rem;
+  display: grid;
 }
 
 .toolbar {

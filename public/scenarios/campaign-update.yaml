@@ -1,5 +1,6 @@
 kami seisen:
   title: Kami Seisen
+  type: 4 players
   objectives:
     - xy:
         - 7
@@ -47,6 +48,7 @@ kami seisen:
       description: Green can only Pray at the white objective.
 mittsu-tattaki:
   title: Mittsu-Tattaki
+  type: 3 players
   objectives:
     - xy:
         - 12
@@ -87,6 +89,7 @@ mittsu-tattaki:
       description: Black can only Pray at the white objective.
 daisansha akunin:
   title: Daisansha Akunin
+  type: 3 players
   zones:
     - xy:
         - 10

@@ -1,5 +1,6 @@
 kingmaker:
   title: Kingmaker
+  type: 3 players
   vim: true
   vimType: hidden
   length:
@@ -15,6 +16,7 @@ kingmaker:
   deployment: 4P baseline
 he who wields the knife:
   title: He Who Wields the Knife
+  type: 3 players
   length:
     mode: fixed
     turns: 6
@@ -53,6 +55,7 @@ he who wields the knife:
   deployment: 3P baseline
 teki no gunzei:
   title: Teki no Gunzei
+  type: 4 players
   vim: true
   length:
     mode: fixed
@@ -85,6 +88,7 @@ teki no gunzei:
   deployment: 4P corner square
 battle of four armies:
   title: Battle of Four Armies
+  type: 4 players
   vim: true
   vimType: hidden
   length:
@@ -108,6 +112,7 @@ battle of four armies:
   deployment: 4P corner square
 alliances:
   title: Alliances
+  type: 4 players
   vim: true
   length:
     mode: fixed
@@ -143,6 +148,7 @@ alliances:
   deployment: 4P corner square
 ma jan:
   title: Mâ Jan
+  type: 4 players
   length:
     mode: fixed
     turns: 10
@@ -182,6 +188,9 @@ ma jan:
   deployment: 4P baseline
 last stand:
   title: Last Stand
+  type:
+    - 2 players
+    - asymmetrical
   length:
     mode: fixed
     turns: 4
@@ -214,6 +223,9 @@ last stand:
   deployment: baseline centreline
 infiltration:
   title: Infiltration
+  type:
+    - 2 players
+    - asymmetrical
   length:
     mode: fixed
     turns: 10
@@ -252,6 +264,9 @@ infiltration:
   deployment: baseline
 recon mission:
   title: Recon Mission
+  type:
+    - 2 players
+    - asymmetrical
   length:
     mode: fixed
     turns: 10
@@ -287,6 +302,9 @@ recon mission:
       description: The first Scenario Action of the game is Complex.
 attack the camp:
   title: Attack the Camp
+  type:
+    - 2 players
+    - asymmetrical
   length:
     mode: fixed
     turns: 9
@@ -324,6 +342,9 @@ attack the camp:
   deployment: baseline
 destroy the towers:
   title: Destroy the Towers
+  type:
+    - 2 players
+    - asymmetrical
   length:
     mode: fixed
     turns: 10
@@ -358,6 +379,9 @@ destroy the towers:
   deployment: baseline
 ambush:
   title: Ambush
+  type:
+    - 2 players
+    - asymmetrical
   length:
     mode: fixed
     turns: 4
@@ -392,6 +416,9 @@ ambush:
   deployment: baseline centreline
 raid supply lines:
   title: Raid Supply Lines
+  type:
+    - 2 players
+    - asymmetrical
   length:
     mode: fixed
     turns: 4
@@ -425,6 +452,9 @@ raid supply lines:
   deployment: corner edge
 assassination:
   title: Assassination
+  type:
+    - 2 players
+    - asymmetrical
   length:
     mode: fixed
     turns: 4
