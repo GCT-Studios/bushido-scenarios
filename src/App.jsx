@@ -23,9 +23,9 @@ function isScenario(value) {
     !Array.isArray(value) &&
     [
       "title",
+      "format",
       "objectives",
       "zones",
-      "format",
       "length",
       "interactions",
       "vps",
@@ -583,25 +583,25 @@ export default function App() {
     
     <section className="right-column" aria-label="Scenario settings">
 
-    {draft.format && (
-      <fieldset>
+    <fieldset>
       <legend>Format</legend>
-      <div className="component-2columns">
-        <input
-          aria-label={`Format ${index + 1} format`}
-          value={(format ?? []).join(", ")}
-          onChange={(event) => {
-            const format = event.target.value
-            .split(",")
-            .map((format) => turn.format())
-            .filter(Boolean)
-            .map(Text)
-            updateRule(index, { format });
-          }}
-          />
+      {(draft.format ?? []).map((format, index) => (
+    <div className="list-editor" key={`format-${index}`}>
+      <input
+        aria-label={`Format ${index + 1}`}
+        value={format}
+        onChange={(event) =>
+          updateDraft((current) => ({
+            ...current,
+            format: (current.format ?? []).map((item, itemIndex) =>
+              itemIndex === index ? event.target.value : item,
+            ),
+          }))
+        }
+      />
       </div>
-      </fieldset>
-    )}
+  ))}
+    </fieldset>
 
     {draft.length && (
       <fieldset>
