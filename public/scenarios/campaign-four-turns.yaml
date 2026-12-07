@@ -2,6 +2,7 @@ keii-chan:
   title: Keii-Chan
   format:
     players: 2
+    setup:  Symmetrical
   objectives:
     - xy:
         - 6
@@ -46,6 +47,7 @@ idols-chan:
   title: Idols-Chan
   format:
     players: 2
+    setup:  Symmetrical
   objectives:
     - xy:
         - 6
@@ -75,6 +77,7 @@ ryodo-chan:
   title: Ryodo-Chan
   format:
     players: 2
+    setup:  Symmetrical
     VIM: true
   zones:
     - xy:
@@ -108,6 +111,7 @@ seigyo-chan:
   title: Seigyo-Chan
   format:
     players: 2
+    setup:  Symmetrical
     VIM: true
   objectives:
     - xy:
@@ -139,6 +143,7 @@ osatsu-chan:
   title: Ōsatsu-Chan
   format:
     players: 2
+    setup:  Symmetrical
   objectives:
     - xy:
         - 6
@@ -187,6 +192,7 @@ cardio-chan:
   title: Cardio-Chan
   format:
     players: 2
+    setup:  Symmetrical
     VIM: true
   objectives:
     - xy:

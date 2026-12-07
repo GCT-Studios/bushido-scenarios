@@ -1,7 +1,8 @@
 keii:
   title: Keii
   format:
-    - players: 2
+    players: 2
+    setup:  Symmetrical
   objectives:
     - xy:
         - 6
@@ -53,7 +54,8 @@ keii:
 seikyu:
   title: Seikyu
   format:
-    - players: 2
+    players: 2
+    setup:  Symmetrical
   zones:
     - xy:
         - 3
@@ -87,7 +89,8 @@ seikyu:
 idols:
   title: Idols
   format:
-    - players: 2
+    players: 2
+    setup:  Symmetrical
   objectives:
     - xy:
         - 6

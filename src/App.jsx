@@ -605,6 +605,8 @@ export default function App() {
 
     <fieldset>
     <legend>Format</legend>
+    <div className="component-2columns">
+      {draft.format?.VIM === true ? (VIM) : null}
     {draft.format !== null &&
       typeof draft.format === "object" &&
       !Array.isArray(draft.format) ? (
@@ -643,6 +645,7 @@ export default function App() {
         />
         </label>
       )}
+      </div>
       </fieldset>
 
     {draft.length && (
