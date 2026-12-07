@@ -2,7 +2,7 @@ kingmaker:
   title: Kingmaker
   format:
     players: 3
-    setup:  Symmetrical
+    setup: Symmetrical
     VIM: true
   vimType: Hidden
   length:
@@ -20,7 +20,7 @@ he who wields the knife:
   title: He Who Wields the Knife
   format:
     players: 3
-    setup:  Symmetrical
+    setup: Symmetrical
     VIM: true
   length:
     mode: Fixed
@@ -62,7 +62,7 @@ teki no gunzei:
   title: Teki no Gunzei
   format:
     players: 4
-    setup:  Symmetrical
+    setup: Symmetrical
     VIM: true
   length:
     mode: Fixed
@@ -97,7 +97,7 @@ battle of four armies:
   title: Battle of Four Armies
   format:
     players: 4
-    setup:  Symmetrical
+    setup: Symmetrical
     VIM: true
   vimType: Hidden
   length:
@@ -123,7 +123,7 @@ alliances:
   title: Alliances
   format:
     players: 4
-    setup:  Symmetrical
+    setup: Symmetrical
     VIM: true
   length:
     mode: Fixed
@@ -161,7 +161,7 @@ ma jan:
   title: Mâ Jan
   format:
     players: 4
-    setup:  Symmetrical
+    setup: Symmetrical
   length:
     mode: Fixed
     turns: 10
@@ -203,7 +203,7 @@ kami seisen:
   title: Kami Seisen
   format:
     players: 4
-    setup:  Symmetrical
+    setup: Symmetrical
   objectives:
     - xy:
         - 7
@@ -253,7 +253,7 @@ mittsu-tattaki:
   title: Mittsu-Tattaki
   format:
     players: 3
-    setup:  Symmetrical
+    setup: Symmetrical
   objectives:
     - xy:
         - 12
@@ -296,7 +296,7 @@ daisansha akunin:
   title: Daisansha Akunin
   format:
     players: 3
-    setup:  Symmetrical
+    setup: Symmetrical
   zones:
     - xy:
         - 10

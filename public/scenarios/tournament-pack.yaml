@@ -2,7 +2,7 @@ depletion:
   title: Depletion
   format:
     players: 2
-    setup:  Symmetrical
+    setup: Symmetrical
   objectives:
     - xy:
         - 6
@@ -55,7 +55,7 @@ omaju:
   title: Omaju
   format: 
     players: 2
-    setup:  Symmetrical
+    setup: Symmetrical
   objectives:
     - xy:
         - 6
@@ -93,7 +93,7 @@ sacred idols:
   title: Sacred Idols
   format: 
     players: 2
-    setup:  Symmetrical
+    setup: Symmetrical
   objectives:
     - xy:
         - 6
@@ -126,7 +126,7 @@ shin keii:
   title: Shin Keii
   format: 
     players: 2
-    setup:  Symmetrical
+    setup: Symmetrical
   objectives:
     - xy:
         - 6
@@ -178,7 +178,7 @@ ryodo:
   title: Ryodo
   format: 
     players: 2
-    setup:  Symmetrical
+    setup: Symmetrical
   zones:
     - xy:
         - 2
@@ -211,7 +211,7 @@ ryu-seikyuu:
   title: Ryu-Seikyuu
   format: 
     players: 2
-    setup:  Symmetrical
+    setup: Symmetrical
   zones:
     - xy:
         - 3
@@ -245,17 +245,17 @@ botoku:
   title: Botokū
   format: 
     players: 2
-    setup:  Symmetrical
+    setup: Symmetrical
   objectives:
     - xy:
         - 18
         - 6
-      size: 30
+      size: any
       alignment: White
     - xy:
         - 6
         - 18
-      size: 30
+      size: any
       alignment: Black
   zones:
     - xy:
@@ -280,7 +280,7 @@ ichi no riten:
   title: Ichi no Riten
   type:
     players: 2
-    setup:  Symmetrical
+    setup: Symmetrical
     VIM: true
   zones:
     - xy:
@@ -308,7 +308,7 @@ muzukashi:
   title: Muzukashi
   type:
     players: 2
-    setup:  Symmetrical
+    setup: Symmetrical
     VIM: true
   objectives:
     - xy:
@@ -360,7 +360,7 @@ ninki:
   title: Ninki
   format: 
     players: 2
-    setup:  Symmetrical
+    setup: Symmetrical
   objectives:
     - xy:
         - 6
@@ -413,7 +413,7 @@ osatsu:
   title: Ōsatsu
   format: 
     players: 2
-    setup:  Symmetrical
+    setup: Symmetrical
   objectives:
     - xy:
         - 6
