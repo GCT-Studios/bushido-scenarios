@@ -1,8 +1,8 @@
 last stand:
   title: Last Stand
   format:
-    - players: 2
-    - setup: asymmetrical
+    players: 2
+    setup: Asymmetrical
   length:
     mode: fixed
     turns: 4
@@ -36,8 +36,8 @@ last stand:
 infiltration:
   title: Infiltration
   format:
-    - players: 2
-    - setup: asymmetrical
+    players: 2
+    setup: Asymmetrical
   length:
     mode: fixed
     turns: 10
@@ -77,8 +77,8 @@ infiltration:
 recon mission:
   title: Recon Mission
   format:
-    - players: 2
-    - setup: asymmetrical
+    players: 2
+    setup: Asymmetrical
   length:
     mode: fixed
     turns: 10
@@ -115,8 +115,8 @@ recon mission:
 attack the camp:
   title: Attack the Camp
   format:
-    - players: 2
-    - setup: asymmetrical
+    players: 2
+    setup: Asymmetrical
   length:
     mode: fixed
     turns: 9
@@ -155,8 +155,8 @@ attack the camp:
 destroy the towers:
   title: Destroy the Towers
   format:
-    - players: 2
-    - setup: asymmetrical
+    players: 2
+    setup: Asymmetrical
   length:
     mode: fixed
     turns: 10
@@ -192,8 +192,8 @@ destroy the towers:
 ambush:
   title: Ambush
   format:
-    - players: 2
-    - setup: asymmetrical
+    players: 2
+    setup: Asymmetrical
   length:
     mode: fixed
     turns: 4
@@ -229,8 +229,8 @@ ambush:
 raid supply lines:
   title: Raid Supply Lines
   format:
-    - players: 2
-    - setup: asymmetrical
+    players: 2
+    setup: Asymmetrical
   length:
     mode: fixed
     turns: 4
@@ -265,8 +265,8 @@ raid supply lines:
 assassination:
   title: Assassination
   format:
-    - players: 2
-    - setup: asymmetrical
+    players: 2
+    setup: Asymmetrical
     - VIM: true
   length:
     mode: fixed

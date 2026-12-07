@@ -1,7 +1,7 @@
 keii-chan:
   title: Keii-Chan
   format:
-    - players: 2
+    players: 2
   objectives:
     - xy:
         - 6
@@ -45,7 +45,7 @@ keii-chan:
 idols-chan:
   title: Idols-Chan
   format:
-    - players: 2
+    players: 2
   objectives:
     - xy:
         - 6
@@ -74,7 +74,7 @@ idols-chan:
 ryodo-chan:
   title: Ryodo-Chan
   format:
-    - players: 2
+    players: 2
     - VIM: true
   zones:
     - xy:
@@ -107,7 +107,7 @@ ryodo-chan:
 seigyo-chan:
   title: Seigyo-Chan
   format:
-    - players: 2
+    players: 2
     - VIM: true
   objectives:
     - xy:
@@ -138,7 +138,7 @@ seigyo-chan:
 osatsu-chan:
   title: Ōsatsu-Chan
   format:
-    - players: 2
+    players: 2
   objectives:
     - xy:
         - 6
@@ -186,7 +186,7 @@ osatsu-chan:
 cardio-chan:
   title: Cardio-Chan
   format:
-    - players: 2
+    players: 2
     - VIM: true
   objectives:
     - xy:

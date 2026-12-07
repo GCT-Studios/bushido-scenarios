@@ -1,7 +1,7 @@
 depletion:
   title: Depletion
   format: 
-    - players: 2
+    players: 2
   objectives:
     - xy:
         - 6
@@ -53,7 +53,7 @@ depletion:
 omaju:
   title: Omaju
   format: 
-    - players: 2
+    players: 2
   objectives:
     - xy:
         - 6
@@ -90,7 +90,7 @@ omaju:
 sacred idols:
   title: Sacred Idols
   format: 
-    - players: 2
+    players: 2
   objectives:
     - xy:
         - 6
@@ -122,7 +122,7 @@ sacred idols:
 shin keii:
   title: Shin Keii
   format: 
-    - players: 2
+    players: 2
   objectives:
     - xy:
         - 6
@@ -173,7 +173,7 @@ shin keii:
 ryodo:
   title: Ryodo
   format: 
-    - players: 2
+    players: 2
   zones:
     - xy:
         - 2
@@ -205,7 +205,7 @@ ryodo:
 ryu-seikyuu:
   title: Ryu-Seikyuu
   format: 
-    - players: 2
+    players: 2
   zones:
     - xy:
         - 3
@@ -238,7 +238,7 @@ ryu-seikyuu:
 botoku:
   title: Botokū
   format: 
-    - players: 2
+    players: 2
   objectives:
     - xy:
         - 18
@@ -272,7 +272,7 @@ botoku:
 ichi no riten:
   title: Ichi no Riten
   type:
-    - players: 2
+    players: 2
     - VIM: true
   zones:
     - xy:
@@ -299,7 +299,7 @@ ichi no riten:
 muzukashi:
   title: Muzukashi
   type:
-    - players: 2
+    players: 2
     - VIM: true
   objectives:
     - xy:
@@ -350,7 +350,7 @@ muzukashi:
 ninki:
   title: Ninki
   format: 
-    - players: 2
+    players: 2
   objectives:
     - xy:
         - 6
@@ -402,7 +402,7 @@ ninki:
 osatsu:
   title: Ōsatsu
   format: 
-    - players: 2
+    players: 2
   objectives:
     - xy:
         - 6

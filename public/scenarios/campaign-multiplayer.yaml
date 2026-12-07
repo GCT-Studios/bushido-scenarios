@@ -1,7 +1,7 @@
 kingmaker:
   title: Kingmaker
   format:
-    - players: 3
+    players: 3
     - VIM: true
   vimType: hidden
   length:
@@ -18,7 +18,7 @@ kingmaker:
 he who wields the knife:
   title: He Who Wields the Knife
   format:
-    - players: 3
+    players: 3
     - VIM: true
   length:
     mode: fixed
@@ -59,7 +59,7 @@ he who wields the knife:
 teki no gunzei:
   title: Teki no Gunzei
   format:
-    - players: 4
+    players: 4
     - VIM: true
   length:
     mode: fixed
@@ -93,7 +93,7 @@ teki no gunzei:
 battle of four armies:
   title: Battle of Four Armies
   format:
-    - players: 4
+    players: 4
     - VIM: true
   vimType: hidden
   length:
@@ -118,7 +118,7 @@ battle of four armies:
 alliances:
   title: Alliances
   format:
-    - players: 4
+    players: 4
     - VIM: true
   length:
     mode: fixed
@@ -155,7 +155,7 @@ alliances:
 ma jan:
   title: Mâ Jan
   format:
-    - players: 4
+    players: 4
   length:
     mode: fixed
     turns: 10
@@ -196,7 +196,7 @@ ma jan:
 kami seisen:
   title: Kami Seisen
   format:
-    - players: 4
+    players: 4
   objectives:
     - xy:
         - 7
@@ -245,7 +245,7 @@ kami seisen:
 mittsu-tattaki:
   title: Mittsu-Tattaki
   format:
-    - players: 3
+    players: 3
   objectives:
     - xy:
         - 12
@@ -287,7 +287,7 @@ mittsu-tattaki:
 daisansha akunin:
   title: Daisansha Akunin
   format:
-    - players: 3
+    players: 3
   zones:
     - xy:
         - 10
