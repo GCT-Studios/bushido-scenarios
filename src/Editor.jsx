@@ -784,12 +784,7 @@ export default function Editor() {
             </>
           ) : (
             <>
-            <option value="4">4 inches</option> ${
-              marker.xy[0] < 12 - marker.size
-              ? "marker-measurement-left"
-              : "marker-measurement-right"
-            }`}
-            >
+            <option value="4">4 inches</option>
             <option value="8">8 inches</option>
             </>
           )}
