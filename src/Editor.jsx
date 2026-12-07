@@ -247,11 +247,11 @@ export default function Editor() {
       ...current,
       [kind]: [
         ...(current[kind] ?? []),
-                              {
-                                xy: [12, 12],
-                                size: kind === "objectives" ? 30 : 4,
-                                alignment: "neutral",
-                              },
+        {
+          xy: [12, 12],
+          size: kind === "objectives" ? 30 : 4,
+          alignment: "neutral",
+        },
       ],
     }));
   }
@@ -265,24 +265,19 @@ export default function Editor() {
     }));
   }
 
-
-
-  function updateFormat(key, value) {
-    updateDraft((current) => {
-      if (
-        current.format === null ||
-        typeof current.format !== "object" ||
-        Array.isArray(current.format)
-      ) {
-        return { ...current, format: value };
-      }
-
-      return {
-        ...current,
-        format: { ...current.format, [key]: value },
-      };
-    });
-  }
+function updateFormat(key, value) {
+  updateDraft((current) => ({
+    ...current,
+    format: {
+      ...(current.format &&
+      typeof current.format === "object" &&
+      !Array.isArray(current.format)
+        ? current.format
+        : {}),
+      [key]: value,
+    },
+  }));
+}
 
   function updateInteraction(index, patch) {
     updateDraft((current) => ({
@@ -407,6 +402,12 @@ export default function Editor() {
   }
 
   const title = draft.title ?? selectedId;
+  const format =
+  draft.format &&
+  typeof draft.format === "object" &&
+  !Array.isArray(draft.format)
+    ? draft.format
+    : {};
 
   return (
     <main className="app">
@@ -603,50 +604,42 @@ export default function Editor() {
     
     <section className="right-column" aria-label="Scenario settings">
 
-    <fieldset>
-    <legend>Format</legend>
-    <div className="component-2columns">
-      {draft.format?.VIM === true ? ("VIM") : null}
-    {draft.format !== null &&
-      typeof draft.format === "object" &&
-      !Array.isArray(draft.format) ? (
-        Object.entries(draft.format).map(([key, value]) => (
-          <label key={key}>
-          {key}
-          {typeof value === "boolean" ? (
-            <input
-            type="checkbox"
-            checked={value}
-            onChange={(event) => updateFormat(key, event.target.checked)}
-            />
-          ) : (
-            <input
-            type={typeof value === "number" ? "number" : "text"}
-            value={value ?? ""}
-            onChange={(event) =>
-              updateFormat(
-                key,
-                typeof value === "number"
-                ? Number(event.target.value)
-                : event.target.value,
-              )
-            }
-            />
-          )}
-          </label>
-        ))
-      ) : (
-        <label>
-        Format
-        <input
-        type="text"
-        value={draft.format ?? ""}
-        onChange={(event) => updateFormat(null, event.target.value)}
-        />
-        </label>
-      )}
-      </div>
-      </fieldset>
+<fieldset>
+  <legend>Format</legend>
+  <div className="component-3columns">
+    <label>VIM: <input
+        type="checkbox"
+        checked={Boolean(format.VIM)}
+        onChange={(event) =>
+          updateFormat("VIM", event.currentTarget.checked)
+        }
+      />
+    </label>
+
+    <select
+      aria-label="Players"
+      value={format.players ?? ""}
+      onChange={(event) =>
+        updateFormat("players", Number(event.currentTarget.value))
+      }
+    >
+      <option value="2">2 Players</option>
+      <option value="3">3 Players</option>
+      <option value="4">4 Players</option>
+    </select>
+
+    <select
+      aria-label="Setup"
+      value={format.setup ?? ""}
+      onChange={(event) =>
+        updateFormat("setup", event.currentTarget.value)
+      }
+    >
+      <option value="Symmetrical">Symmetrical</option>
+      <option value="Asymmetrical">Asymmetrical</option>
+    </select>
+  </div>
+</fieldset>
 
     {draft.length && (
       <fieldset>
@@ -803,6 +796,8 @@ export default function Editor() {
           <option value="Black">Black</option>
           <option value="Purple">Purple</option>
           <option value="Green">Green</option>
+          <option value="Friendly">Friendly to All</option>
+          <option value="Enemy">Enemy to All</option>
           <option value="neutral1">neutral1</option>
           <option value="neutral2">neutral2</option>
           <option value="neutral3">neutral3</option>
@@ -856,21 +851,19 @@ export default function Editor() {
         <option value="Prayer">Prayer</option>
         <option value="Influence">Influence</option>
         </select>
-        <select
-        aria-label={`Interaction ${index + 1} quantity`}
-        value={interaction.quantity ?? ""}
-        onChange={(event) =>
+        <input
+          aria-label={`Interaction ${index + 1} quantity`}
+          type="number"
+          min="1"
+          value={interaction.quantity ?? ""}
+          onChange={(event) =>
           updateInteraction(index, {
-            quantity: event.target.value
-            ? Number(event.target.value)
-            : undefined,
-          })
-        }
-        >
-        <option value="">None</option>
-        <option value="5">5</option>
-        <option value="6">6</option>
-        </select>
+              quantity: event.target.value
+              ? Number(event.target.value)
+              : undefined,
+            })
+          }
+        />
         <select
         aria-label={`Interaction ${index + 1} type`}
         value={interaction.type ?? ""}
