@@ -278,7 +278,7 @@ botoku:
     - rule: decreasing
 ichi no riten:
   title: Ichi no Riten
-  type:
+  format:
     players: 2
     setup: Symmetrical
     VIM: true
@@ -306,7 +306,7 @@ ichi no riten:
         - 4
 muzukashi:
   title: Muzukashi
-  type:
+  format:
     players: 2
     setup: Symmetrical
     VIM: true
