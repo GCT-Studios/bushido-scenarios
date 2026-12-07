@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { MM_PER_INCH, markerStyle, parseSavedCustomScenarios } from "./common";
+import { BOARD_SIZE, MM_PER_INCH, markerStyle, parseSavedCustomScenarios } from "./common";
 import { loadScenarioFiles } from "./scenarios";
-import "./PrintScenarios.css";
+import "./Printer.css";
 
 function displayValue(value) {
   if (!value) return "Unspecified";
@@ -94,12 +94,21 @@ function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, dep
                 className={`marker objective ${marker.alignment}`}
                 src={`${objectiveBase}/${marker.size}-${marker.alignment}.svg`}
                 alt=""
-              />
-              {measurementsOn && (
-                <span className="marker-measurement">
-                  O{index + 1}: {marker.xy[0]}, {marker.xy[1]} in
-                </span>
-              )}
+                />
+                {measurementsOn && (
+                  <>
+                  {marker.xy[0] < 12 ? (
+                    <span className="marker-measurement marker-measurement-left">{marker.xy[0]}</span>
+                  ) : (
+                    <span className="marker-measurement marker-measurement-right">{-marker.xy[0] + BOARD_SIZE}</span>
+                  )}
+                  {marker.xy[0] < 12 ? (
+                    <span className="marker-measurement marker-measurement-top">{marker.xy[1]}</span>
+                  ) : (
+                    <span className="marker-measurement marker-measurement-bottom">{-marker.xy[1] + BOARD_SIZE}</span>
+                  )}
+                  </>
+                )}
             </div>
           ))}
           {zones.map((marker, index) => (
@@ -114,9 +123,18 @@ function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, dep
                 alt=""
               />
               {measurementsOn && (
-                <span className="marker-measurement">
-                  Z{index + 1}: {marker.xy[0]}, {marker.xy[1]} in
-                </span>
+                <>
+                {marker.xy[0] < 12 - marker.size ? (
+                  <span className="marker-measurement marker-measurement-left">{marker.xy[0]}</span>
+                ) : (
+                  <span className="marker-measurement marker-measurement-right">{-marker.xy[0] - marker.size + BOARD_SIZE}</span>
+                )}
+                {marker.xy[0] < 12 - marker.size ? (
+                  <span className="marker-measurement marker-measurement-top">{marker.xy[1]}</span>
+                ) : (
+                  <span className="marker-measurement marker-measurement-bottom">{-marker.xy[1] - marker.size + BOARD_SIZE}</span>
+                )}
+                </>
               )}
             </div>
           ))}
@@ -168,7 +186,7 @@ function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, dep
   );
 }
 
-export default function PrintScenarios() {
+export default function Printer() {
   const [defaults, setDefaults] = useState(null);
   const [scenarioGroups, setScenarioGroups] = useState({});
   const [customScenarios, setCustomScenarios] = useState({});

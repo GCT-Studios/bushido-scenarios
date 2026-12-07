@@ -1,9 +1,9 @@
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
-import "./App.css";
-import App from "./App.jsx";
-import PrintScenarios from "./PrintScenarios.jsx";
+import "./Editor.css";
+import Editor from "./Editor.jsx";
+import Printer from "./Printer.jsx";
 
 function Root() {
   const [page, setPage] = useState("editor");
@@ -27,7 +27,7 @@ function Root() {
           Printer
         </button>
       </nav>
-      {page === "editor" ? <App /> : <PrintScenarios />}
+      {page === "editor" ? <Editor /> : <Printer />}
     </>
   );
 }

@@ -13,7 +13,7 @@ import {
 } from "./common";
 import { loadScenarioFiles } from "./scenarios";
 import { copyBoardAsImage } from "./boardImage";
-import "./App.css";
+import "./Editor.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 
 function isScenario(value) {
@@ -58,7 +58,7 @@ function makeScenarioFilename(title) {
   return `${slug}.yaml`;
 }
 
-export default function App() {
+export default function Editor() {
   const [scenarios, setScenarios] = useState(null);
   const [scenarioGroups, setScenarioGroups] = useState({});
   const [customScenarios, setCustomScenarios] = useState({});
@@ -606,7 +606,7 @@ export default function App() {
     <fieldset>
     <legend>Format</legend>
     <div className="component-2columns">
-      {draft.format?.VIM === true ? (VIM) : null}
+      {draft.format?.VIM === true ? ("VIM") : null}
     {draft.format !== null &&
       typeof draft.format === "object" &&
       !Array.isArray(draft.format) ? (
@@ -784,7 +784,12 @@ export default function App() {
             </>
           ) : (
             <>
-            <option value="4">4 inches</option>
+            <option value="4">4 inches</option> ${
+              marker.xy[0] < 12 - marker.size
+              ? "marker-measurement-left"
+              : "marker-measurement-right"
+            }`}
+            >
             <option value="8">8 inches</option>
             </>
           )}
@@ -803,6 +808,12 @@ export default function App() {
           <option value="Black">Black</option>
           <option value="Purple">Purple</option>
           <option value="Green">Green</option>
+          <option value="neutral1">neutral1</option>
+          <option value="neutral2">neutral2</option>
+          <option value="neutral3">neutral3</option>
+          <option value="neutral4">neutral4</option>
+          <option value="neutral5">neutral5</option>
+          <option value="neutral6">neutral6</option>
           </select>
           </div>
           </div>

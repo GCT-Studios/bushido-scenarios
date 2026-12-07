@@ -134,6 +134,34 @@
   height: 100%;
 }
 
+.print-board .marker-measurement {
+
+}
+
+.print-board .marker-measurement-left {
+  position: inherit;
+  left: -2rem;
+  top: 40%;
+}
+
+.print-board .marker-measurement-top {
+  position: inherit;
+  left: 40%;
+  top: -2rem;
+}
+
+.print-board .marker-measurement-right {
+  position: inherit;
+  right: -2rem;
+  top: 40%;
+}
+
+.print-board .marker-measurement-bottom {
+  position: inherit;
+  left: 40%;
+  bottom: -2rem;
+}
+
 .print-scenario-details p {
   margin: 0.2rem 0;
 }
