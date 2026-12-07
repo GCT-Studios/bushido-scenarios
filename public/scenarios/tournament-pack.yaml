@@ -273,7 +273,7 @@ ichi no riten:
   title: Ichi no Riten
   type:
     players: 2
-    - VIM: true
+    VIM: true
   zones:
     - xy:
         - 3
@@ -300,7 +300,7 @@ muzukashi:
   title: Muzukashi
   type:
     players: 2
-    - VIM: true
+    VIM: true
   objectives:
     - xy:
         - 6

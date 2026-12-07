@@ -75,7 +75,7 @@ ryodo-chan:
   title: Ryodo-Chan
   format:
     players: 2
-    - VIM: true
+    VIM: true
   zones:
     - xy:
         - 2
@@ -108,7 +108,7 @@ seigyo-chan:
   title: Seigyo-Chan
   format:
     players: 2
-    - VIM: true
+    VIM: true
   objectives:
     - xy:
         - 6
@@ -187,7 +187,7 @@ cardio-chan:
   title: Cardio-Chan
   format:
     players: 2
-    - VIM: true
+    VIM: true
   objectives:
     - xy:
         - 8

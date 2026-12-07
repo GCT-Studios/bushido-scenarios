@@ -2,7 +2,7 @@ kingmaker:
   title: Kingmaker
   format:
     players: 3
-    - VIM: true
+    VIM: true
   vimType: hidden
   length:
     mode: fixed
@@ -19,7 +19,7 @@ he who wields the knife:
   title: He Who Wields the Knife
   format:
     players: 3
-    - VIM: true
+    VIM: true
   length:
     mode: fixed
     turns: 6
@@ -60,7 +60,7 @@ teki no gunzei:
   title: Teki no Gunzei
   format:
     players: 4
-    - VIM: true
+    VIM: true
   length:
     mode: fixed
     turns: 6
@@ -94,7 +94,7 @@ battle of four armies:
   title: Battle of Four Armies
   format:
     players: 4
-    - VIM: true
+    VIM: true
   vimType: hidden
   length:
     mode: fixed
@@ -119,7 +119,7 @@ alliances:
   title: Alliances
   format:
     players: 4
-    - VIM: true
+    VIM: true
   length:
     mode: fixed
     turns: 10

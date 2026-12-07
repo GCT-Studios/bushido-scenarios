@@ -267,7 +267,7 @@ assassination:
   format:
     players: 2
     setup: Asymmetrical
-    - VIM: true
+    VIM: true
   length:
     mode: fixed
     turns: 4
