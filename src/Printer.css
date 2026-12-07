@@ -138,28 +138,52 @@
 
 }
 
-.print-board .marker-measurement-left {
+.print-board .objective-measurement-top {
   position: inherit;
-  left: -2rem;
-  top: 40%;
+  top: -56%;
+  left: 35%;
 }
 
-.print-board .marker-measurement-top {
+.print-board .objective-measurement-right {
+  position: inherit;
+  top: 14%;
+  right: -28%;
+}
+
+.print-board .objective-measurement-bottom {
+  position: inherit;
+  bottom: -56%;
+  left: 28%;
+}
+
+.print-board .objective-measurement-left {
+  position: inherit;
+  top: 14%;
+  left: -28;
+}
+
+.print-board .zone-measurement-top {
   position: inherit;
   left: 40%;
   top: -2rem;
 }
 
-.print-board .marker-measurement-right {
+.print-board .zone-measurement-right {
   position: inherit;
   right: -2rem;
   top: 40%;
 }
 
-.print-board .marker-measurement-bottom {
+.print-board .zone-measurement-bottom {
   position: inherit;
   left: 40%;
   bottom: -2rem;
+}
+
+.print-board .zone-measurement-left {
+  position: inherit;
+  left: -2rem;
+  top: 40%;
 }
 
 .print-scenario-details p {

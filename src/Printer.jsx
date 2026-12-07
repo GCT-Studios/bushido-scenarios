@@ -102,7 +102,7 @@ function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, dep
                   ) : (
                     <span className="marker-measurement marker-measurement-right">{-marker.xy[0] + BOARD_SIZE}</span>
                   )}
-                  {marker.xy[0] < 12 ? (
+                  {marker.xy[1] < 12 ? (
                     <span className="marker-measurement marker-measurement-top">{marker.xy[1]}</span>
                   ) : (
                     <span className="marker-measurement marker-measurement-bottom">{-marker.xy[1] + BOARD_SIZE}</span>
@@ -129,7 +129,7 @@ function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, dep
                 ) : (
                   <span className="marker-measurement marker-measurement-right">{-marker.xy[0] - marker.size + BOARD_SIZE}</span>
                 )}
-                {marker.xy[0] < 12 - marker.size ? (
+                {marker.xy[1] < 12 - marker.size ? (
                   <span className="marker-measurement marker-measurement-top">{marker.xy[1]}</span>
                 ) : (
                   <span className="marker-measurement marker-measurement-bottom">{-marker.xy[1] - marker.size + BOARD_SIZE}</span>
