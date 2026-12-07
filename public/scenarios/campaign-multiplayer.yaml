@@ -3,9 +3,9 @@ kingmaker:
   format:
     players: 3
     VIM: true
-  vimType: hidden
+  vimType: Hidden
   length:
-    mode: fixed
+    mode: Fixed
     turns: 6
   vps:
     - player whose VIM is in play End Phase last Turn.
@@ -21,7 +21,7 @@ he who wields the knife:
     players: 3
     VIM: true
   length:
-    mode: fixed
+    mode: Fixed
     turns: 6
   objectives:
     - xy:
@@ -62,7 +62,7 @@ teki no gunzei:
     players: 4
     VIM: true
   length:
-    mode: fixed
+    mode: Fixed
     turns: 6
   objectives:
     - xy:
@@ -95,9 +95,9 @@ battle of four armies:
   format:
     players: 4
     VIM: true
-  vimType: hidden
+  vimType: Hidden
   length:
-    mode: fixed
+    mode: Fixed
     turns: 10
   vps:
     - player with most SP End Phase Turn 3
@@ -121,7 +121,7 @@ alliances:
     players: 4
     VIM: true
   length:
-    mode: fixed
+    mode: Fixed
     turns: 10
   objectives:
     - xy:
@@ -157,7 +157,7 @@ ma jan:
   format:
     players: 4
   length:
-    mode: fixed
+    mode: Fixed
     turns: 10
   objectives:
     - xy:
@@ -219,7 +219,7 @@ kami seisen:
       size: any
       alignment: Green
   length:
-    mode: fixed
+    mode: Fixed
     turns: 6
   interactions:
     - action: Prayer
@@ -263,7 +263,7 @@ mittsu-tattaki:
       size: any
       alignment: Purple
   length:
-    mode: fixed
+    mode: Fixed
     turns: 6
   interactions:
     - action: Prayer
@@ -305,7 +305,7 @@ daisansha akunin:
       size: 4
       alignment: Purple
   length:
-    mode: fixed
+    mode: Fixed
     turns: 5
   vps:
     - player with most SP End Phase Turn 3

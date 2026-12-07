@@ -265,12 +265,32 @@ export default function App() {
     }));
   }
 
+
+
+  function updateFormat(key, value) {
+    updateDraft((current) => {
+      if (
+        current.format === null ||
+        typeof current.format !== "object" ||
+        Array.isArray(current.format)
+      ) {
+        return { ...current, format: value };
+      }
+
+      return {
+        ...current,
+        format: { ...current.format, [key]: value },
+      };
+    });
+  }
+
   function updateInteraction(index, patch) {
     updateDraft((current) => ({
       ...current,
       interactions: updateListItem(current.interactions ?? [], index, patch),
     }));
   }
+
 
   function addInteraction() {
     updateDraft((current) => ({
@@ -584,9 +604,46 @@ export default function App() {
     <section className="right-column" aria-label="Scenario settings">
 
     <fieldset>
-      <legend>Format</legend>
-
-    </fieldset>
+    <legend>Format</legend>
+    {draft.format !== null &&
+      typeof draft.format === "object" &&
+      !Array.isArray(draft.format) ? (
+        Object.entries(draft.format).map(([key, value]) => (
+          <label key={key}>
+          {key}
+          {typeof value === "boolean" ? (
+            <input
+            type="checkbox"
+            checked={value}
+            onChange={(event) => updateFormat(key, event.target.checked)}
+            />
+          ) : (
+            <input
+            type={typeof value === "number" ? "number" : "text"}
+            value={value ?? ""}
+            onChange={(event) =>
+              updateFormat(
+                key,
+                typeof value === "number"
+                ? Number(event.target.value)
+                : event.target.value,
+              )
+            }
+            />
+          )}
+          </label>
+        ))
+      ) : (
+        <label>
+        Format
+        <input
+        type="text"
+        value={draft.format ?? ""}
+        onChange={(event) => updateFormat(null, event.target.value)}
+        />
+        </label>
+      )}
+      </fieldset>
 
     {draft.length && (
       <fieldset>

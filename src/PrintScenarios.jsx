@@ -124,25 +124,22 @@ function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, dep
 
         <div className="print-scenario-details">
           <p><strong>Game length:</strong> {length}</p>
-          <p><strong>Deployment:</strong> {displayValue(deploymentType)}</p>
-          <p>
-            <strong>VIM:</strong>{" "}
-            {scenario.format?.includes("VIM")
-              ? `Yes${scenario.vimType ? ` — ${displayValue(scenario.vimType)}` : ""}`
-              : "No"}
-          </p>
+          {scenario.Deployment != null ? (<p><strong>Deployment:</strong> {displayValue(deploymentType)}</p>) : null}
+          {scenario.vimType != null ? (<p><strong>VIM:</strong> {displayValue(scenario.vimType)}</p>) : null}
 
           {interactions.length > 0 && (
             <section>
               <h3>Interactions:</h3>
                 {interactions.map((interaction, index) => (
                   <p key={`interaction-${index}`}>
-                    {[interaction.action, interaction.type]
-                      .filter(Boolean)
-                      .map(displayValue)
-                      .join(" — ") || "Interaction"}
+                    {interaction.action != null
+                    ? `${interaction.action}`
+                    : ""}
+                    {interaction.type != null
+                      ? ` (${interaction.type})`
+                      : ""}
                     {interaction.quantity != null
-                      ? ` (quantity: ${interaction.quantity})`
+                      ? ` (${interaction.quantity})`
                       : ""}
                   </p>
                 ))}

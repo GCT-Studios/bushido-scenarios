@@ -4,7 +4,7 @@ last stand:
     players: 2
     setup: Asymmetrical
   length:
-    mode: fixed
+    mode: Fixed
     turns: 4
   objectives:
     - xy:
@@ -39,7 +39,7 @@ infiltration:
     players: 2
     setup: Asymmetrical
   length:
-    mode: fixed
+    mode: Fixed
     turns: 10
   objectives:
     - xy:
@@ -80,7 +80,7 @@ recon mission:
     players: 2
     setup: Asymmetrical
   length:
-    mode: fixed
+    mode: Fixed
     turns: 10
   objectives:
     - xy:
@@ -118,7 +118,7 @@ attack the camp:
     players: 2
     setup: Asymmetrical
   length:
-    mode: fixed
+    mode: Fixed
     turns: 9
   objectives:
     - xy:
@@ -158,7 +158,7 @@ destroy the towers:
     players: 2
     setup: Asymmetrical
   length:
-    mode: fixed
+    mode: Fixed
     turns: 10
   objectives:
     - xy:
@@ -195,7 +195,7 @@ ambush:
     players: 2
     setup: Asymmetrical
   length:
-    mode: fixed
+    mode: Fixed
     turns: 4
   objectives:
     - xy:
@@ -232,7 +232,7 @@ raid supply lines:
     players: 2
     setup: Asymmetrical
   length:
-    mode: fixed
+    mode: Fixed
     turns: 4
   zones:
     - xy:
@@ -269,7 +269,7 @@ assassination:
     setup: Asymmetrical
     VIM: true
   length:
-    mode: fixed
+    mode: Fixed
     turns: 4
   vps:
     - At the end of Turn 2, 3, & 4 Black scores 1 VP in the End Phase if their VIM is on the battlefield
