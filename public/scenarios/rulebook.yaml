@@ -1,6 +1,6 @@
 keii:
   title: Keii
-  format: 2 players
+  format: players: 2
   objectives:
     - xy:
         - 6
@@ -51,7 +51,7 @@ keii:
   deployment: Baseline
 seikyu:
   title: Seikyu
-  format: 2 players
+  format: players: 2
   zones:
     - xy:
         - 3
@@ -84,7 +84,7 @@ seikyu:
   deployment: Baseline
 idols:
   title: Idols
-  format: 2 players
+  format: players: 2
   objectives:
     - xy:
         - 6

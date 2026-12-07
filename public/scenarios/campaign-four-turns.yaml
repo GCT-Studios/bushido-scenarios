@@ -1,6 +1,7 @@
 keii-chan:
   title: Keii-Chan
-  format: 2 players
+  format:
+    - players: 2
   objectives:
     - xy:
         - 6
@@ -43,7 +44,8 @@ keii-chan:
     - 3 VPs to the player with the most Scenario Points in the End Phase of the last Turn.
 idols-chan:
   title: Idols-Chan
-  format: 2 players
+  format:
+    - players: 2
   objectives:
     - xy:
         - 6
@@ -71,9 +73,9 @@ idols-chan:
   deployment: Corner Square
 ryodo-chan:
   title: Ryodo-Chan
-  type:
-    - 2 players
-    - VIM
+  format:
+    - players: 2
+    - VIM: true
   zones:
     - xy:
         - 2
@@ -104,9 +106,9 @@ ryodo-chan:
     - rule: Decreasing
 seigyo-chan:
   title: Seigyo-Chan
-  type:
-    - 2 players
-    - VIM
+  format:
+    - players: 2
+    - VIM: true
   objectives:
     - xy:
         - 6
@@ -135,7 +137,8 @@ seigyo-chan:
     - player whose VIM is closest to a Scenario Objective End Phase of the last Turn.
 osatsu-chan:
   title: Ōsatsu-Chan
-  format: 2 players
+  format:
+    - players: 2
   objectives:
     - xy:
         - 6
@@ -182,9 +185,9 @@ osatsu-chan:
       description: The Alignment of the Zones changes to match the Alignment of the Objective at the centre of that Zone.
 cardio-chan:
   title: Cardio-Chan
-  type:
-    - 2 players
-    - VIM
+  format:
+    - players: 2
+    - VIM: true
   objectives:
     - xy:
         - 8

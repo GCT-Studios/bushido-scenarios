@@ -1,8 +1,8 @@
 kingmaker:
   title: Kingmaker
-  type:
-    - 3 players
-    - VIM
+  format:
+    - players: 3
+    - VIM: true
   vimType: hidden
   length:
     mode: fixed
@@ -17,9 +17,9 @@ kingmaker:
   deployment: 4P baseline
 he who wields the knife:
   title: He Who Wields the Knife
-  type:
-    - 3 players
-    - VIM
+  format:
+    - players: 3
+    - VIM: true
   length:
     mode: fixed
     turns: 6
@@ -58,9 +58,9 @@ he who wields the knife:
   deployment: 3P baseline
 teki no gunzei:
   title: Teki no Gunzei
-  type:
-    - 4 players
-    - VIM
+  format:
+    - players: 4
+    - VIM: true
   length:
     mode: fixed
     turns: 6
@@ -92,9 +92,9 @@ teki no gunzei:
   deployment: 4P corner square
 battle of four armies:
   title: Battle of Four Armies
-  type:
-    - 4 players
-    - VIM
+  format:
+    - players: 4
+    - VIM: true
   vimType: hidden
   length:
     mode: fixed
@@ -117,9 +117,9 @@ battle of four armies:
   deployment: 4P corner square
 alliances:
   title: Alliances
-  type:
-    - 4 players
-    - VIM
+  format:
+    - players: 4
+    - VIM: true
   length:
     mode: fixed
     turns: 10
@@ -154,7 +154,8 @@ alliances:
   deployment: 4P corner square
 ma jan:
   title: Mâ Jan
-  format: 4 players
+  format:
+    - players: 4
   length:
     mode: fixed
     turns: 10
@@ -194,7 +195,8 @@ ma jan:
   deployment: 4P baseline
 kami seisen:
   title: Kami Seisen
-  format: 4 players
+  format:
+    - players: 4
   objectives:
     - xy:
         - 7
@@ -242,7 +244,8 @@ kami seisen:
       description: Green can only Pray at the white objective.
 mittsu-tattaki:
   title: Mittsu-Tattaki
-  format: 3 players
+  format:
+    - players: 3
   objectives:
     - xy:
         - 12
@@ -283,7 +286,8 @@ mittsu-tattaki:
       description: Black can only Pray at the white objective.
 daisansha akunin:
   title: Daisansha Akunin
-  format: 3 players
+  format:
+    - players: 3
   zones:
     - xy:
         - 10

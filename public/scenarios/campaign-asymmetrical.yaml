@@ -1,8 +1,8 @@
 last stand:
   title: Last Stand
-  type:
-    - 2 players
-    - asymmetrical
+  format:
+    - players: 2
+    - setup: asymmetrical
   length:
     mode: fixed
     turns: 4
@@ -35,9 +35,9 @@ last stand:
   deployment: baseline centreline
 infiltration:
   title: Infiltration
-  type:
-    - 2 players
-    - asymmetrical
+  format:
+    - players: 2
+    - setup: asymmetrical
   length:
     mode: fixed
     turns: 10
@@ -76,9 +76,9 @@ infiltration:
   deployment: baseline
 recon mission:
   title: Recon Mission
-  type:
-    - 2 players
-    - asymmetrical
+  format:
+    - players: 2
+    - setup: asymmetrical
   length:
     mode: fixed
     turns: 10
@@ -114,9 +114,9 @@ recon mission:
       description: The first Scenario Action of the game is Complex.
 attack the camp:
   title: Attack the Camp
-  type:
-    - 2 players
-    - asymmetrical
+  format:
+    - players: 2
+    - setup: asymmetrical
   length:
     mode: fixed
     turns: 9
@@ -154,9 +154,9 @@ attack the camp:
   deployment: baseline
 destroy the towers:
   title: Destroy the Towers
-  type:
-    - 2 players
-    - asymmetrical
+  format:
+    - players: 2
+    - setup: asymmetrical
   length:
     mode: fixed
     turns: 10
@@ -191,9 +191,9 @@ destroy the towers:
   deployment: baseline
 ambush:
   title: Ambush
-  type:
-    - 2 players
-    - asymmetrical
+  format:
+    - players: 2
+    - setup: asymmetrical
   length:
     mode: fixed
     turns: 4
@@ -228,9 +228,9 @@ ambush:
   deployment: baseline centreline
 raid supply lines:
   title: Raid Supply Lines
-  type:
-    - 2 players
-    - asymmetrical
+  format:
+    - players: 2
+    - setup: asymmetrical
   length:
     mode: fixed
     turns: 4
@@ -264,10 +264,10 @@ raid supply lines:
   deployment: corner edge
 assassination:
   title: Assassination
-  type:
-    - 2 players
-    - asymmetrical
-    - VIM
+  format:
+    - players: 2
+    - setup: asymmetrical
+    - VIM: true
   length:
     mode: fixed
     turns: 4
