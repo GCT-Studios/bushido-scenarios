@@ -1,6 +1,6 @@
 depletion:
   title: Depletion
-  format: 
+  format:
     players: 2
   objectives:
     - xy:
