@@ -32,7 +32,7 @@ last stand:
       description: Black sets up Pool Terrain.
     - rule: special
       description: Scenario Objectives are [Destructible].
-  deployment: baseline centreline
+  deployment: Asymmetrical Last Stand
 infiltration:
   title: Infiltration
   format:
@@ -225,7 +225,7 @@ ambush:
       description: Black sets up Pool Terrain.
     - rule: special
       description: Scenario Objectives are [Destructible].
-  deployment: baseline centreline
+  deployment: Asymmetrical Ambush
 raid supply lines:
   title: Raid Supply Lines
   format:
@@ -261,7 +261,7 @@ raid supply lines:
         - 7
     - rule: special
       description: Black has half the Rice as White to recruit their Warband.
-  deployment: corner edge
+  deployment: Asymmetrical Raid
 assassination:
   title: Assassination
   format:
