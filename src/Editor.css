@@ -124,10 +124,21 @@ label {
   top: 8rem;
 }
 
+.left-column label {
+  text-align: right;
+  gap: 0.5rem;
+}
+
 .right-column {
   display: grid;
   gap: 0.5rem;
 }
+
+.right-column label {
+  text-align: right;
+  gap: 0.5rem;
+}
+
 
 fieldset {
   display: grid;
@@ -174,39 +185,51 @@ legend {
   display: grid;
 }
 
-.component-2columns {
-  display: grid;
-  grid-template-columns: auto auto;
-  gap: 0.5rem;
-}
-
 .component-3columns {
   display: grid;
-  grid-template-columns: auto auto auto;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 0.5rem;
 }
 
 .component-2columns {
   display: grid;
-  grid-template-columns: auto auto;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.component-bigbiglittle {
+  display: grid;
+  grid-template-columns: 6fr 6fr 2fr;
   gap: 0.5rem;
 }
 
 .component-biglittlebig {
   display: grid;
-  grid-template-columns: 3fr 1fr 3fr;
+  grid-template-columns: 6fr 2fr 6fr;
+  gap: 0.5rem;
+}
+
+.component-biglittlebiglittle {
+  display: grid;
+  grid-template-columns: 3fr 1fr 3fr 1fr;
   gap: 0.5rem;
 }
 
 .component-biglittle {
   display: grid;
-  grid-template-columns: 4fr 1fr;
+  grid-template-columns: 12fr 4fr;
   gap: 0.5rem;
 }
 
 .component-littlebig {
   display: grid;
-  grid-template-columns: 1fr 4fr;
+  grid-template-columns: 4fr 12fr;
+  gap: 0.5rem;
+}
+
+.component-littlebigbig {
+  display: grid;
+  grid-template-columns: 2fr 6fr 6fr;
   gap: 0.5rem;
 }
 
@@ -236,6 +259,17 @@ legend {
   pointer-events: none;
 }
 
+.preview .deployment-overlay,
+.print-board .deployment-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 3;
+  pointer-events: none;
+}
+
 .battlefield {
   max-width: 100%;
   z-index: 1;
@@ -252,6 +286,10 @@ legend {
 
 .zone {
   z-index: 51;
+}
+
+.vim {
+  display: inline;
 }
 
 @media (max-width: 800px) {

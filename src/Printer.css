@@ -7,6 +7,27 @@
   text-align: left;
 }
 
+.print-preview-list {
+  display: block;
+}
+
+.print-scenario-page {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.25in;
+}
+
+.print-scenario-page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.print-scenario {
+  min-height: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
 .page-heading {
   display: flex;
   flex-wrap: wrap;
@@ -48,30 +69,10 @@
   opacity: 0.75;
 }
 
-.print-preview-list {
-  display: grid;
-  gap: 1rem;
-}
-
 .print-empty-state,
 .print-page-error,
 .print-page-loading {
   padding: 1rem;
-}
-
-.print-scenario {
-  padding: 1rem;
-  border: 1px solid #999;
-  border-radius: 0.5rem;
-  background: #fff;
-  color: #111;
-  break-after: page;
-  page-break-after: always;
-}
-
-.print-scenario:last-child {
-  break-after: auto;
-  page-break-after: auto;
 }
 
 .print-scenario-header {
@@ -159,31 +160,35 @@
 .print-board .objective-measurement-left {
   position: inherit;
   top: 14%;
-  left: -28;
+  left: -28%;
 }
 
 .print-board .zone-measurement-top {
   position: inherit;
   left: 40%;
-  top: -2rem;
+  top: -14%;
 }
 
 .print-board .zone-measurement-right {
   position: inherit;
-  right: -2rem;
+  right: -14%;
   top: 40%;
 }
 
 .print-board .zone-measurement-bottom {
   position: inherit;
   left: 40%;
-  bottom: -2rem;
+  bottom: -14%;
 }
 
 .print-board .zone-measurement-left {
   position: inherit;
-  left: -2rem;
+  left: -14%;
   top: 40%;
+}
+
+.print-board .deployment-overlay.print-friendly {
+  filter: grayscale(1);
 }
 
 .print-scenario-details p {
@@ -198,6 +203,25 @@
 .print-scenario-details ul {
   margin: 0.2rem 0;
   padding-left: 1.25rem;
+}
+
+.scenario-search,
+.scenario-select {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.selected-scenario-list {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.selected-scenario-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 @media (max-width: 700px) {
@@ -216,29 +240,11 @@
 }
 
 @media print {
-  :root,
-  body {
-    color: #111 !important;
-    background: #fff !important;
-  }
-
-  #root {
-  width: 100%;
-  max-width: none;
-  min-height: 0;
-  display: block;
-  border: 0;
-  }
-
-  .print-page-heading,
-  .print-options-panel,
-  .print-selection-panel,
-  .print-empty-state {
-    display: none !important;
-  }
-
   .print-page {
+    box-sizing: border-box;
+    width: 100%;
     max-width: none;
+    margin: 0;
     padding: 0;
   }
 
@@ -246,15 +252,33 @@
     display: block;
   }
 
+  .print-scenario-page {
+    box-sizing: border-box;
+    height: 9.9in;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 0.2in;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-scenario-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
   .print-scenario {
-    min-height: 9.5in;
+    box-sizing: border-box;
+    min-height: 0;
+    height: 100%;
+    max-height: none;
     margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    color: #111;
+    overflow: hidden;
     break-inside: avoid;
     page-break-inside: avoid;
+    background: white;
+    padding: 1rem;
+    color: black;
   }
 
   .print-scenario-layout {
@@ -262,7 +286,16 @@
   }
 
   .print-board {
-    width: 3.8in;
-    max-width: 3.8in;
+    width: 3.2in;
+    max-width: 3.2in;
   }
+
+  .page-nav,
+  .page-heading,
+  .print-options-panel,
+  .print-selection-panel,
+  .print-empty-state {
+    display: none !important;
+  }
+
 }

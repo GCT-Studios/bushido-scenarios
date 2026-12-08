@@ -12,7 +12,7 @@ import {
   updateListItem,
 } from "./common";
 import { loadScenarioFiles } from "./scenarios";
-import { copyBoardAsImage } from "./boardImage";
+import { getDeploymentImage, getDeploymentOptions } from "./deployments";
 import "./Editor.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 
@@ -408,6 +408,7 @@ function updateFormat(key, value) {
   !Array.isArray(draft.format)
     ? draft.format
     : {};
+  const deploymentImage = getDeploymentImage(draft.deployment, format);
 
   return (
     <main className="app">
@@ -494,10 +495,7 @@ function updateFormat(key, value) {
       onClick={deleteAllCustomScenarios}
       aria-label="Delete all custom scenarios"
       >
-      <i
-      className="bi bi-exclamation-octagon-fill"
-      aria-hidden="true"
-      ></i>
+      <i className="bi bi-exclamation-octagon-fill" aria-hidden="true"></i>
       </button>
     )}
     </span>
@@ -534,6 +532,14 @@ function updateFormat(key, value) {
       alt=""
       aria-hidden="true"
     />
+    {deploymentImage && (
+      <img
+      className="deployment-overlay"
+      src={deploymentImage}
+      alt=""
+      aria-hidden="true"
+      />
+    )}
     {(draft.objectives ?? []).map((marker, index) => (
       <img
       key={`objective-${index}`}
@@ -553,16 +559,6 @@ function updateFormat(key, value) {
       />
     ))}
     </div>
-   {/* 
-    <button
-    type="button"
-    onClick={() => copyBoardAsImage(draft, false)}
-    aria-label="Copy board image"
-    title="Copy board image"
-    >
-    <i className="bi bi-copy" aria-hidden="true"></i>
-    </button>
-     */}
     </fieldset>
 
     <fieldset>
@@ -606,16 +602,7 @@ function updateFormat(key, value) {
 
 <fieldset>
   <legend>Format</legend>
-  <div className="component-3columns">
-    <label>VIM: <input
-        type="checkbox"
-        checked={Boolean(format.VIM)}
-        onChange={(event) =>
-          updateFormat("VIM", event.currentTarget.checked)
-        }
-      />
-    </label>
-
+  <div className="component-2columns">
     <select
       aria-label="Players"
       value={format.players ?? ""}
@@ -639,36 +626,36 @@ function updateFormat(key, value) {
       <option value="Asymmetrical">Asymmetrical</option>
     </select>
   </div>
-</fieldset>
 
-    {draft.length && (
-      <fieldset>
-      <legend>Game Length</legend>
-      <div className="component-biglittle">
-      <select
-      aria-label="Game length mode"
-      value={draft.length.mode}
-      onChange={(event) => updateLength("mode", event.target.value)}
-      >
-      <option value="Fixed">Fixed</option>
-      <option value="Variable">Variable</option>
-      </select>
-      <input
-      aria-label="Game length turns"
-      type="number"
-      min="1"
-      value={draft.length.turns}
+      <div className="component-bigbiglittle">
+        <label>Game Length:</label>
+        <select
+        aria-label="Game length mode"
+        value={draft.length.mode}
+        onChange={(event) => updateLength("mode", event.target.value)}
+        >
+        <option value="Fixed">Fixed</option>
+        <option value="Variable">Variable</option>
+        </select>
+        <input
+        aria-label="Game length turns"
+        type="number"
+        min="1"
+        value={draft.length.turns}
+        onChange={(event) =>
+          updateLength("turns", event.target.value)
+        }
+        />
+    </div>
+    <div className="component-littlebigbig">
+      <label className="vim">VIM: <input
+      type="checkbox"
+      checked={Boolean(format.VIM)}
       onChange={(event) =>
-        updateLength("turns", event.target.value)
+        updateFormat("VIM", event.currentTarget.checked)
       }
       />
-      </div>
-      </fieldset>
-    )}
-    
-    <fieldset>
-    <legend>Options</legend>
-    <div className="component-2columns">
+      </label>
       <select
       aria-label="VIM type"
       value={draft.vimType ?? ""}
@@ -685,15 +672,13 @@ function updateFormat(key, value) {
       <select
       aria-label="Deployment"
       value={draft.deployment ?? ""}
-      onChange={(event) =>
-        updateDraft({ deployment: event.target.value })
-      }
+      onChange={(event) => updateDraft({ deployment: event.target.value })}
       required
       >
       <option value="" disabled>Define deployment type</option>
-      <option value="baseline">Baseline</option>
-      <option value="corner edge">Corner Edge</option>
-      <option value="corner square">Corner Square</option>
+      {getDeploymentOptions(format).map(({ value }) => (
+        <option key={value} value={value}>{value.replace("Asymmetrical ", "")}</option>
+      ))}
       </select>
     </div>
     </fieldset>
@@ -721,43 +706,43 @@ function updateFormat(key, value) {
           ></i>
           </button>
           </p>
-          <div className="component-2columns">
-          <label>
-          X {isObjective ? "centre" : "top-left"} (inches)
-          <input
-          type="number"
-          min="0"
-          max={BOARD_SIZE}
-          step="1"
-          value={marker.xy[0]}
-          onChange={(event) =>
-            updateMarkerCoordinate(
-              kind,
-              index,
-              0,
-              event.target.value,
-            )
-          }
-          />
-          </label>
-          <label>
-          Y {isObjective ? "centre" : "top-left"} (inches)
-          <input
-          type="number"
-          min="0"
-          max={BOARD_SIZE}
-          step="1"
-          value={marker.xy[1]}
-          onChange={(event) =>
-            updateMarkerCoordinate(
-              kind,
-              index,
-              1,
-              event.target.value,
-            )
-          }
-          />
-          </label>
+          <div className="component-biglittlebiglittle">
+            <label>
+            X" to {isObjective ? "centre" : "left"}
+            </label>
+            <input
+            type="number"
+            min="0"
+            max={BOARD_SIZE}
+            step="1"
+            value={marker.xy[0]}
+            onChange={(event) =>
+              updateMarkerCoordinate(
+                kind,
+                index,
+                0,
+                event.target.value,
+              )
+            }
+            />
+            <label>
+            Y" to {isObjective ? "centre" : "top"}
+            </label>
+            <input
+            type="number"
+            min="0"
+            max={BOARD_SIZE}
+            step="1"
+            value={marker.xy[1]}
+            onChange={(event) =>
+              updateMarkerCoordinate(
+                kind,
+                index,
+                1,
+                event.target.value,
+              )
+            }
+            />
           </div>
           <div className="component-2columns">
           <select

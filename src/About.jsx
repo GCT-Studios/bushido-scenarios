@@ -1,0 +1,41 @@
+import "./index.css";
+import "./About.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
+
+export default function About() {
+    return (
+        <span className="about">
+        <main>
+        <h1>About</h1>
+        <h2>Alpha State</h2>
+        <p>This tool is still very much a work in progress. Many deployment graphics are missing, plus a couple of niche objectives and zones. The data structure is still in flux and I'm not concerned with breaking old structures.</p>
+        <p>I'm constantly adding and updating things which I know/suspect are busted, but I'm at the point where I won't find all the little screw-ups, so I would really appreciate bug reports, feedback, and general thoughts.</p>
+        <h2>Player Colours</h2>
+        <p>The colours and terminology around player identity are different from those previously published. This has been made necessary particularly by the capmaign scenarios, but also should be better for future use.</p>
+        <p>The original approach was to show Friendly (blue) and Enemy (red) markers along with neutral (yellow). With more than 2 players, this no longer works. As such, this tool refers to players by a colour: White, Black, Purple, and Green. Where blue and red are still used, this is to show that they are Friendly to all or Enemy to all, respectively.</p>
+        <h2>Printer</h2>
+        <p>The goal, eventually, is for the printable pages to look as close to the existing format as is practical. Hopefully, this will help event organisers with their event packs and handouts.</p>
+        <h2>Editor</h2>
+        <p>The Library buttons allow you to:
+        <ul>
+        <li><i className="bi bi-plus-square-fill" aria-hidden="true"></i> create a blank scenario</li>
+        <li><i class="bi bi-cloud-arrow-up-fill" aria-hidden="true"></i> upload a scenario</li>
+        <li><i class="bi bi-cloud-arrow-down-fill" aria-hidden="true"></i> download the current scenario</li>
+        <li><i className="bi bi-trash-fill" aria-hidden="true"></i> delete a custom scenario</li>
+        <li><i className="bi bi-exclamation-octagon-fill" aria-hidden="true"></i> delete all custom scenarios</li>
+        </ul>
+        </p>
+        <h2>To Do</h2>
+        <ul>
+        <li><i class="bi bi-check-square"></i> Fit two scenarios to a page.</li>
+        <li><i class="bi bi-square"></i> Add 3 player deployment images</li>
+        <li><i class="bi bi-square"></i> Add 4 player deployment images</li>
+        <li><i class="bi bi-square"></i> Rebuild all non-neutral objective images</li>
+        <li><i class="bi bi-square"></i> Rebuild all non-neutral zone images</li>
+        <li><i class="bi bi-square"></i> Set a default scenario in the Editor</li>
+        <li><i class="bi bi-square"></i> Instead of discrete print-friendly images, use CSS filter: grayscale()</li>
+        </ul>
+        </main>
+        </span>
+    );
+}

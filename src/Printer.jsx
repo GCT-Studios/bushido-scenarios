@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { BOARD_SIZE, MM_PER_INCH, markerStyle, parseSavedCustomScenarios } from "./common";
 import { loadScenarioFiles } from "./scenarios";
+import { getDeploymentImage } from "./deployments";
 import "./Printer.css";
 
 function displayValue(value) {
@@ -37,7 +38,15 @@ function formatRule(originalRule) {
   }
 }
 
-function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, deploymentType }) {
+function ScenarioCard({
+  scenario,
+  id,
+  printFriendly,
+  gridOn,
+  measurementsOn,
+  deploymentType,
+  onRemove,
+}) {
   const title = scenario.title ?? id;
   const length = scenario.length
     ? `${displayValue(scenario.length.mode)} (${scenario.length.turns})`
@@ -54,10 +63,18 @@ function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, dep
     ? `/images/zones/print-friendly`
     : `/images/zones`;
 
+    const format = scenario.format ?? {};
+    const deployment =
+    deploymentType ??
+    scenario.deployment ??
+    scenario.Deployment ??
+    scenario.deploymentType;
+    const deploymentImage = getDeploymentImage(deployment, format);
+
   return (
     <article className="print-scenario">
       <header className="print-scenario-header">
-        <h2>{title}</h2>
+      <h2>{title}</h2>
       </header>
 
       <div className="print-scenario-layout">
@@ -84,6 +101,15 @@ function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, dep
             />
           )}
 
+          {deploymentImage && (
+            <img
+            className={`deployment-overlay${printFriendly ? " print-friendly" : ""}`}
+            src={deploymentImage}
+            alt=""
+            aria-hidden="true"
+            />
+          )}
+
           {objectives.map((marker, index) => (
             <div
               className="print-marker-wrap objective"
@@ -97,15 +123,28 @@ function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, dep
                 />
                 {measurementsOn && (
                   <>
-                  {marker.xy[0] < 12 ? (
-                    <span className="marker-measurement marker-measurement-left">{marker.xy[0]}</span>
-                  ) : (
-                    <span className="marker-measurement marker-measurement-right">{-marker.xy[0] + BOARD_SIZE}</span>
+                  {marker.xy[0] < 12 && (
+                    <span className="marker-measurement objective-measurement-left">
+                    {marker.xy[0]}
+                    </span>
                   )}
-                  {marker.xy[1] < 12 ? (
-                    <span className="marker-measurement marker-measurement-top">{marker.xy[1]}</span>
-                  ) : (
-                    <span className="marker-measurement marker-measurement-bottom">{-marker.xy[1] + BOARD_SIZE}</span>
+
+                  {marker.xy[0] > 12 && (
+                    <span className="marker-measurement objective-measurement-right">
+                    {BOARD_SIZE - marker.xy[0]}
+                    </span>
+                  )}
+
+                  {marker.xy[1] < 12 && (
+                    <span className="marker-measurement objective-measurement-top">
+                    {marker.xy[1]}
+                    </span>
+                  )}
+
+                  {marker.xy[1] > 12 && (
+                    <span className="marker-measurement objective-measurement-bottom">
+                    {BOARD_SIZE - marker.xy[1]}
+                    </span>
                   )}
                   </>
                 )}
@@ -124,15 +163,28 @@ function ScenarioCard({ scenario, id, printFriendly, gridOn, measurementsOn, dep
               />
               {measurementsOn && (
                 <>
-                {marker.xy[0] < 12 - marker.size ? (
-                  <span className="marker-measurement marker-measurement-left">{marker.xy[0]}</span>
-                ) : (
-                  <span className="marker-measurement marker-measurement-right">{-marker.xy[0] - marker.size + BOARD_SIZE}</span>
+                {marker.xy[0] < 12 - marker.size && (
+                  <span className="marker-measurement zone-measurement-left">
+                  {marker.xy[0]}
+                  </span>
                 )}
-                {marker.xy[1] < 12 - marker.size ? (
-                  <span className="marker-measurement marker-measurement-top">{marker.xy[1]}</span>
-                ) : (
-                  <span className="marker-measurement marker-measurement-bottom">{-marker.xy[1] - marker.size + BOARD_SIZE}</span>
+
+                {marker.xy[0] > 12 - marker.size && (
+                  <span className="marker-measurement zone-measurement-right">
+                  {BOARD_SIZE - marker.xy[0] - marker.size}
+                  </span>
+                )}
+
+                {marker.xy[1] < 12 - marker.size && (
+                  <span className="marker-measurement zone-measurement-top">
+                  {marker.xy[1]}
+                  </span>
+                )}
+
+                {marker.xy[1] > 12 - marker.size && (
+                  <span className="marker-measurement zone-measurement-bottom">
+                  {BOARD_SIZE - marker.xy[1] - marker.size}
+                  </span>
                 )}
                 </>
               )}
@@ -196,6 +248,27 @@ export default function Printer() {
   const [gridOn, setGridOn] = useState(false);
   const [measurementsOn, setMeasurementsOn] = useState(false);
   const [error, setError] = useState("");
+  const [scenarioSearch, setScenarioSearch] = useState("");
+
+  const allScenarios = useMemo(() => {
+    if (!defaults) return [];
+    return [...Object.entries(defaults), ...Object.entries(customScenarios)];
+  }, [defaults, customScenarios]);
+
+  const selectedScenarios = allScenarios.filter(([id]) => selectedIds.has(id));
+
+  const scenarioPages = [];
+  for (let index = 0; index < selectedScenarios.length; index += 2) {
+    scenarioPages.push(selectedScenarios.slice(index, index + 2));
+  }
+
+  function removeScenario(id) {
+    setSelectedIds((current) => {
+      const next = new Set(current);
+      next.delete(id);
+      return next;
+    });
+  }
 
   useEffect(() => {
     loadScenarioFiles()
@@ -206,22 +279,6 @@ export default function Printer() {
       })
       .catch((loadError) => setError(loadError.message));
   }, []);
-
-  const allScenarios = useMemo(() => {
-    if (!defaults) return [];
-    return [...Object.entries(defaults), ...Object.entries(customScenarios)];
-  }, [defaults, customScenarios]);
-
-  const selectedScenarios = allScenarios.filter(([id]) => selectedIds.has(id));
-
-  function toggleScenario(id) {
-    setSelectedIds((current) => {
-      const next = new Set(current);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  }
 
   function selectAll() {
     setSelectedIds(new Set(allScenarios.map(([id]) => id)));
@@ -287,73 +344,100 @@ export default function Printer() {
       </fieldset>
 
       <fieldset className="print-selection-panel">
-        <legend>Choose scenarios</legend>
-        {Object.entries(scenarioGroups).map(([filename, entries]) => (
-          <section className="print-scenario-group" key={filename}>
-            <h2>{filename}</h2>
-            {entries.map(([id, scenario]) => (
-              <label className="print-scenario-option" key={id}>
-                <input
-                  type="checkbox"
-                  checked={selectedIds.has(id)}
-                  onChange={() => toggleScenario(id)}
-                />
-                <span className="print-scenario-title">{scenario.title || "Untitled scenario"}</span>
-                {!scenario.deploymentType && (
-                  <select
-                    className="deployment-type-select"
-                    aria-label={`Deployment type for ${scenario.title || "Untitled scenario"}`}
-                    value={deploymentOverrides[id] ?? ""}
-                    onClick={(event) => event.stopPropagation()}
-                    onChange={(event) => updateDeploymentType(id, event.target.value)}
-                  >
-                    <option value="" disabled>deployment</option>
-                    <option value="baseline">Baseline</option>
-                    <option value="cornerEdge">Corner Edge</option>
-                    <option value="cornerSquare">Corner Square</option>
-                  </select>
-                )}
-              </label>
-            ))}
-          </section>
-        ))}
-        {Object.keys(customScenarios).length > 0 && (
-          <section className="print-scenario-group">
-            <h2>My custom scenarios</h2>
-            {Object.entries(customScenarios).map(([id, scenario]) => (
-              <label className="print-scenario-option" key={id}>
-                <input
-                  type="checkbox"
-                  checked={selectedIds.has(id)}
-                  onChange={() => toggleScenario(id)}
-                />
-                <span className="print-scenario-title">{scenario.title || "Untitled scenario"}</span>
-                {!scenario.deploymentType && (
-                  <select
-                    className="deployment-type-select"
-                    aria-label={`Deployment type for ${scenario.title || "Untitled scenario"}`}
-                    value={deploymentOverrides[id] ?? ""}
-                    onClick={(event) => event.stopPropagation()}
-                    onChange={(event) => updateDeploymentType(id, event.target.value)}
-                  >
-                    <option value="" disabled>deployment</option>
-                    <option value="baseline">Baseline</option>
-                    <option value="cornerEdge">Corner Edge</option>
-                    <option value="cornerSquare">Corner Square</option>
-                  </select>
-                )}
-              </label>
-            ))}
-          </section>
-        )}
-      </fieldset>
+      <legend>Choose scenarios</legend>
 
-      <section className="print-preview-list" aria-label="Selected scenarios preview">
+      <input
+      type="search"
+      className="scenario-search"
+      value={scenarioSearch}
+      placeholder="Filter scenarios"
+      aria-label="Filter scenarios"
+      onChange={(event) => setScenarioSearch(event.target.value)}
+      />
+
+      <select
+      className="scenario-select"
+      aria-label="Select a scenario"
+      value=""
+      onChange={(event) => {
+        const id = event.target.value;
+        if (!id) return;
+
+        setSelectedIds((current) => new Set([...current, id]));
+      }}
+      >
+      <option value="">Select a scenario…</option>
+      {Object.entries(scenarioGroups).map(([filename, entries]) => {
+        const matches = entries.filter(([id, scenario]) => {
+          const title = scenario.title || "Untitled scenario";
+          return (
+            !selectedIds.has(id) &&
+            title.toLowerCase().includes(scenarioSearch.trim().toLowerCase())
+          );
+        });
+
+        if (matches.length === 0) return null;
+
+        return (
+          <optgroup key={filename} label={filename}>
+          {matches.map(([id, scenario]) => (
+            <option key={id} value={id}>
+            {scenario.title || "Untitled scenario"}
+            </option>
+          ))}
+          </optgroup>
+        );
+      })}
+
+      {Object.keys(customScenarios).length > 0 && (() => {
+        const matches = Object.entries(customScenarios).filter(([id, scenario]) => {
+          const title = scenario.title || "Untitled scenario";
+          return (
+            !selectedIds.has(id) &&
+            title.toLowerCase().includes(scenarioSearch.trim().toLowerCase())
+          );
+        });
+
+        return matches.length > 0 ? (
+          <optgroup label="My custom scenarios">
+          {matches.map(([id, scenario]) => (
+            <option key={id} value={id}>
+            {scenario.title || "Untitled scenario"}
+            </option>
+          ))}
+          </optgroup>
+        ) : null;
+      })()}
+        </select>
+
+        {selectedScenarios.length > 0 && (
+          <div className="selected-scenario-list">
+          {selectedScenarios.map(([id, scenario]) => (
+            <div className="selected-scenario-item" key={id}>
+            <span>{scenario.title || "Untitled scenario"}</span>
+            <button
+            type="button"
+            onClick={() => removeScenario(id)}
+            aria-label={`Remove ${scenario.title || "Untitled scenario"}`}
+            >
+            Remove
+            </button>
+            </div>
+          ))}
+          </div>
+        )}
+        </fieldset>
+
+        <section className="print-preview-list" aria-label="Selected scenarios preview">
         {selectedScenarios.length === 0 ? (
-          <p className="print-empty-state">Choose one or more scenarios to preview them here.</p>
+          <p className="print-empty-state">
+          Choose one or more scenarios to preview them here.
+          </p>
         ) : (
-          selectedScenarios.map(([id, scenario]) => (
-            <ScenarioCard
+          scenarioPages.map((pair, pageIndex) => (
+            <div className="print-scenario-page" key={pageIndex}>
+            {pair.map(([id, scenario]) => (
+              <ScenarioCard
               key={id}
               id={id}
               scenario={scenario}
@@ -361,10 +445,13 @@ export default function Printer() {
               gridOn={gridOn}
               measurementsOn={measurementsOn}
               deploymentType={deploymentOverrides[id] ?? scenario.deploymentType}
-            />
+              onRemove={() => removeScenario(id)}
+              />
+            ))}
+            </div>
           ))
         )}
-      </section>
+        </section>
     </main>
   );
 }
