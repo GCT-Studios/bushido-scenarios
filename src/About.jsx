@@ -13,9 +13,9 @@ export default function About() {
         <h2>Player Colours</h2>
         <p>The colours and terminology around player identity are different from those previously published. This has been made necessary particularly by the capmaign scenarios, but also should be better for future use.</p>
         <p>The original approach was to show Friendly (blue) and Enemy (red) markers along with neutral (yellow). With more than 2 players, this no longer works. As such, this tool refers to players by a colour: White, Black, Purple, and Green. Where blue and red are still used, this is to show that they are Friendly to all or Enemy to all, respectively.</p>
-        <h2>Printer</h2>
+        <h2><i class="bi bi-printer-fill"></i> Printer</h2>
         <p>The goal, eventually, is for the printable pages to look as close to the existing format as is practical. Hopefully, this will help event organisers with their event packs and handouts.</p>
-        <h2>Editor</h2>
+        <h2><i class="bi bi-pencil-fill"></i> Editor</h2>
         <p>The Library buttons allow you to:
         <ul>
         <li><i className="bi bi-plus-square-fill" aria-hidden="true"></i> create a blank scenario</li>

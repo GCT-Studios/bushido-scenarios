@@ -5,6 +5,7 @@ import "./Editor.css";
 import Editor from "./Editor.jsx";
 import Printer from "./Printer.jsx";
 import About from "./About";
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 function Root() {
   const [page, setPage] = useState("printer");
@@ -12,28 +13,28 @@ function Root() {
   return (
     <>
       <nav className="page-nav" aria-label="Main navigation">
-        <h1>Bushido Scenario Tool</h1><span className="version">alpha</span>
+        <h1>Scenario Tool</h1><span className="version">alpha</span>
         <div className="nav-buttons">
           <button
           type="button"
           aria-current={page === "printer" ? "page" : undefined}
           onClick={() => setPage("printer")}
           >
-          Printer
+          <i class="bi bi-printer-fill"></i>
           </button>
           <button
             type="button"
             aria-current={page === "editor" ? "page" : undefined}
             onClick={() => setPage("editor")}
           >
-            Editor
+            <i class="bi bi-pencil-fill"></i>
             </button>
             <button
             type="button"
             aria-current={page === "about" ? "page" : undefined}
             onClick={() => setPage("about")}
             >
-            About
+            <i class="bi bi-info-square-fill"></i>
             </button>
         </div>
       </nav>
