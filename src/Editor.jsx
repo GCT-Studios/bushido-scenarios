@@ -381,10 +381,6 @@ export default function Editor() {
     }));
   }
 
-  function resetDraft() {
-    setDraft(clone(scenarios[selectedId]));
-  }
-
   if (error) {
     return <p role="alert">{error}</p>;
   }
@@ -657,40 +653,46 @@ export default function Editor() {
                 />
               </div>
               <div className="component-littlebigbig">
-                <label className="vim">
-                  VIM:
-                  <input
-                    type="checkbox"
-                    checked={Boolean(format.VIM)}
+                {(isCustomScenario || format.VIM === true) && (
+                  <label className="vim">
+                    VIM:
+                    <input
+                      type="checkbox"
+                      checked={Boolean(format.VIM)}
+                      onChange={(event) =>
+                        updateFormat("VIM", event.currentTarget.checked)
+                      }
+                    />
+                  </label>
+                )}
+                {(isCustomScenario || draft.vimType) && (
+                  <select
+                    aria-label="VIM type"
+                    value={draft.vimType ?? ""}
                     onChange={(event) =>
-                      updateFormat("VIM", event.currentTarget.checked)
+                      updateDraft({ vimType: event.target.value })
                     }
-                  />
-                </label>
-                <select
-                  aria-label="VIM type"
-                  value={draft.vimType ?? ""}
-                  onChange={(event) =>
-                    updateDraft({ vimType: event.target.value })
-                  }
-                  required
-                >
-                  <option value="" disabled>Define VIM type</option>
-                  <option value="hidden">Hidden</option>
-                  <option value="open">Open</option>
-                  <option value="nominated">Nominated</option>
-                </select>
-                <select
-                  aria-label="Deployment"
-                  value={draft.deployment ?? ""}
-                  onChange={(event) => updateDraft({ deployment: event.target.value })}
-                  required
-                >
-                  <option value="" disabled>Define deployment type</option>
-                  {getDeploymentOptions(format).map(({ value }) => (
-                    <option key={value} value={value}>{value.replace("Asymmetrical ", "")}</option>
-                  ))}
-                </select>
+                    required
+                  >
+                    <option value="" disabled>Define VIM type</option>
+                    <option value="hidden">Hidden</option>
+                    <option value="open">Open</option>
+                    <option value="nominated">Nominated</option>
+                  </select>
+                )}
+                {(isCustomScenario || draft.deployment) && (
+                  <select
+                    aria-label="Deployment"
+                    value={draft.deployment ?? ""}
+                    onChange={(event) => updateDraft({ deployment: event.target.value })}
+                    required
+                  >
+                    <option value="" disabled>Define deployment type</option>
+                    {getDeploymentOptions(format).map(({ value }) => (
+                      <option key={value} value={value}>{value.replace("Asymmetrical ", "")}</option>
+                    ))}
+                  </select>
+                )}
               </div>
             </fieldset>
 
@@ -698,18 +700,7 @@ export default function Editor() {
               const markers = draft[kind] ?? [];
               const isObjective = kind === "objectives";
 
-              if (isCustomScenario && isObjective && objectives.length === 0) {
-                return null;
-              }
-              if (isCustomScenario && !isObjective && zones.length === 0) {
-                return null;
-              }
-              if (!isCustomScenario && isObjective && objectives.length === 0) {
-                return null;
-              }
-              if (!isCustomScenario && !isObjective && zones.length === 0) {
-                return null;
-              }
+              if (!isCustomScenario && markers.length === 0) return null;
 
               return (
                 <fieldset key={kind}>
