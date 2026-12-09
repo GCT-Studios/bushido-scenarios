@@ -696,7 +696,7 @@ function updateFormat(key, value) {
           {isObjective ? "Objective" : "Zone"} {index + 1}
           <button
           type="button"
-          className="danger-button"
+          className="secondary-button danger-button"
           onClick={() => removeMarker(kind, index)}
           aria-label={`Remove ${isObjective ? "objective" : "zone"} ${index + 1}`}
           >
