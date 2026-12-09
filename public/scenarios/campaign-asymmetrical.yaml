@@ -68,7 +68,7 @@ infiltration:
     - rule: special
       description: Black sets up Pool Terrain.
     - rule: special
-      description: Only White may make Sceario Actions.
+      description: Only White may make Scenario Actions.
     - rule: special
       description: White's models gain Scout (0/0").
     - rule: special
@@ -109,7 +109,7 @@ recon mission:
     - rule: special
       description: Black sets up Pool Terrain.
     - rule: special
-      description: Only White may make Sceario Actions.
+      description: Only White may make Scenario Actions.
     - rule: special
       description: The first Scenario Action of the game is Complex.
 attack the camp:
@@ -255,10 +255,6 @@ raid supply lines:
     - player with most SP End Phase Turn 3.
     - player with most SP End Phase Turn 4.
   rules:
-    - rule: Reset Scenario Points
-      turns: 
-        - 4
-        - 7
     - rule: special
       description: Black has half the Rice as White to recruit their Warband.
   deployment: Asymmetrical Raid
@@ -272,11 +268,11 @@ assassination:
     mode: Fixed
     turns: 4
   vps:
-    - At the end of Turn 2, 3, & 4 Black scores 1 VP in the End Phase if their VIM is on the battlefield
-    - If the VIM was Killed or Removed From Play at the end of Turn 1 or 2, in the End Phase White Player scores 3 VP.
-    - If the VIM was Killed or Removed From Play at the end of Turn 3, in the End Phase White Player scores 2 VPs.
-    - If the VIM was Killed or Removed From Play at the end of Turn 4, in the End Phase White Player scores 1 VP.
-    - White Player loses one Victory Point if they Killed or Removed from Play any Enemy model other than the VIM (excluding Insignificant models).
+    - At the end of Turn 2, 3, & 4 Black scores 1 VP in the End Phase if their VIM is on the Battlefield.
+    - If the VIM was Killed or Removed from Play at the end of Turn 1 or 2, in the End Phase White Player scores 3 VP.
+    - If the VIM was Killed or Removed from Play at the end of Turn 3, in the End Phase White Player scores 2 VPs.
+    - If the VIM was Killed or Removed from Play at the end of Turn 4, in the End Phase White Player scores 1 VP.
+    - White Player loses 1 VP if they Killed or Removed from Play any Enemy model other than the VIM (excluding Insignificant models).
   rules:
     - rule: special
       description: Sound the Alarm [Black].

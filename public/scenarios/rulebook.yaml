@@ -115,8 +115,8 @@ idols:
       type: Simple
   vps:
     - player with the most Friendly Scenario Objectives at the end of Turn 2.
-    - player with the most Friendly Scenario Objectives at the end of Turn 4 .
+    - player with the most Friendly Scenario Objectives at the end of Turn 4.
     - player with the most Friendly Scenario Objectives at the end of Turn 6.
   rules:
-    - rule: Decreasing Scorer
+    - rule: Decreasing
   deployment: Corner Square

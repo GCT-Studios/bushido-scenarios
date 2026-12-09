@@ -91,7 +91,7 @@ teki no gunzei:
     - rule: special
       description: Players cannot use effects on Profile and Special cards that allow additional Scenario Points to be scored.
     - rule: special
-      description: In the End Phase of each Turn score one Scenario Point if you control the Scenario Objective.
+      description: In the End Phase of each Turn score 1 SP if you control the Scenario Objective.
   deployment: 4P corner square
 battle of four armies:
   title: Battle of Four Armies
@@ -242,13 +242,13 @@ kami seisen:
         - 3
         - 5
     - rule: special
-      description: White can only Pray at the purple objective.
+      description: White can only Pray at the Purple Objective.
     - rule: special
-      description: Purple can only Pray at the black objective.
+      description: Purple can only Pray at the Black Objective.
     - rule: special
-      description: Black can only Pray at the green objective.
+      description: Black can only Pray at the Green Objective.
     - rule: special
-      description: Green can only Pray at the white objective.
+      description: Green can only Pray at the White Objective.
 mittsu-tattaki:
   title: Mittsu-Tattaki
   format:
@@ -287,11 +287,11 @@ mittsu-tattaki:
         - 3
         - 5
     - rule: special
-      description: White can only Pray at the purple objective.
+      description: White can only Pray at the Purple Objective.
     - rule: special
-      description: Purple can only Pray at the black objective.
+      description: Purple can only Pray at the Black Objective.
     - rule: special
-      description: Black can only Pray at the white objective.
+      description: Black can only Pray at the White Objective.
 daisansha akunin:
   title: Daisansha Akunin
   format:
@@ -326,8 +326,8 @@ daisansha akunin:
         - 4
         - 5
     - rule: special
-      description: White can only score in the purple zones.
+      description: White can only score in the Purple Zones.
     - rule: special
-      description: Purple can only score in the black zone.
+      description: Purple can only score in the Black Zone.
     - rule: special
-      description: Black can only score in the white zones.
+      description: Black can only score in the White Zones.
