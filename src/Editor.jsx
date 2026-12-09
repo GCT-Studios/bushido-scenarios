@@ -57,7 +57,40 @@ function makeScenarioFilename(title) {
   return `${slug}.yaml`;
 }
 
-/**********************************************************************************************************************************************/
+function normalizeFormat(scenario) {
+  const baseFormat =
+    scenario.format &&
+    typeof scenario.format === "object" &&
+    !Array.isArray(scenario.format)
+      ? scenario.format
+      : {};
+
+  return {
+    ...baseFormat,
+    length:
+      baseFormat.length && typeof baseFormat.length === "object"
+        ? baseFormat.length
+        : scenario.length && typeof scenario.length === "object"
+          ? scenario.length
+          : { mode: "Fixed", turns: 6 },
+    deployment:
+      baseFormat.deployment ?? scenario.deployment ?? scenario.Deployment ?? "",
+  };
+}
+
+function normalizeScenario(scenario) {
+  if (!scenario || typeof scenario !== "object") return scenario;
+
+  const format = normalizeFormat(scenario);
+  const next = { ...scenario, format };
+
+  delete next.length;
+  delete next.deployment;
+  delete next.Deployment;
+  delete next.deploymentType;
+
+  return next;
+}
 
 export default function Editor() {
   const [scenarios, setScenarios] = useState(null);
@@ -85,14 +118,19 @@ export default function Editor() {
   useEffect(() => {
     loadScenarioFiles()
       .then(({ scenarios: loadedScenarios, scenarioGroups: loadedGroups }) => {
-        const savedCustomScenarios = parseSavedCustomScenarios();
+        const savedCustomScenarios = Object.fromEntries(
+          Object.entries(parseSavedCustomScenarios()).map(([id, scenario]) => [
+            id,
+            normalizeScenario(scenario),
+          ]),
+        );
         const firstId = Object.keys(loadedScenarios)[0];
 
         setScenarios(loadedScenarios);
         setScenarioGroups(loadedGroups);
         setCustomScenarios(savedCustomScenarios);
         setSelectedId(firstId);
-        setDraft(clone(loadedScenarios[firstId]));
+        setDraft(normalizeScenario(clone(loadedScenarios[firstId])));
         setLoaded(true);
       })
       .catch((err) => setError(err.message));
@@ -123,7 +161,7 @@ export default function Editor() {
   function duplicateScenario() {
     const id = `custom-${crypto.randomUUID()}`;
     const scenario = {
-      ...clone(draft),
+      ...normalizeScenario(clone(draft)),
       title: `${draft.title || "Untitled scenario"}-copy`,
     };
 
@@ -149,7 +187,9 @@ export default function Editor() {
     if (!file) return;
 
     try {
-      const importedScenario = getImportedScenario(parse(await file.text()));
+      const importedScenario = normalizeScenario(
+        getImportedScenario(parse(await file.text())),
+      );
       const id = `custom-${crypto.randomUUID()}`;
       setCustomScenarios((current) => ({ ...current, [id]: importedScenario }));
       setSelectedId(id);
@@ -175,7 +215,7 @@ export default function Editor() {
 
     const firstDefaultId = Object.keys(scenarios)[0];
     setSelectedId(firstDefaultId);
-    setDraft(clone(scenarios[firstDefaultId]));
+    setDraft(normalizeScenario(clone(scenarios[firstDefaultId])));
   }
 
   function deleteAllCustomScenarios() {
@@ -195,7 +235,7 @@ export default function Editor() {
     if (isCustomScenario) {
       const firstDefaultId = Object.keys(scenarios)[0];
       setSelectedId(firstDefaultId);
-      setDraft(clone(scenarios[firstDefaultId]));
+      setDraft(normalizeScenario(clone(scenarios[firstDefaultId])));
     }
   }
 
@@ -204,15 +244,18 @@ export default function Editor() {
     if (!scenario) return;
 
     setSelectedId(id);
-    setDraft(clone(scenario));
+    setDraft(normalizeScenario(clone(scenario)));
   }
 
   function updateLength(field, value) {
     updateDraft((current) => ({
       ...current,
-      length: {
-        ...current.length,
-        [field]: field === "turns" ? Number(value) : value,
+      format: {
+        ...current.format,
+        length: {
+          ...(current.format.length ?? { mode: "Fixed", turns: 6 }),
+          [field]: field === "turns" ? Number(value) : value,
+        },
       },
     }));
   }
@@ -398,7 +441,9 @@ export default function Editor() {
     !Array.isArray(draft.format)
       ? draft.format
       : {};
-  const deploymentImage = getDeploymentImage(draft.deployment, format);
+  const length = format.length ?? { mode: "Fixed", turns: 6 };
+  const deployment = format.deployment ?? "";
+  const deploymentImage = getDeploymentImage(deployment, format);
   const zones = draft.zones ?? [];
   const objectives = draft.objectives ?? [];
   const rules = draft.rules ?? [];
@@ -640,7 +685,7 @@ export default function Editor() {
                 <label>Game Length:</label>
                 <select
                   aria-label="Game length mode"
-                  value={draft.length.mode}
+                  value={length.mode}
                   onChange={(event) => updateLength("mode", event.target.value)}
                 >
                   <option value="Fixed">Fixed</option>
@@ -650,12 +695,12 @@ export default function Editor() {
                   aria-label="Game length turns"
                   type="number"
                   min="1"
-                  value={draft.length.turns}
+                  value={length.turns}
                   onChange={(event) => updateLength("turns", event.target.value)}
                 />
               </div>
               <div className="component-littlebigbig">
-                {(isCustomScenario || format.VIM === true) ? (
+                {(isCustomScenario || format.VIM === true) && (
                   <label className="vim">
                     VIM:
                     <input
@@ -666,8 +711,8 @@ export default function Editor() {
                       }
                     />
                   </label>
-                ) : (<div>&nbsp;</div>)}
-                {(isCustomScenario || draft.vimType) ? (
+                )}
+                {(isCustomScenario || draft.vimType) && (
                   <select
                     aria-label="VIM type"
                     value={draft.vimType ?? ""}
@@ -681,12 +726,14 @@ export default function Editor() {
                     <option value="open">Open</option>
                     <option value="nominated">Nominated</option>
                   </select>
-                ) : (<div>&nbsp;</div>)}
-                {(isCustomScenario || draft.deployment) ? (
+                )}
+                {(isCustomScenario || deployment) && (
                   <select
                     aria-label="Deployment"
-                    value={draft.deployment ?? ""}
-                    onChange={(event) => updateDraft({ deployment: event.target.value })}
+                    value={deployment}
+                    onChange={(event) =>
+                      updateFormat("deployment", event.target.value)
+                    }
                     required
                   >
                     <option value="" disabled>Define deployment type</option>
@@ -694,7 +741,7 @@ export default function Editor() {
                       <option key={value} value={value}>{value.replace("Asymmetrical ", "")}</option>
                     ))}
                   </select>
-                ) : (<div>&nbsp;</div>)}
+                )}
               </div>
             </fieldset>
 
