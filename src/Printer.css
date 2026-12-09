@@ -9,6 +9,12 @@
   display: grid;
 }
 
+.print-options-panel {
+  display: flex;
+  position: sticky;
+  top: 2.5rem;
+}
+
 .print-preview-list {
   display: block;
 }
@@ -18,15 +24,8 @@
   grid-template-columns: 1fr;
 }
 
-.print-scenario-page:last-child {
-  page-break-after: auto;
-  break-after: auto;
-}
-
 .print-scenario {
   min-height: 0;
-  break-inside: avoid;
-  page-break-inside: avoid;
   background: white;
   color: #232323;
   padding: 1rem;
@@ -245,13 +244,6 @@
 }
 
 @media print {
-  .print-page {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 0;
-  }
 
   .print-preview-list {
     display: block;
@@ -259,26 +251,26 @@
 
   .print-scenario-page {
     box-sizing: border-box;
-    height: 250mm;
+    height: auto;
+    min-height: 0;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
     gap: 5mm;
     break-inside: avoid;
     page-break-inside: avoid;
-    break-after: page;
-    page-break-after: always;
   }
 
-  .print-scenario-page:last-child {
-    break-after: auto;
-    page-break-after: auto;
+  .print-scenario-page + .print-scenario-page {
+    break-before: page;
+    page-break-before: always;
   }
 
   .print-scenario {
     box-sizing: border-box;
     min-height: 0;
     height: auto;
-    overflow: hidden;
+    max-height: none;
+    overflow: visible;
   }
 
   .print-scenario-layout {

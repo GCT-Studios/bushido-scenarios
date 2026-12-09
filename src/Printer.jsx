@@ -294,23 +294,9 @@ export default function Printer() {
 
   return (
     <main className="print-page">
-      <header className="page-heading">
-        <div className="print-actions">
-          <button type="button" onClick={selectAll}>Select all</button>
-          <button type="button" onClick={clearSelection}>Clear selection</button>
-          <button
-            type="button"
-            className="create-button"
-            disabled={selectedScenarios.length === 0}
-            onClick={() => window.print()}
-          >
-            Print / Save as PDF
-          </button>
-        </div>
-      </header>
 
       <fieldset className="print-options-panel">
-        <legend>Print options</legend>
+        <legend>Print</legend>
         <label className="checkbox-label">
           <input
             type="checkbox"
@@ -335,10 +321,19 @@ export default function Printer() {
           />
           Measurements (WiP)
         </label>
+        <button
+        type="button"
+        className="create-button"
+        disabled={selectedScenarios.length === 0}
+        onClick={() => window.print()}
+        >
+        Print / Save as PDF
+        </button>
       </fieldset>
 
-      <fieldset className="print-selection-panel">
+      <fieldset className="print-selection-panel component-biglittle">
         <legend>Choose scenarios</legend>
+        <div>
 
         <input
           type="search"
@@ -349,6 +344,8 @@ export default function Printer() {
           onChange={(event) => setScenarioSearch(event.target.value)}
         />
 
+        <button type="button" onClick={selectAll}>Select all</button>
+        </div><div>
         <select
           className="scenario-select"
           aria-label="Select a scenario"
@@ -402,7 +399,10 @@ export default function Printer() {
               </optgroup>
             ) : null;
           })()}
-        </select>
+          </select>
+
+          <button type="button" onClick={clearSelection}>Clear selection</button>
+          </div>
 
         {selectedScenarios.length > 0 && (
           <div className="selected-scenario-list">
