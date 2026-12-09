@@ -18,11 +18,12 @@ export default function About() {
         <h2><i class="bi bi-pencil-fill"></i> Editor</h2>
         <p>The Library buttons allow you to:
         <ul>
-        <li><i className="bi bi-plus-square-fill" aria-hidden="true"></i> create a blank scenario</li>
-        <li><i class="bi bi-cloud-arrow-up-fill" aria-hidden="true"></i> upload a scenario</li>
-        <li><i class="bi bi-cloud-arrow-down-fill" aria-hidden="true"></i> download the current scenario</li>
-        <li><i className="bi bi-trash-fill" aria-hidden="true"></i> delete a custom scenario</li>
-        <li><i className="bi bi-exclamation-octagon-fill" aria-hidden="true"></i> delete all custom scenarios</li>
+        <li><i className="bi bi-plus-square" aria-hidden="true"></i> create a blank scenario</li>
+        <li><i className="bi bi-copy" aria-hidden="true"></i> create a copy of the current scenario.</li>
+        <li><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> upload a scenario</li>
+        <li><i class="bi bi-cloud-arrow-down" aria-hidden="true"></i> download the current scenario</li>
+        <li><i className="bi bi-trash" aria-hidden="true"></i> delete a custom scenario</li>
+        <li><i className="bi bi-exclamation-octagon" aria-hidden="true"></i> delete all custom scenarios</li>
         </ul>
         </p>
         <h2>To Do</h2>
@@ -30,6 +31,7 @@ export default function About() {
         <li><i class="bi bi-check-square"></i> Fit two scenarios to a page.</li>
         <li><i class="bi bi-check-square"></i> Fix light mode (for sickos).</li>
         <li><i class="bi bi-check-square"></i> Fix proofing errors found by Paul.</li>
+        <li><i class="bi bi-check-square"></i> Add create new from current button and disable editing default scenarios.</li>
         <li><i class="bi bi-square"></i> Fix VIM not pre-checked bug.</li>
         <li><i class="bi bi-square"></i> Add 3 player deployment images.</li>
         <li><i class="bi bi-square"></i> Add 4 player deployment images.</li>
@@ -39,6 +41,7 @@ export default function About() {
         <li><i class="bi bi-square"></i> Set a default scenario in the Editor.</li>
         <li><i class="bi bi-square"></i> Instead of discrete print-friendly images, use CSS filter: grayscale().</li>
         <li><i class="bi bi-square"></i> Improve measurements display.</li>
+        <li><i class="bi bi-square"></i> Add ability to copy the flattened battlefield preview to the clipboard.</li>
         </ul>
         </main>
         </span>
