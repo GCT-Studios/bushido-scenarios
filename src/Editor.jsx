@@ -98,31 +98,15 @@ export default function Editor() {
   }, []);
 
   function updateDraft(updater) {
+    if (!isCustomScenario) return;
+
     const next =
     typeof updater === "function" ? updater(draft) : { ...draft, ...updater };
 
-    if (isCustomScenario) {
-      setDraft(next);
-      setCustomScenarios((current) => ({
-        ...current,
-        [selectedId]: next,
-      }));
-      return;
-    }
-
-    const id = `custom-${crypto.randomUUID()}`;
-    const editedScenario =
-    typeof next === "object" && next !== null
-    ? {
-      ...next,
-      title: `${next.title || draft.title || "Untitled scenario"} edit`,
-    }
-    : next;
     setDraft(next);
-    setSelectedId(id);
     setCustomScenarios((current) => ({
       ...current,
-      [id]: next,
+      [selectedId]: next,
     }));
   }
 
@@ -477,7 +461,7 @@ function updateFormat(key, value) {
     aria-label="Import scenario from YAML"
     title="Import YAML"
     >
-    <i class="bi bi-cloud-arrow-up-fill" aria-hidden="true"></i>
+    <i className="bi bi-cloud-arrow-up-fill" aria-hidden="true"></i>
     </button>
 
     {isCustomScenario && (
@@ -488,7 +472,7 @@ function updateFormat(key, value) {
       aria-label="Export scenario as YAML"
       title="Export as YAML"
       >
-      <i class="bi bi-cloud-arrow-down-fill" aria-hidden="true"></i>
+      <i className="bi bi-cloud-arrow-down-fill" aria-hidden="true"></i>
       </button>
       <button
       type="button"
@@ -526,6 +510,12 @@ function updateFormat(key, value) {
 
     <div className="workspace">
 
+    <fieldset
+    disabled={!isCustomScenario}
+    className="scenario-editor"
+    aria-label="Scenario editor"
+    >
+    <div className="workspace">
     <section className="left-column" aria-label="Scenario preview">
     <fieldset>
     <legend>Preview</legend>
@@ -988,6 +978,9 @@ function updateFormat(key, value) {
     </button>
     </fieldset>
     </section>
+
+    </div>
+    </fieldset>
 
     </div>
     </main>
