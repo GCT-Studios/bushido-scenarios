@@ -29,6 +29,7 @@
   break-inside: avoid;
   page-break-inside: avoid;
   background: white;
+  color: #232323;
   padding: 1rem;
 }
 
@@ -49,7 +50,6 @@
 .print-selection-panel {
   display: grid;
   gap: 0.5rem;
-  margin: 0 0 1.5rem;
 }
 
 .print-scenario-group h2 {
@@ -72,7 +72,10 @@
   opacity: 0.75;
 }
 
-.print-empty-state,
+.print-empty-state {
+  padding: 0 1rem;
+}
+
 .print-page-error,
 .print-page-loading {
   padding: 1rem;
@@ -90,7 +93,7 @@
 
 .print-scenario-header h2 {
   margin: 0 0 0.5rem;
-  color: #111;
+  color: #232323;
 }
 
 .print-scenario-layout {
