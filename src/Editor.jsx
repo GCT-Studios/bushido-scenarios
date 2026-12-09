@@ -700,7 +700,7 @@ export default function Editor() {
                 />
               </div>
               <div className="component-littlebigbig">
-                {(isCustomScenario || format.VIM === true) && (
+                {(isCustomScenario || format.VIM === true) ? (
                   <label className="vim">
                     VIM:
                     <input
@@ -711,8 +711,8 @@ export default function Editor() {
                       }
                     />
                   </label>
-                )}
-                {(isCustomScenario || draft.vimType) && (
+                ) : (<div>&nbsp;</div>)}
+                {(isCustomScenario || draft.vimType) ? (
                   <select
                     aria-label="VIM type"
                     value={draft.vimType ?? ""}
@@ -726,8 +726,8 @@ export default function Editor() {
                     <option value="open">Open</option>
                     <option value="nominated">Nominated</option>
                   </select>
-                )}
-                {(isCustomScenario || deployment) && (
+                ) : (<div>&nbsp;</div>)}
+                {(isCustomScenario || deployment) ? (
                   <select
                     aria-label="Deployment"
                     value={deployment}
@@ -741,7 +741,7 @@ export default function Editor() {
                       <option key={value} value={value}>{value.replace("Asymmetrical ", "")}</option>
                     ))}
                   </select>
-                )}
+                ) : (<div>&nbsp;</div>)}
               </div>
             </fieldset>
 

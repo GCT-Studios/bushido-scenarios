@@ -3,6 +3,10 @@ keii:
   format:
     players: 2
     setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 6
+    deployment: Baseline
   objectives:
     - xy:
         - 6
@@ -34,9 +38,6 @@ keii:
         - 18
       size: 30
       alignment: White
-  length:
-    mode: Fixed
-    turns: 6
   interactions:
     - action: Prayer
       type: Simple
@@ -50,12 +51,15 @@ keii:
       turns:
         - 3
         - 5
-  deployment: Baseline
 seikyu:
   title: Seikyu
   format:
     players: 2
     setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 6
+    deployment: Baseline
   zones:
     - xy:
         - 3
@@ -72,9 +76,6 @@ seikyu:
         - 10
       size: 4
       alignment: neutral
-  length:
-    mode: Fixed
-    turns: 6
   vps:
     - player who has the most scenario points at the end of turn 2.
     - player who has the most scenario points at the end of turn 4.
@@ -85,12 +86,15 @@ seikyu:
         - 2
         - 4
         - 6
-  deployment: Baseline
 idols:
   title: Idols
   format:
     players: 2
     setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 6
+    deployment: Corner Square
   objectives:
     - xy:
         - 6
@@ -107,9 +111,6 @@ idols:
         - 12
       size: 30
       alignment: neutral
-  length:
-    mode: Fixed
-    turns: 6
   interactions:
     - action: Influence
       type: Simple
@@ -119,4 +120,3 @@ idols:
     - player with the most Friendly Scenario Objectives at the end of Turn 6.
   rules:
     - rule: Decreasing
-  deployment: Corner Square

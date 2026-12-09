@@ -4,10 +4,11 @@ kingmaker:
     players: 3
     setup: Symmetrical
     VIM: true
-  vimType: Hidden
-  length:
-    mode: Fixed
-    turns: 6
+    vimType: Hidden
+    length:
+      mode: Fixed
+      turns: 6
+    deployment: 4P baseline
   vps:
     - player whose VIM is in play End Phase last Turn.
     - for Killing or removing from play an opponent's VIM (may only be scored once per player)
@@ -15,7 +16,6 @@ kingmaker:
   rules:
     - rule: special
       description: Players may not place terrain within 3" of the Centre Point.
-  deployment: 4P baseline
 he who wields the knife:
   title: He Who Wields the Knife
   format:
@@ -64,9 +64,10 @@ teki no gunzei:
     players: 4
     setup: Symmetrical
     VIM: true
-  length:
-    mode: Fixed
-    turns: 6
+    length:
+      mode: Fixed
+      turns: 6
+    deployment: 4P corner square
   objectives:
     - xy:
         - 12
@@ -92,17 +93,17 @@ teki no gunzei:
       description: Players cannot use effects on Profile and Special cards that allow additional Scenario Points to be scored.
     - rule: special
       description: In the End Phase of each Turn score 1 SP if you control the Scenario Objective.
-  deployment: 4P corner square
 battle of four armies:
   title: Battle of Four Armies
   format:
     players: 4
     setup: Symmetrical
     VIM: true
-  vimType: Hidden
-  length:
-    mode: Fixed
-    turns: 10
+    vimType: Hidden
+    length:
+      mode: Fixed
+      turns: 10
+    deployment: 4P corner square
   vps:
     - player with most SP End Phase Turn 3
     - player with most SP End Phase Turn 6
@@ -118,16 +119,16 @@ battle of four armies:
       description: Players may voluntarily reveal their VIM while the Active Player.
     - rule: special
       description: Deployment Zones are also Scenario Zones Friendly to that player.
-  deployment: 4P corner square
 alliances:
   title: Alliances
   format:
     players: 4
     setup: Symmetrical
     VIM: true
-  length:
-    mode: Fixed
-    turns: 10
+    length:
+      mode: Fixed
+      turns: 10
+    deployment: 4P corner square
   objectives:
     - xy:
         - 6
@@ -156,15 +157,15 @@ alliances:
       description: Only VIMs may perform Scenario Actions.
     - rule: special
       description: After deployment, players consider allied Warband models as Friendly models.
-  deployment: 4P corner square
 ma jan:
   title: Mâ Jan
   format:
     players: 4
     setup: Symmetrical
-  length:
-    mode: Fixed
-    turns: 10
+    length:
+      mode: Fixed
+      turns: 10
+    deployment: 4P baseline
   objectives:
     - xy:
         - 6
@@ -198,12 +199,15 @@ ma jan:
       description: Allied players deploy opposite each other.
     - rule: special
       description: After deployment, players consider allied Warband models as Friendly models.
-  deployment: 4P baseline
 kami seisen:
   title: Kami Seisen
   format:
     players: 4
     setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 6
+    deployment: 4P corner square
   objectives:
     - xy:
         - 7
@@ -225,9 +229,6 @@ kami seisen:
         - 17
       size: any
       alignment: Green
-  length:
-    mode: Fixed
-    turns: 6
   interactions:
     - action: Prayer
       type: Simple
@@ -254,6 +255,10 @@ mittsu-tattaki:
   format:
     players: 3
     setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 6
+    deployment: 3P baseline
   objectives:
     - xy:
         - 12
@@ -270,9 +275,6 @@ mittsu-tattaki:
         - 9
       size: any
       alignment: Purple
-  length:
-    mode: Fixed
-    turns: 6
   interactions:
     - action: Prayer
       type: Simple
@@ -297,6 +299,10 @@ daisansha akunin:
   format:
     players: 3
     setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 5
+    deployment: 3P baseline
   zones:
     - xy:
         - 10
@@ -313,9 +319,6 @@ daisansha akunin:
         - 7
       size: 4
       alignment: Purple
-  length:
-    mode: Fixed
-    turns: 5
   vps:
     - player with most SP End Phase Turn 3
     - player with most SP End Phase Turn 4

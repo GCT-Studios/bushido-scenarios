@@ -3,9 +3,10 @@ last stand:
   format:
     players: 2
     setup: Asymmetrical
-  length:
-    mode: Fixed
-    turns: 4
+    length:
+      mode: Fixed
+      turns: 4
+    deployment: Asymmetrical Last Stand 
   objectives:
     - xy:
         - 6
@@ -32,15 +33,15 @@ last stand:
       description: Black sets up Pool Terrain.
     - rule: special
       description: Scenario Objectives are [Destructible].
-  deployment: Asymmetrical Last Stand
 infiltration:
   title: Infiltration
   format:
     players: 2
     setup: Asymmetrical
-  length:
-    mode: Fixed
-    turns: 10
+    length:
+      mode: Fixed
+      turns: 10
+    deployment: baseline
   objectives:
     - xy:
         - 6
@@ -73,15 +74,14 @@ infiltration:
       description: White's models gain Scout (0/0").
     - rule: special
       description: Models may only draw LoS up to 4" until the alarm is sounded.
-  deployment: baseline
 recon mission:
   title: Recon Mission
   format:
     players: 2
     setup: Asymmetrical
-  length:
-    mode: Fixed
-    turns: 10
+    length:
+      mode: Fixed
+      turns: 10
   objectives:
     - xy:
         - 6
@@ -117,9 +117,10 @@ attack the camp:
   format:
     players: 2
     setup: Asymmetrical
-  length:
-    mode: Fixed
-    turns: 9
+    length:
+      mode: Fixed
+      turns: 9
+    deployment: baseline
   objectives:
     - xy:
         - 6
@@ -151,15 +152,15 @@ attack the camp:
         - 7
     - rule: special
       description: Black sets up Pool Terrain.
-  deployment: baseline
 destroy the towers:
   title: Destroy the Towers
   format:
     players: 2
     setup: Asymmetrical
-  length:
-    mode: Fixed
-    turns: 10
+    length:
+      mode: Fixed
+      turns: 10
+    deployment: baseline
   objectives:
     - xy:
         - 6
@@ -188,15 +189,15 @@ destroy the towers:
       description: Black sets up Pool Terrain.
     - rule: special
       description: Scenario Objectives are [Destructible].
-  deployment: baseline
 ambush:
   title: Ambush
   format:
     players: 2
     setup: Asymmetrical
-  length:
-    mode: Fixed
-    turns: 4
+    length:
+      mode: Fixed
+      turns: 4
+    deployment: Asymmetrical Ambush
   objectives:
     - xy:
         - 6
@@ -225,15 +226,15 @@ ambush:
       description: Black sets up Pool Terrain.
     - rule: special
       description: Scenario Objectives are [Destructible].
-  deployment: Asymmetrical Ambush
 raid supply lines:
   title: Raid Supply Lines
   format:
     players: 2
     setup: Asymmetrical
-  length:
-    mode: Fixed
-    turns: 4
+    length:
+      mode: Fixed
+      turns: 4
+    deployment: Asymmetrical Raid
   zones:
     - xy:
         - 2
@@ -257,16 +258,16 @@ raid supply lines:
   rules:
     - rule: special
       description: Black has half the Rice as White to recruit their Warband.
-  deployment: Asymmetrical Raid
 assassination:
   title: Assassination
   format:
     players: 2
     setup: Asymmetrical
     VIM: true
-  length:
-    mode: Fixed
-    turns: 4
+    length:
+      mode: Fixed
+      turns: 4
+    deployment: baseline
   vps:
     - At the end of Turn 2, 3, & 4 Black scores 1 VP in the End Phase if their VIM is on the Battlefield.
     - If the VIM was Killed or Removed from Play at the end of Turn 1 or 2, in the End Phase White Player scores 3 VP.
@@ -282,4 +283,3 @@ assassination:
       description: Black has a Nominated VIM.
     - rule: special
       description: White has no VIM.
-  deployment: baseline

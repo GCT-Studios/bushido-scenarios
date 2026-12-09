@@ -3,6 +3,9 @@ keii-chan:
   format:
     players: 2
     setup: Symmetrical
+    length:
+      mode: Variable
+      turns: 3
   objectives:
     - xy:
         - 6
@@ -34,9 +37,6 @@ keii-chan:
         - 18
       size: 30
       alignment: White
-  length:
-    mode: Variable
-    turns: 3
   interactions:
     - action: Prayer
       type: Simple
@@ -48,6 +48,9 @@ idols-chan:
   format:
     players: 2
     setup: Symmetrical
+    length:
+      mode: Variable
+      turns: 3
   objectives:
     - xy:
         - 6
@@ -64,9 +67,6 @@ idols-chan:
         - 12
       size: 30
       alignment: neutral
-  length:
-    mode: Variable
-    turns: 3
   interactions:
     - action: Influence
       type: Simple
@@ -79,6 +79,9 @@ ryodo-chan:
     players: 2
     setup: Symmetrical
     VIM: true
+    length:
+      mode: Variable
+      turns: 3
   zones:
     - xy:
         - 2
@@ -98,9 +101,6 @@ ryodo-chan:
   interactions:
     - action: Influence
       type: Simple
-  length:
-    mode: Variable
-    turns: 3
   vps:
     - player with the most Friendly Scenario Objectives End Phase Turn 2.
     - player with the most Friendly Scenario Objectives End Phase Turn 3.
@@ -113,6 +113,9 @@ seigyo-chan:
     players: 2
     setup: Symmetrical
     VIM: true
+    length:
+      mode: Variable
+      turns: 3
   objectives:
     - xy:
         - 6
@@ -129,9 +132,6 @@ seigyo-chan:
         - 12
       size: 30
       alignment: neutral
-  length:
-    mode: Variable
-    turns: 3
   interactions:
     - action: Influence
       type: Simple
@@ -144,6 +144,9 @@ osatsu-chan:
   format:
     players: 2
     setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 4
   objectives:
     - xy:
         - 6
@@ -171,9 +174,6 @@ osatsu-chan:
         - 8
       size: 8
       alignment: neutral
-  length:
-    mode: Fixed
-    turns: 4
   interactions:
     - action: Influence
       type: Complex
@@ -194,6 +194,9 @@ cardio-chan:
     players: 2
     setup: Symmetrical
     VIM: true
+    length:
+      mode: Fixed
+      turns: 4
   objectives:
     - xy:
         - 8
@@ -225,9 +228,6 @@ cardio-chan:
         - 12
       size: any
       alignment: neutral6
-  length:
-    mode: Fixed
-    turns: 4
   vps:
     - player whose VIM is closest to the Primary Scenario Objective End Phase of Turn 2.
     - player whose VIM is closest to the Primary Scenario Objective End Phase of Turn 3.

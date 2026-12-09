@@ -3,6 +3,10 @@ Bavarian Botokū:
   format:
     players: 2
     setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 4
+    deployment: corner square
   objectives:
     - xy:
         - 12
@@ -20,9 +24,6 @@ Bavarian Botokū:
         - 4
       size: 4
       alignment: Friendly
-  length:
-    mode: Fixed
-    turns: 4
   interactions:
     - action: Prayer
       type: Simple
@@ -36,4 +37,3 @@ Bavarian Botokū:
         removed from play in melee while within a scenario zone (at least one of
         the models must be fully within the zone).
       value: ""
-  deployment: corner square

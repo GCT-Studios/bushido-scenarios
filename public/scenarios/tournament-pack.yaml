@@ -3,6 +3,9 @@ depletion:
   format:
     players: 2
     setup: Symmetrical
+    length:
+      mode: Variable
+      turns: 5
   objectives:
     - xy:
         - 6
@@ -34,9 +37,6 @@ depletion:
         - 18
       size: any
       alignment: White
-  length:
-    mode: Variable
-    turns: 5
   interactions:
     - action: Prayer
       type: Simple
@@ -56,6 +56,9 @@ omaju:
   format: 
     players: 2
     setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 6
   objectives:
     - xy:
         - 6
@@ -72,9 +75,6 @@ omaju:
         - 12
       size: 30
       alignment: neutral
-  length:
-    mode: Fixed
-    turns: 6
   interactions:
     - action: Influence
       type: Simple
@@ -94,6 +94,9 @@ sacred idols:
   format: 
     players: 2
     setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 6
   objectives:
     - xy:
         - 6
@@ -110,9 +113,6 @@ sacred idols:
         - 12
       size: 30
       alignment: neutral
-  length:
-    mode: Fixed
-    turns: 6
   interactions:
     - action: Influence
       type: Simple
@@ -127,6 +127,9 @@ shin keii:
   format: 
     players: 2
     setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 6
   objectives:
     - xy:
         - 6
@@ -158,9 +161,6 @@ shin keii:
         - 18
       size: any
       alignment: White
-  length:
-    mode: Fixed
-    turns: 6
   interactions:
     - action: Prayer
       type: Simple
@@ -179,6 +179,9 @@ ryodo:
   format: 
     players: 2
     setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 6
   zones:
     - xy:
         - 2
@@ -195,9 +198,6 @@ ryodo:
         - 14
       size: 4
       alignment: White
-  length:
-    mode: Fixed
-    turns: 6
   vps:
     - player with most Scenario Points in the End Phase of Turn 2.
     - player with most Scenario Points in the End Phase of Turn 4.
@@ -212,6 +212,9 @@ ryu-seikyuu:
   format: 
     players: 2
     setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 6
   zones:
     - xy:
         - 3
@@ -228,9 +231,6 @@ ryu-seikyuu:
         - 10
       size: 4
       alignment: neutral
-  length:
-    mode: Fixed
-    turns: 6
   vps:
     - player with most Scenario Points in the End Phase of Turn 2.
     - player with most Scenario Points in the End Phase of Turn 4.
@@ -246,6 +246,9 @@ botoku:
   format: 
     players: 2
     setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 6
   objectives:
     - xy:
         - 18
@@ -263,9 +266,6 @@ botoku:
         - 10
       size: 4
       alignment: neutral
-  length:
-    mode: Fixed
-    turns: 6
   interactions:
     - action: Prayer
       type: Simple
@@ -282,6 +282,9 @@ ichi no riten:
     players: 2
     setup: Symmetrical
     VIM: true
+    length:
+      mode: Variable
+      turns: 6
   zones:
     - xy:
         - 3
@@ -293,9 +296,6 @@ ichi no riten:
         - 6
       size: 8
       alignment: Black
-  length:
-    mode: Variable
-    turns: 6
   vps:
     - player with most Scenario Points in the End Phase of Turn 3.
     - player with most Scenario Points in the End Phase of Turn 5.
@@ -310,6 +310,9 @@ muzukashi:
     players: 2
     setup: Symmetrical
     VIM: true
+    length:
+      mode: Variable
+      turns: 5
   objectives:
     - xy:
         - 6
@@ -341,9 +344,6 @@ muzukashi:
         - 18
       size: any
       alignment: White
-  length:
-    mode: Variable
-    turns: 5
   interactions:
     - action: Prayer
       type: Simple
@@ -361,6 +361,9 @@ ninki:
   format: 
     players: 2
     setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 6
   objectives:
     - xy:
         - 6
@@ -392,9 +395,6 @@ ninki:
         - 18
       size: any
       alignment: White
-  length:
-    mode: Fixed
-    turns: 6
   interactions:
     - action: Prayer
       type: Simple
@@ -414,6 +414,9 @@ osatsu:
   format: 
     players: 2
     setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 6
   objectives:
     - xy:
         - 6
@@ -441,9 +444,6 @@ osatsu:
         - 8
       size: 8
       alignment: neutral
-  length:
-    mode: Fixed
-    turns: 6
   interactions:
     - action: Influence
       type: Complex
@@ -457,6 +457,4 @@ osatsu:
         - 5
         - 6
     - rule: special
-      description: >-
-        The Alignment of the Zones changes to match the Alignment of the
-        Objective at the centre of that Zone.
+      description: The Alignment of the Zones changes to match the Alignment of the Objective at the centre of that Zone.
