@@ -5,6 +5,8 @@
   margin: 0 auto;
   padding: 1rem;
   text-align: left;
+  gap: 0.5rem;
+  display: grid;
 }
 
 .print-preview-list {
@@ -26,6 +28,8 @@
   min-height: 0;
   break-inside: avoid;
   page-break-inside: avoid;
+  background: white;
+  padding: 1rem;
 }
 
 .page-heading {
@@ -34,7 +38,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1rem;
 }
 
 .print-actions {
