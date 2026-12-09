@@ -13,29 +13,32 @@ function Root() {
   return (
     <>
       <nav className="page-nav" aria-label="Main navigation">
-        <h1>Scenario Tool</h1><span className="version">alpha</span>
+        <h1>JwarMaps</h1><span className="version">alpha</span>
         <div className="nav-buttons">
           <button
-          type="button"
-          aria-current={page === "printer" ? "page" : undefined}
-          onClick={() => setPage("printer")}
+            type="button"
+            aria-current={page === "printer" ? "page" : undefined}
+            title="Printer"
+            onClick={() => setPage("printer")}
           >
           <i class="bi bi-printer-fill"></i>
           </button>
           <button
             type="button"
             aria-current={page === "editor" ? "page" : undefined}
+            title="Editor"
             onClick={() => setPage("editor")}
           >
             <i class="bi bi-pencil-fill"></i>
-            </button>
-            <button
+          </button>
+          <button
             type="button"
             aria-current={page === "about" ? "page" : undefined}
+            title="About"
             onClick={() => setPage("about")}
             >
             <i class="bi bi-info-square-fill"></i>
-            </button>
+          </button>
         </div>
       </nav>
       {page === "printer" ? (

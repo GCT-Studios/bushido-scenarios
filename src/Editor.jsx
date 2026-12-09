@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { parse, stringify } from "yaml";
 import {
-  ALIGNMENTS,
   BOARD_SIZE,
   MM_PER_INCH,
   clone,
@@ -441,9 +440,10 @@ function updateFormat(key, value) {
     type="button"
     className="create-button"
     onClick={createCustomScenario}
-    aria-label="Create scenario"
+    aria-label="Create blank scenario"
+    title="Create blank scenario"
     >
-    <i className="bi bi-plus-square-fill" aria-hidden="true"></i>
+    <i className="bi bi-plus-square" aria-hidden="true"></i>
     </button>
     <button
     type="button"
@@ -458,10 +458,10 @@ function updateFormat(key, value) {
     type="button"
     className="create-button"
     onClick={() => importFileRef.current?.click()}
-    aria-label="Import scenario from YAML"
-    title="Import YAML"
+    aria-label="Upload scenario from YAML"
+    title="Upload new scenario"
     >
-    <i className="bi bi-cloud-arrow-up-fill" aria-hidden="true"></i>
+    <i className="bi bi-cloud-arrow-up" aria-hidden="true"></i>
     </button>
 
     {isCustomScenario && (
@@ -469,18 +469,19 @@ function updateFormat(key, value) {
       <button
       type="button"
       onClick={exportScenario}
-      aria-label="Export scenario as YAML"
-      title="Export as YAML"
+      aria-label="Download scenario as YAML"
+      title="Download current scenario"
       >
-      <i className="bi bi-cloud-arrow-down-fill" aria-hidden="true"></i>
+      <i className="bi bi-cloud-arrow-down" aria-hidden="true"></i>
       </button>
       <button
       type="button"
       className="danger-button"
       onClick={deleteCustomScenario}
-      aria-label="Delete scenario"
+      aria-label="Delete current scenario"
+      title="Delete current scenario"
       >
-      <i className="bi bi-trash-fill" aria-hidden="true"></i>
+      <i className="bi bi-trash" aria-hidden="true"></i>
       </button>
       </>
     )}
@@ -499,8 +500,9 @@ function updateFormat(key, value) {
       className="danger-button"
       onClick={deleteAllCustomScenarios}
       aria-label="Delete all custom scenarios"
+      title="Delete all custom scenarios"
       >
-      <i className="bi bi-exclamation-octagon-fill" aria-hidden="true"></i>
+      <i className="bi bi-exclamation-octagon" aria-hidden="true"></i>
       </button>
     )}
     </span>
@@ -508,9 +510,7 @@ function updateFormat(key, value) {
     </fieldset>
     </div>
 
-    <div className="workspace">
-
-    <fieldset
+    <div
     disabled={!isCustomScenario}
     className="scenario-editor"
     aria-label="Scenario editor"
@@ -585,7 +585,7 @@ function updateFormat(key, value) {
       aria-label={`Remove victory point ${index + 1}`}
       >
       <i
-      className="bi bi-dash-square-fill"
+      className="bi bi-dash-square"
       aria-hidden="true"
       ></i>
       </button>
@@ -604,7 +604,7 @@ function updateFormat(key, value) {
     onClick={addVp}
     aria-label="Add victory point"
     >
-    <i className="bi bi-plus-square-fill" aria-hidden="true"></i>
+    <i className="bi bi-plus-square" aria-hidden="true"></i>
     </button>
     </fieldset>
     </section>
@@ -712,7 +712,7 @@ function updateFormat(key, value) {
           aria-label={`Remove ${isObjective ? "objective" : "zone"} ${index + 1}`}
           >
           <i
-          className="bi bi-dash-square-fill"
+          className="bi bi-dash-square"
           aria-hidden="true"
           ></i>
           </button>
@@ -810,7 +810,7 @@ function updateFormat(key, value) {
         onClick={() => addMarker(kind)}
         aria-label={`Add ${isObjective ? "objective" : "zone"}`}
         >
-        <i className="bi bi-plus-square-fill" aria-hidden="true"></i>
+        <i className="bi bi-plus-square" aria-hidden="true"></i>
         </button>
         </fieldset>
       );
@@ -830,7 +830,7 @@ function updateFormat(key, value) {
         aria-label={`Remove interaction ${index + 1}`}
         >
         <i
-        className="bi bi-dash-square-fill"
+        className="bi bi-dash-square"
         aria-hidden="true"
         ></i>
         </button>
@@ -881,7 +881,7 @@ function updateFormat(key, value) {
       onClick={addInteraction}
       aria-label="Add interaction"
       >
-      <i className="bi bi-plus-square-fill" aria-hidden="true"></i>
+      <i className="bi bi-plus-square" aria-hidden="true"></i>
       </button>
       </fieldset>
     )}
@@ -904,7 +904,7 @@ function updateFormat(key, value) {
         aria-label={`Remove rule ${index + 1}`}
         >
         <i
-        className="bi bi-dash-square-fill"
+        className="bi bi-dash-square"
         aria-hidden="true"
         ></i>
         </button>
@@ -974,14 +974,12 @@ function updateFormat(key, value) {
     onClick={addRule}
     aria-label="Add rule"
     >
-    <i className="bi bi-plus-square-fill" aria-hidden="true"></i>
+    <i className="bi bi-plus-square" aria-hidden="true"></i>
     </button>
     </fieldset>
     </section>
 
     </div>
-    </fieldset>
-
     </div>
     </main>
   );
