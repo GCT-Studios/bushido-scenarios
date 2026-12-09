@@ -14,12 +14,12 @@ box-sizing: border-box;
 }
 
 .toolbar {
-  height: 5.5rem;
   position: sticky;
   top: 2.5rem;
   width: 100%;
-  z-index: 98;
+  z-index: 90;
   background-color: var(--bg);
+  border-bottom: 0.5rem solid var(--bg);
   @media (max-width: 800px) {
   height: auto;
   }

@@ -294,7 +294,7 @@ export default function Printer() {
 
   return (
     <main className="print-page">
-
+      <div className="toolbar">
       <fieldset className="print-options-panel">
         <legend>Print</legend>
         <label className="checkbox-label">
@@ -330,6 +330,7 @@ export default function Printer() {
         Print / Save as PDF
         </button>
       </fieldset>
+      </div>
 
       <fieldset className="print-selection-panel">
         <legend>Choose scenarios</legend>
