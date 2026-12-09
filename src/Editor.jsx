@@ -135,6 +135,18 @@ export default function Editor() {
     setDraft(clone(scenario));
   }
 
+  function duplicateScenario() {
+    const id = `custom-${crypto.randomUUID()}`;
+    const scenario = {
+      ...clone(draft),
+      title: `${draft.title || "Untitled scenario"}-copy`,
+    };
+
+    setCustomScenarios((current) => ({ ...current, [id]: scenario }));
+    setSelectedId(id);
+    setDraft(scenario);
+  }
+
   function exportScenario() {
     const yaml = stringify({ [draft.title || "custom-scenario"]: draft });
     const blob = new Blob([yaml], { type: "text/yaml;charset=utf-8" });
@@ -448,6 +460,15 @@ function updateFormat(key, value) {
     aria-label="Create scenario"
     >
     <i className="bi bi-plus-square-fill" aria-hidden="true"></i>
+    </button>
+    <button
+    type="button"
+    className="create-button"
+    onClick={duplicateScenario}
+    aria-label="Duplicate scenario"
+    title="Duplicate scenario"
+    >
+    <i className="bi bi-copy" aria-hidden="true"></i>
     </button>
     <button
     type="button"
