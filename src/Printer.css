@@ -138,45 +138,47 @@
 .print-board .marker-measurement {
   position: inherit;
   font-weight: 500;
+  color: #000;
+  z-index: 99;
 }
 
 .print-board .objective-measurement-top {
-  top: -56%;
+  top: -70%;
   left: 35%;
 }
 
 .print-board .objective-measurement-right {
   top: 14%;
-  right: -28%;
+  right: -35%;
 }
 
 .print-board .objective-measurement-bottom {
-  bottom: -56%;
+  bottom: -70%;
   left: 28%;
 }
 
 .print-board .objective-measurement-left {
   top: 14%;
-  left: -28%;
+  left: -35%;
 }
 
 .print-board .zone-measurement-top {
   left: 40%;
-  top: -14%;
+  top: -35%;
 }
 
 .print-board .zone-measurement-right {
-  right: -14%;
+  right: -28%;
   top: 40%;
 }
 
 .print-board .zone-measurement-bottom {
   left: 40%;
-  bottom: -14%;
+  bottom: -35%;
 }
 
 .print-board .zone-measurement-left {
-  left: -14%;
+  left: -28%;
   top: 40%;
 }
 
