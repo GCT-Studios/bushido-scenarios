@@ -6,11 +6,11 @@ export default function About() {
     return (
         <span className="about">
         <main>
-        <h1><i class="bi bi-info-square-fill"></i> About</h1>
-        <h2>Alpha State</h2>
+        <h2><i class="bi bi-info-square-fill"></i> About</h2>
+        <h3>Alpha State</h3>
         <p>This tool is still very much a work in progress. Many deployment graphics are missing, plus a couple of niche objectives and zones. The data structure is still in flux and I'm not concerned with breaking old structures.</p>
         <p>I'm constantly adding and updating things which I know/suspect are busted, but I'm at the point where I won't find all the little screw-ups, so I would really appreciate bug reports, feedback, and general thoughts.</p>
-        <h2>Player Colours</h2>
+        <h3>Player Colours</h3>
         <p>The colours and terminology around player identity are different from those previously published. This has been made necessary particularly by the campaign scenarios, but also should be better for future use.</p>
         <p>The original approach was to show Friendly (blue) and Enemy (red) markers along with neutral (yellow). With more than 2 players, this no longer works. As such, this tool refers to players by a colour: White, Black, Purple, and Green. Where blue and red are still used, this is to show that they are Friendly to all or Enemy to all, respectively.</p>
         <h2><i class="bi bi-printer-fill"></i> Printer</h2>
@@ -28,7 +28,7 @@ export default function About() {
         <li><i className="bi bi-exclamation-octagon" aria-hidden="true"></i> Delete all custom scenarios.</li>
         </ul>
         </p>
-        <h2>To Do</h2>
+        <h2><i class="bi bi-list-check"></i> To Do</h2>
         <ul>
         <li><i class="bi bi-check-square"></i> Fit two scenarios to a page.</li>
         <li><i class="bi bi-check-square"></i> Fix light mode (for sickos).</li>

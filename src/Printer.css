@@ -74,6 +74,7 @@
 
 .print-empty-state {
   padding: 0 1rem;
+  margin: 0;
 }
 
 .print-page-error,

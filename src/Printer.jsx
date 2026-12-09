@@ -207,3 +207,249 @@ function ScenarioCard({
                   {interaction.type != null ? ` (${interaction.type})` : ""}
                   {interaction.quantity != null ? ` (${interaction.quantity})` : ""}
                 </p>
+              ))}
+            </section>
+          )}
+
+          {(scenario.vps ?? []).length > 0 && (
+            <section>
+              <h3>Victory Points:</h3>
+              <ol>
+                {scenario.vps.map((vp, index) => (
+                  <li key={`vp-${index}`}>{vp}</li>
+                ))}
+              </ol>
+            </section>
+          )}
+
+          {(scenario.rules ?? []).length > 0 && (
+            <section>
+              {scenario.rules.map((rule, index) => (
+                <p key={`rule-${index}`}>{formatRule(rule)}</p>
+              ))}
+            </section>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/**********************************************************************************************************************************************/
+
+export default function Printer() {
+  const [defaults, setDefaults] = useState(null);
+  const [scenarioGroups, setScenarioGroups] = useState({});
+  const [customScenarios, setCustomScenarios] = useState({});
+  const [selectedIds, setSelectedIds] = useState(() => new Set());
+  const [deploymentOverrides, setDeploymentOverrides] = useState({});
+  const [printFriendly, setPrintFriendly] = useState(false);
+  const [gridOn, setGridOn] = useState(false);
+  const [measurementsOn, setMeasurementsOn] = useState(false);
+  const [error, setError] = useState("");
+  const [scenarioSearch, setScenarioSearch] = useState("");
+
+  const allScenarios = useMemo(() => {
+    if (!defaults) return [];
+    return [...Object.entries(defaults), ...Object.entries(customScenarios)];
+  }, [defaults, customScenarios]);
+
+  const selectedScenarios = allScenarios.filter(([id]) => selectedIds.has(id));
+
+  const scenarioPages = [];
+  for (let index = 0; index < selectedScenarios.length; index += 2) {
+    scenarioPages.push(selectedScenarios.slice(index, index + 2));
+  }
+
+  function removeScenario(id) {
+    setSelectedIds((current) => {
+      const next = new Set(current);
+      next.delete(id);
+      return next;
+    });
+  }
+
+  useEffect(() => {
+    loadScenarioFiles()
+      .then(({ scenarios, scenarioGroups: loadedGroups }) => {
+        setDefaults(scenarios);
+        setScenarioGroups(loadedGroups);
+        setCustomScenarios(parseSavedCustomScenarios());
+      })
+      .catch((loadError) => setError(loadError.message));
+  }, []);
+
+  function selectAll() {
+    setSelectedIds(new Set(allScenarios.map(([id]) => id)));
+  }
+
+  function clearSelection() {
+    setSelectedIds(new Set());
+  }
+
+  function updateDeploymentType(id, deploymentType) {
+    setDeploymentOverrides((current) => ({
+      ...current,
+      [id]: deploymentType || undefined,
+    }));
+  }
+
+  if (error) return <p className="print-page-error" role="alert">{error}</p>;
+  if (!defaults) return <p className="print-page-loading">Loading scenarios…</p>;
+
+  return (
+    <main className="print-page">
+      <header className="page-heading">
+        <div className="print-actions">
+          <button type="button" onClick={selectAll}>Select all</button>
+          <button type="button" onClick={clearSelection}>Clear selection</button>
+          <button
+            type="button"
+            className="create-button"
+            disabled={selectedScenarios.length === 0}
+            onClick={() => window.print()}
+          >
+            Print / Save as PDF
+          </button>
+        </div>
+      </header>
+
+      <fieldset className="print-options-panel">
+        <legend>Print options</legend>
+        <label className="checkbox-label">
+          <input
+            type="checkbox"
+            checked={printFriendly}
+            onChange={(event) => setPrintFriendly(event.target.checked)}
+          />
+          Print-friendly
+        </label>
+        <label className="checkbox-label">
+          <input
+            type="checkbox"
+            checked={gridOn}
+            onChange={(event) => setGridOn(event.target.checked)}
+          />
+          Grid
+        </label>
+        <label className="checkbox-label">
+          <input
+            type="checkbox"
+            checked={measurementsOn}
+            onChange={(event) => setMeasurementsOn(event.target.checked)}
+          />
+          Measurements (WiP)
+        </label>
+      </fieldset>
+
+      <fieldset className="print-selection-panel">
+        <legend>Choose scenarios</legend>
+
+        <input
+          type="search"
+          className="scenario-search"
+          value={scenarioSearch}
+          placeholder="Filter scenarios"
+          aria-label="Filter scenarios"
+          onChange={(event) => setScenarioSearch(event.target.value)}
+        />
+
+        <select
+          className="scenario-select"
+          aria-label="Select a scenario"
+          value=""
+          onChange={(event) => {
+            const id = event.target.value;
+            if (!id) return;
+
+            setSelectedIds((current) => new Set([...current, id]));
+          }}
+        >
+          <option value="">Select a scenario…</option>
+          {Object.entries(scenarioGroups).map(([filename, entries]) => {
+            const matches = entries.filter(([id, scenario]) => {
+              const title = scenario.title || "Untitled scenario";
+              return (
+                !selectedIds.has(id) &&
+                title.toLowerCase().includes(scenarioSearch.trim().toLowerCase())
+              );
+            });
+
+            if (matches.length === 0) return null;
+
+            return (
+              <optgroup key={filename} label={filename}>
+                {matches.map(([id, scenario]) => (
+                  <option key={id} value={id}>
+                    {scenario.title || "Untitled scenario"}
+                  </option>
+                ))}
+              </optgroup>
+            );
+          })}
+
+          {Object.keys(customScenarios).length > 0 && (() => {
+            const matches = Object.entries(customScenarios).filter(([id, scenario]) => {
+              const title = scenario.title || "Untitled scenario";
+              return (
+                !selectedIds.has(id) &&
+                title.toLowerCase().includes(scenarioSearch.trim().toLowerCase())
+              );
+            });
+
+            return matches.length > 0 ? (
+              <optgroup label="My custom scenarios">
+                {matches.map(([id, scenario]) => (
+                  <option key={id} value={id}>
+                    {scenario.title || "Untitled scenario"}
+                  </option>
+                ))}
+              </optgroup>
+            ) : null;
+          })()}
+        </select>
+
+        {selectedScenarios.length > 0 && (
+          <div className="selected-scenario-list">
+            {selectedScenarios.map(([id, scenario]) => (
+              <div className="selected-scenario-item" key={id}>
+                <span>{scenario.title || "Untitled scenario"}</span>
+                <button
+                  type="button"
+                  onClick={() => removeScenario(id)}
+                  aria-label={`Remove ${scenario.title || "Untitled scenario"}`}
+                >
+                  Remove
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </fieldset>
+
+      <section className="print-preview-list" aria-label="Selected scenarios preview">
+        {selectedScenarios.length === 0 ? (
+          <p className="print-empty-state">
+            Choose one or more scenarios to preview them here.
+          </p>
+        ) : (
+          scenarioPages.map((pair, pageIndex) => (
+            <div className="print-scenario-page" key={pageIndex}>
+              {pair.map(([id, scenario]) => (
+                <ScenarioCard
+                  key={id}
+                  id={id}
+                  scenario={scenario}
+                  printFriendly={printFriendly}
+                  gridOn={gridOn}
+                  measurementsOn={measurementsOn}
+                  deploymentType={deploymentOverrides[id]}
+                />
+              ))}
+            </div>
+          ))
+        )}
+      </section>
+    </main>
+  );
+}

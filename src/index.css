@@ -80,7 +80,8 @@ body {
 }
 
 h1,
-h2 {
+h2 ,
+h3 {
   font-family: var(--heading);
   font-weight: 500;
   color: var(--text-h);
@@ -93,12 +94,25 @@ h1 {
     font-size: 1.25rem;
   }
 }
+
 h2 {
   font-size: 1.25rem;
   margin: 0;
   @media (max-width: 1024px) {
     font-size: 1rem;
   }
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 0;
+  @media (max-width: 1024px) {
+    font-size: 0.75rem;
+  }
+}
+
+p {
+  margin: 0 0 1rem 0;
 }
 
 fieldset {
