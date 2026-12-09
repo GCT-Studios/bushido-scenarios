@@ -25,11 +25,9 @@ function isScenario(value) {
       "format",
       "objectives",
       "zones",
-      "length",
       "interactions",
       "vps",
       "rules",
-      "deployment",
     ].some((key) => Object.hasOwn(value, key))
   );
 }
@@ -55,41 +53,6 @@ function makeScenarioFilename(title) {
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "") || "custom-scenario";
   return `${slug}.yaml`;
-}
-
-function normalizeFormat(scenario) {
-  const baseFormat =
-    scenario.format &&
-    typeof scenario.format === "object" &&
-    !Array.isArray(scenario.format)
-      ? scenario.format
-      : {};
-
-  return {
-    ...baseFormat,
-    length:
-      baseFormat.length && typeof baseFormat.length === "object"
-        ? baseFormat.length
-        : scenario.length && typeof scenario.length === "object"
-          ? scenario.length
-          : { mode: "Fixed", turns: 6 },
-    deployment:
-      baseFormat.deployment ?? scenario.deployment ?? scenario.Deployment ?? "",
-  };
-}
-
-function normalizeScenario(scenario) {
-  if (!scenario || typeof scenario !== "object") return scenario;
-
-  const format = normalizeFormat(scenario);
-  const next = { ...scenario, format };
-
-  delete next.length;
-  delete next.deployment;
-  delete next.Deployment;
-  delete next.deploymentType;
-
-  return next;
 }
 
 export default function Editor() {
@@ -121,7 +84,7 @@ export default function Editor() {
         const savedCustomScenarios = Object.fromEntries(
           Object.entries(parseSavedCustomScenarios()).map(([id, scenario]) => [
             id,
-            normalizeScenario(scenario),
+            scenario,
           ]),
         );
         const firstId = Object.keys(loadedScenarios)[0];
@@ -130,7 +93,7 @@ export default function Editor() {
         setScenarioGroups(loadedGroups);
         setCustomScenarios(savedCustomScenarios);
         setSelectedId(firstId);
-        setDraft(normalizeScenario(clone(loadedScenarios[firstId])));
+        setDraft(clone(loadedScenarios[firstId]));
         setLoaded(true);
       })
       .catch((err) => setError(err.message));
@@ -161,7 +124,7 @@ export default function Editor() {
   function duplicateScenario() {
     const id = `custom-${crypto.randomUUID()}`;
     const scenario = {
-      ...normalizeScenario(clone(draft)),
+      ...clone(draft),
       title: `${draft.title || "Untitled scenario"}-copy`,
     };
 
@@ -187,9 +150,7 @@ export default function Editor() {
     if (!file) return;
 
     try {
-      const importedScenario = normalizeScenario(
-        getImportedScenario(parse(await file.text())),
-      );
+      const importedScenario = getImportedScenario(parse(await file.text()));
       const id = `custom-${crypto.randomUUID()}`;
       setCustomScenarios((current) => ({ ...current, [id]: importedScenario }));
       setSelectedId(id);
@@ -215,7 +176,7 @@ export default function Editor() {
 
     const firstDefaultId = Object.keys(scenarios)[0];
     setSelectedId(firstDefaultId);
-    setDraft(normalizeScenario(clone(scenarios[firstDefaultId])));
+    setDraft(clone(scenarios[firstDefaultId]));
   }
 
   function deleteAllCustomScenarios() {
@@ -235,7 +196,7 @@ export default function Editor() {
     if (isCustomScenario) {
       const firstDefaultId = Object.keys(scenarios)[0];
       setSelectedId(firstDefaultId);
-      setDraft(normalizeScenario(clone(scenarios[firstDefaultId])));
+      setDraft(clone(scenarios[firstDefaultId]));
     }
   }
 
@@ -244,7 +205,7 @@ export default function Editor() {
     if (!scenario) return;
 
     setSelectedId(id);
-    setDraft(normalizeScenario(clone(scenario)));
+    setDraft(clone(scenario));
   }
 
   function updateLength(field, value) {
