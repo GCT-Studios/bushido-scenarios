@@ -95,7 +95,8 @@
   border-bottom: 1px solid #aaa;
 }
 
-.print-scenario-header h2, h3 {
+.print-scenario-header h2,
+.print-scenario-details h3 {
   color: #232323;
   font-weight: 700;
 }
