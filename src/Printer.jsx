@@ -331,7 +331,7 @@ export default function Printer() {
           checked={gridOn}
           onChange={(event) => setGridOn(event.target.checked)}
           />
-          Grid (WiP)
+          Grid
           </label>
           <label className="checkbox-label">
           <input
