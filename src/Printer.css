@@ -16,7 +16,6 @@
 .print-scenario-page {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.25in;
 }
 
 .print-scenario-page:last-child {
@@ -241,8 +240,8 @@
 }
 
 @page {
-  size: letter;
-  margin: 0.5in;
+  size: A4;
+  margin: 10mm;
 }
 
 @media print {
@@ -260,10 +259,12 @@
 
   .print-scenario-page {
     box-sizing: border-box;
-    height: 9.9in;
+    height: 250mm;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: repeat(2, minmax(0, 1fr));
-    gap: 0.2in;
+    gap: 5mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
     break-after: page;
     page-break-after: always;
   }
@@ -276,24 +277,17 @@
   .print-scenario {
     box-sizing: border-box;
     min-height: 0;
-    height: 100%;
-    max-height: none;
-    margin: 0;
+    height: auto;
     overflow: hidden;
-    break-inside: avoid;
-    page-break-inside: avoid;
-    background: white;
-    padding: 1rem;
-    color: black;
   }
 
   .print-scenario-layout {
-    grid-template-columns: 3.8in 1fr;
+    grid-template-columns: 56mm 1fr;
   }
 
   .print-board {
-    width: 3.2in;
-    max-width: 3.2in;
+    width: 56mm;
+    max-width: 56mm;
   }
 
   .page-nav,
