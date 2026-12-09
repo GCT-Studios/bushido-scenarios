@@ -982,5 +982,8 @@
                 </g>
             </g>
         </g>
+        <g transform="matrix(6.12323e-17,1,-2.20426,1.34972e-16,2116.09,612.819)">
+            <path d="M347.181,88.958L347.181,960" style="fill:none;stroke:rgb(114,104,61);stroke-width:3.9px;stroke-linecap:butt;"/>
+        </g>
     </g>
 </svg>

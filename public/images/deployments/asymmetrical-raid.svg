@@ -514,10 +514,5 @@
                 </g>
             </g>
         </g>
-        <g id="Centre-diagonal" transform="matrix(0.707107,-0.707107,2.20426,2.20426,-441.58,49.4092)">
-            <g id="Centre-diagonal1" serif:id="Centre-diagonal">
-                <path id="Centre-diagonal2" serif:id="Centre-diagonal" d="M347.181,88.958L347.181,960" style="fill:none;stroke:rgb(114,104,61);stroke-width:2.88px;stroke-linecap:butt;"/>
-            </g>
-        </g>
     </g>
 </svg>

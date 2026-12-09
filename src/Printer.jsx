@@ -57,13 +57,8 @@ function ScenarioCard({
   const objectives = scenario.objectives ?? [];
   const zones = scenario.zones ?? [];
 
-  const objectiveBase = printFriendly
-    ? `/images/objectives/print-friendly`
-    : `/images/objectives`;
-
-  const zoneBase = printFriendly
-    ? `/images/zones/print-friendly`
-    : `/images/zones`;
+  const objectiveBase = `/images/objectives`;
+  const zoneBase = `/images/zones`;
 
   const deploymentImage = getDeploymentImage(deployment, format);
 
@@ -90,7 +85,7 @@ function ScenarioCard({
 
           {gridOn && (
             <img
-              className="battlefield-grid"
+              className={`battlefield-grid${printFriendly ? " print-friendly" : ""}`}
               src="/images/battlefield-grid.svg"
               alt=""
               aria-hidden="true"
@@ -108,7 +103,7 @@ function ScenarioCard({
 
           {objectives.map((marker, index) => (
             <div
-              className="print-marker-wrap objective"
+              className={`print-marker-wrap objective${printFriendly ? " print-friendly" : ""}`}
               key={`objective-${index}`}
               style={markerStyle(marker, 50 / MM_PER_INCH, true)}
             >
@@ -149,7 +144,7 @@ function ScenarioCard({
 
           {zones.map((marker, index) => (
             <div
-              className="print-marker-wrap zone"
+              className={`print-marker-wrap zone${printFriendly ? " print-friendly" : ""}`}
               key={`zone-${index}`}
               style={markerStyle(marker, marker.size)}
             >

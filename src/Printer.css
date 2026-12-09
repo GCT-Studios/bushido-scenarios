@@ -92,9 +92,13 @@
   border-bottom: 1px solid #aaa;
 }
 
+.print-scenario-header h2, h3 {
+  color: #232323;
+  font-weight: 700;
+}
+
 .print-scenario-header h2 {
   margin: 0 0 0.5rem;
-  color: #232323;
 }
 
 .print-scenario-layout {
@@ -189,7 +193,7 @@
   top: 40%;
 }
 
-.print-board .deployment-overlay.print-friendly {
+.print-board .print-friendly {
   filter: grayscale(1);
 }
 
