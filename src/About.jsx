@@ -31,12 +31,14 @@ export default function About() {
         <li><i class="bi bi-check-square"></i> Fix light mode (for sickos).</li>
         <li><i class="bi bi-check-square"></i> Fix proofing errors found by Paul.</li>
         <li><i class="bi bi-square"></i> Fix VIM not pre-checked bug.</li>
-        <li><i class="bi bi-square"></i> Add 3 player deployment images</li>
-        <li><i class="bi bi-square"></i> Add 4 player deployment images</li>
-        <li><i class="bi bi-square"></i> Rebuild all non-neutral objective images</li>
-        <li><i class="bi bi-square"></i> Rebuild all non-neutral zone images</li>
-        <li><i class="bi bi-square"></i> Set a default scenario in the Editor</li>
-        <li><i class="bi bi-square"></i> Instead of discrete print-friendly images, use CSS filter: grayscale()</li>
+        <li><i class="bi bi-square"></i> Add 3 player deployment images.</li>
+        <li><i class="bi bi-square"></i> Add 4 player deployment images.</li>
+        <li><i class="bi bi-square"></i> Allow re-ordering of scenarios.</li>
+        <li><i class="bi bi-square"></i> Rebuild all non-neutral objective images.</li>
+        <li><i class="bi bi-square"></i> Rebuild all non-neutral zone images.</li>
+        <li><i class="bi bi-square"></i> Set a default scenario in the Editor.</li>
+        <li><i class="bi bi-square"></i> Instead of discrete print-friendly images, use CSS filter: grayscale().</li>
+        <li><i class="bi bi-square"></i> Improve measurements display.</li>
         </ul>
         </main>
         </span>
