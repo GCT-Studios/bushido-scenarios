@@ -331,9 +331,8 @@ export default function Printer() {
         </button>
       </fieldset>
 
-      <fieldset className="print-selection-panel component-biglittle">
+      <fieldset className="print-selection-panel">
         <legend>Choose scenarios</legend>
-        <div>
 
         <input
           type="search"
@@ -345,7 +344,6 @@ export default function Printer() {
         />
 
         <button type="button" onClick={selectAll}>Select all</button>
-        </div><div>
         <select
           className="scenario-select"
           aria-label="Select a scenario"
@@ -400,9 +398,7 @@ export default function Printer() {
             ) : null;
           })()}
           </select>
-
           <button type="button" onClick={clearSelection}>Clear selection</button>
-          </div>
 
         {selectedScenarios.length > 0 && (
           <div className="selected-scenario-list">

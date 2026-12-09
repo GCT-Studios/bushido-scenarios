@@ -18,6 +18,7 @@ export default function About() {
         <h2><i class="bi bi-pencil-fill"></i> Editor</h2>
         <p>The scenarios which are included are not editable. Either create a blank scenario or a copy and make edits to those.</p>
         <p>Your custom scenarios will be saved in your browser's local storage. This is fairly reliable for short-term storage, but please download backups if they are important to you.</p>
+        <p>Downloaded scenarios are in the human-readable YAML format. These can be shared with other players who can then upload them to their own libraries.</p>
         <p>The Library buttons allow you to:
         <ul>
         <li><i className="bi bi-plus-square" aria-hidden="true"></i> Create a blank scenario.</li>
@@ -35,15 +36,17 @@ export default function About() {
         <li><i class="bi bi-check-square"></i> Add "create new from current" button and disable editing default scenarios.</li>
         <li><i class="bi bi-check-square"></i> Fix VIM not pre-checked bug.</li>
         <li><i class="bi bi-square"></i> Fix two scenarios to a page layout.</li>
-        <li><i class="bi bi-square"></i> Add 3 player deployment images.</li>
-        <li><i class="bi bi-square"></i> Add 4 player deployment images.</li>
-        <li><i class="bi bi-square"></i> Rebuild all non-neutral objective images.</li>
-        <li><i class="bi bi-square"></i> Rebuild all non-neutral zone images.</li>
+        <li><i class="bi bi-check-square"></i> Add 3 player deployment images.</li>
+        <li><i class="bi bi-check-square"></i> Add 4 player deployment images.</li>
+        <li><i class="bi bi-check-square"></i> Rebuild all non-neutral objective images.</li>
+        <li><i class="bi bi-check-square"></i> Rebuild all non-neutral zone images.</li>
         <li><i class="bi bi-square"></i> Set a default scenario in the Editor.</li>
         <li><i class="bi bi-square"></i> Allow re-ordering of scenarios in the Printer.</li>
         <li><i class="bi bi-square"></i> Improve measurements display.</li>
         <li><i class="bi bi-square"></i> Add ability to copy the flattened battlefield preview to the clipboard.</li>
-        <li><i class="bi bi-square"></i> Instead of discrete print-friendly images, use CSS filter: grayscale().</li>
+        <li><i class="bi bi-check-square"></i> Instead of discrete print-friendly images, use CSS filter: grayscale().</li>
+        <li><i class="bi bi-check-square"></i> Properly restrict deployment types by player numbers.</li>
+        <li><i class="bi bi-square"></i> Allow selecting deployment and VIM types (where not already defined) in Printer.</li>
         </ul>
         </main>
         </span>

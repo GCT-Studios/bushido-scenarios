@@ -26,6 +26,8 @@ export function createEmptyScenario() {
   return {
     title: "Untitled scenario",
     format: {
+      players: 2,
+      setup: "Symmetrical",
       length: { mode: "Fixed", turns: 6 },
       deployment: "",
     },

@@ -414,6 +414,7 @@ export default function Editor() {
       <div className="toolbar">
         <fieldset>
           <legend>Library</legend>
+          <div className="library">
           <select
             value={selectedId}
             onChange={(event) => selectScenario(event.target.value)}
@@ -511,6 +512,7 @@ export default function Editor() {
             )}
           </span>
           {importError && <p role="alert">{importError}</p>}
+          </div>
         </fieldset>
       </div>
 
@@ -638,7 +640,8 @@ export default function Editor() {
                   }
                 >
                   <option value="Symmetrical">Symmetrical</option>
-                  {(format.players === 2) && (<option value="Asymmetrical">Asymmetrical</option>)}
+                  <option value="Asymmetrical" disabled={format.players !== 2}>Asymmetrical</option>
+                  
                 </select>
               </div>
 
@@ -699,13 +702,13 @@ export default function Editor() {
                   >
                     <option value="" disabled>Define deployment type</option>
                     <option value="Baseline">Baseline</option>
-                    <option value="Corner Edge">Corner Edge</option>
-                    <option value="Corner Square">Corner Square</option>
-                    {(format.players === 3 || format.players === 4) && (<option value="Baseline Teams">Baseline Teams</option>)}
-                    {(format.players === 3 || format.players === 4) && (<option value="Corner Square Teams">Corner Square Teams</option>)}
-                    {(format.setup === "Asymmetrical") && (<option value="Asymmetrical Last Stand">Last Stand</option>)}
-                    {(format.setup === "Asymmetrical") && (<option value="Asymmetrical Ambush">Ambush</option>)}
-                    {(format.setup === "Asymmetrical") && (<option value="Asymmetrical Raid">Raid</option>)}
+                    {(format.players === 2) && (<option value="Corner Edge">Corner Edge</option>)}
+                    {(format.players === 2 || format.players === 4) && (<option value="Corner Square">Corner Square</option>)}
+                    {(format.players === 4) && (<option value="Baseline Teams">Baseline Teams</option>)}
+                    {(format.players === 4) && (<option value="Corner Square Teams">Corner Square Teams</option>)}
+                    {(format.players === 2 || format.setup === "Asymmetrical") && (<option value="Asymmetrical Last Stand">Last Stand</option>)}
+                    {(format.players === 2 || format.setup === "Asymmetrical") && (<option value="Asymmetrical Ambush">Ambush</option>)}
+                    {(format.players === 2 || format.setup === "Asymmetrical") && (<option value="Asymmetrical Raid">Raid</option>)}
                   </select>
                 ) : (<div>&nbsp;</div>)}
               </div>
