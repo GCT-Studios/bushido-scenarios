@@ -136,53 +136,46 @@
 }
 
 .print-board .marker-measurement {
-
+  position: inherit;
+  font-weight: 500;
 }
 
 .print-board .objective-measurement-top {
-  position: inherit;
   top: -56%;
   left: 35%;
 }
 
 .print-board .objective-measurement-right {
-  position: inherit;
   top: 14%;
   right: -28%;
 }
 
 .print-board .objective-measurement-bottom {
-  position: inherit;
   bottom: -56%;
   left: 28%;
 }
 
 .print-board .objective-measurement-left {
-  position: inherit;
   top: 14%;
   left: -28%;
 }
 
 .print-board .zone-measurement-top {
-  position: inherit;
   left: 40%;
   top: -14%;
 }
 
 .print-board .zone-measurement-right {
-  position: inherit;
   right: -14%;
   top: 40%;
 }
 
 .print-board .zone-measurement-bottom {
-  position: inherit;
   left: 40%;
   bottom: -14%;
 }
 
 .print-board .zone-measurement-left {
-  position: inherit;
   left: -14%;
   top: 40%;
 }
