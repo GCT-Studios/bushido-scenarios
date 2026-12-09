@@ -11,7 +11,7 @@ export default function About() {
         <p>This tool is still very much a work in progress. Many deployment graphics are missing, plus a couple of niche objectives and zones. The data structure is still in flux and I'm not concerned with breaking old structures.</p>
         <p>I'm constantly adding and updating things which I know/suspect are busted, but I'm at the point where I won't find all the little screw-ups, so I would really appreciate bug reports, feedback, and general thoughts.</p>
         <h2>Player Colours</h2>
-        <p>The colours and terminology around player identity are different from those previously published. This has been made necessary particularly by the capmaign scenarios, but also should be better for future use.</p>
+        <p>The colours and terminology around player identity are different from those previously published. This has been made necessary particularly by the campaign scenarios, but also should be better for future use.</p>
         <p>The original approach was to show Friendly (blue) and Enemy (red) markers along with neutral (yellow). With more than 2 players, this no longer works. As such, this tool refers to players by a colour: White, Black, Purple, and Green. Where blue and red are still used, this is to show that they are Friendly to all or Enemy to all, respectively.</p>
         <h2><i class="bi bi-printer-fill"></i> Printer</h2>
         <p>The goal, eventually, is for the printable pages to look as close to the existing format as is practical. Hopefully, this will help event organisers with their event packs and handouts.</p>
@@ -28,6 +28,9 @@ export default function About() {
         <h2>To Do</h2>
         <ul>
         <li><i class="bi bi-check-square"></i> Fit two scenarios to a page.</li>
+        <li><i class="bi bi-check-square"></i> Fix light mode (for sickos).</li>
+        <li><i class="bi bi-check-square"></i> Fix proofing errors found by Paul.</li>
+        <li><i class="bi bi-square"></i> Fix VIM not pre-checked bug.</li>
         <li><i class="bi bi-square"></i> Add 3 player deployment images</li>
         <li><i class="bi bi-square"></i> Add 4 player deployment images</li>
         <li><i class="bi bi-square"></i> Rebuild all non-neutral objective images</li>
