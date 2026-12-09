@@ -638,7 +638,7 @@ export default function Editor() {
                   }
                 >
                   <option value="Symmetrical">Symmetrical</option>
-                  <option value="Asymmetrical">Asymmetrical</option>
+                  {(format.players === 2) && (<option value="Asymmetrical">Asymmetrical</option>)}
                 </select>
               </div>
 
@@ -698,9 +698,14 @@ export default function Editor() {
                     required
                   >
                     <option value="" disabled>Define deployment type</option>
-                    {getDeploymentOptions(format).map(({ value }) => (
-                      <option key={value} value={value}>{value.replace("Asymmetrical ", "")}</option>
-                    ))}
+                    <option value="Baseline">Baseline</option>
+                    <option value="Corner Edge">Corner Edge</option>
+                    <option value="Corner Square">Corner Square</option>
+                    {(format.players === 3 || format.players === 4) && (<option value="Baseline Teams">Baseline Teams</option>)}
+                    {(format.players === 3 || format.players === 4) && (<option value="Corner Square Teams">Corner Square Teams</option>)}
+                    {(format.setup === "Asymmetrical") && (<option value="Asymmetrical Last Stand">Last Stand</option>)}
+                    {(format.setup === "Asymmetrical") && (<option value="Asymmetrical Ambush">Ambush</option>)}
+                    {(format.setup === "Asymmetrical") && (<option value="Asymmetrical Raid">Raid</option>)}
                   </select>
                 ) : (<div>&nbsp;</div>)}
               </div>

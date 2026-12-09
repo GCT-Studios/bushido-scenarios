@@ -30,11 +30,11 @@ export default function About() {
         </p>
         <h2><i class="bi bi-list-check"></i> To Do</h2>
         <ul>
-        <li><i class="bi bi-check-square"></i> Fit two scenarios to a page.</li>
         <li><i class="bi bi-check-square"></i> Fix light mode (for sickos).</li>
         <li><i class="bi bi-check-square"></i> Fix proofing errors found by Paul.</li>
         <li><i class="bi bi-check-square"></i> Add "create new from current" button and disable editing default scenarios.</li>
         <li><i class="bi bi-check-square"></i> Fix VIM not pre-checked bug.</li>
+        <li><i class="bi bi-square"></i> Fix two scenarios to a page layout.</li>
         <li><i class="bi bi-square"></i> Add 3 player deployment images.</li>
         <li><i class="bi bi-square"></i> Add 4 player deployment images.</li>
         <li><i class="bi bi-square"></i> Rebuild all non-neutral objective images.</li>
