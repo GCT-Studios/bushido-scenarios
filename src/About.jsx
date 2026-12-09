@@ -16,14 +16,16 @@ export default function About() {
         <h2><i class="bi bi-printer-fill"></i> Printer</h2>
         <p>The goal, eventually, is for the printable pages to look as close to the existing format as is practical. Hopefully, this will help event organisers with their event packs and handouts.</p>
         <h2><i class="bi bi-pencil-fill"></i> Editor</h2>
+        <p>The scenarios which are included are not editable. Either create a blank scenario or a copy and make edits to those.</p>
+        <p>Your custom scenarios will be saved in your browser's local storage. This is fairly reliable for short-term storage, but please download backups if they are important to you.</p>
         <p>The Library buttons allow you to:
         <ul>
-        <li><i className="bi bi-plus-square" aria-hidden="true"></i> create a blank scenario</li>
-        <li><i className="bi bi-copy" aria-hidden="true"></i> create a copy of the current scenario.</li>
-        <li><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> upload a scenario</li>
-        <li><i class="bi bi-cloud-arrow-down" aria-hidden="true"></i> download the current scenario</li>
-        <li><i className="bi bi-trash" aria-hidden="true"></i> delete a custom scenario</li>
-        <li><i className="bi bi-exclamation-octagon" aria-hidden="true"></i> delete all custom scenarios</li>
+        <li><i className="bi bi-plus-square" aria-hidden="true"></i> Create a blank scenario.</li>
+        <li><i className="bi bi-copy" aria-hidden="true"></i> Create a copy of the current scenario.</li>
+        <li><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> Upload a scenario.</li>
+        <li><i class="bi bi-cloud-arrow-down" aria-hidden="true"></i> Download the current scenario.</li>
+        <li><i className="bi bi-trash" aria-hidden="true"></i> Delete a custom scenario.</li>
+        <li><i className="bi bi-exclamation-octagon" aria-hidden="true"></i> Delete all custom scenarios.</li>
         </ul>
         </p>
         <h2>To Do</h2>
