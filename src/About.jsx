@@ -41,7 +41,7 @@ export default function About() {
         <li><i class="bi bi-check-square"></i> Rebuild all non-neutral objective images.</li>
         <li><i class="bi bi-check-square"></i> Rebuild all non-neutral zone images.</li>
         <li><i class="bi bi-square"></i> Set a default scenario in the Editor.</li>
-        <li><i class="bi bi-square"></i> Allow re-ordering of scenarios in the Printer.</li>
+        <li><i class="bi bi-check-square"></i> Allow re-ordering of scenarios in the Printer.</li>
         <li><i class="bi bi-square"></i> Improve measurements display.</li>
         <li><i class="bi bi-square"></i> Add ability to copy the flattened battlefield preview to the clipboard.</li>
         <li><i class="bi bi-check-square"></i> Instead of discrete print-friendly images, use CSS filter: grayscale().</li>

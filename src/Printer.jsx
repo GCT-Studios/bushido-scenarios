@@ -228,7 +228,7 @@ export default function Printer() {
   const [defaults, setDefaults] = useState(null);
   const [scenarioGroups, setScenarioGroups] = useState({});
   const [customScenarios, setCustomScenarios] = useState({});
-  const [selectedIds, setSelectedIds] = useState(() => new Set());
+  const [selectedIds, setSelectedIds] = useState([]);
   const [deploymentOverrides, setDeploymentOverrides] = useState({});
   const [vimTypeOverrides, setVimTypeOverrides] = useState({});
   const [printFriendly, setPrintFriendly] = useState(false);
@@ -236,27 +236,32 @@ export default function Printer() {
   const [measurementsOn, setMeasurementsOn] = useState(false);
   const [error, setError] = useState("");
   const [scenarioSearch, setScenarioSearch] = useState("");
+  const isFirefox = /Firefox|FxiOS/i.test(navigator.userAgent);
 
   const allScenarios = useMemo(() => {
     if (!defaults) return [];
     return [...Object.entries(defaults), ...Object.entries(customScenarios)];
   }, [defaults, customScenarios]);
 
-  const selectedScenarios = allScenarios.filter(([id]) => selectedIds.has(id));
+  const scenariosById = useMemo(
+    () => new Map(allScenarios),
+    [allScenarios]
+  );
+
+  const selectedScenarios = selectedIds
+    .map((id) => {
+      const scenario = scenariosById.get(id);
+      return scenario ? [id, scenario] : null;
+    })
+    .filter(Boolean);
 
   const scenarioPages = [];
   for (let index = 0; index < selectedScenarios.length; index += 2) {
     scenarioPages.push(selectedScenarios.slice(index, index + 2));
   }
 
-  const isFirefox = /Firefox|FxiOS/i.test(navigator.userAgent);
-
   function removeScenario(id) {
-    setSelectedIds((current) => {
-      const next = new Set(current);
-      next.delete(id);
-      return next;
-    });
+    setSelectedIds((current) => current.filter((selectedId) => selectedId !== id));
 
     setDeploymentOverrides((current) => {
       const next = { ...current };
@@ -271,6 +276,27 @@ export default function Printer() {
     });
   }
 
+  function moveScenario(id, direction) {
+    setSelectedIds((current) => {
+      const from = current.indexOf(id);
+      const to = from + direction;
+
+      if (from < 0 || to < 0 || to >= current.length) return current;
+
+      const next = [...current];
+      [next[from], next[to]] = [next[to], next[from]];
+      return next;
+    });
+  }
+
+  function selectAll() {
+    setSelectedIds(allScenarios.map(([id]) => id));
+  }
+
+  function clearSelection() {
+    setSelectedIds([]);
+  }
+
   useEffect(() => {
     loadScenarioFiles()
       .then(({ scenarios, scenarioGroups: loadedGroups }) => {
@@ -280,14 +306,6 @@ export default function Printer() {
       })
       .catch((loadError) => setError(loadError.message));
   }, []);
-
-  function selectAll() {
-    setSelectedIds(new Set(allScenarios.map(([id]) => id)));
-  }
-
-  function clearSelection() {
-    setSelectedIds(new Set());
-  }
 
   function updateDeploymentType(id, deploymentType) {
     setDeploymentOverrides((current) => ({
@@ -371,7 +389,7 @@ export default function Printer() {
           onChange={(event) => {
             const id = event.target.value;
             if (!id) return;
-            setSelectedIds((current) => new Set([...current, id]));
+            setSelectedIds((current) => current.includes(id) ? current : [...current, id]);
           }}
         >
           <option value="">Select a scenario…</option>
@@ -380,7 +398,7 @@ export default function Printer() {
             const matches = entries.filter(([id, scenario]) => {
               const title = scenario.title || "Untitled scenario";
               return (
-                !selectedIds.has(id) &&
+                !selectedIds.includes(id) &&
                 title.toLowerCase().includes(scenarioSearch.trim().toLowerCase())
               );
             });
@@ -402,7 +420,7 @@ export default function Printer() {
             const matches = Object.entries(customScenarios).filter(([id, scenario]) => {
               const title = scenario.title || "Untitled scenario";
               return (
-                !selectedIds.has(id) &&
+                !selectedIds.includes(id) &&
                 title.toLowerCase().includes(scenarioSearch.trim().toLowerCase())
               );
             });
@@ -424,7 +442,7 @@ export default function Printer() {
         <div className="print-selection-bottom">
         {selectedScenarios.length > 0 && (
           <div className="selected-scenario-list">
-            {selectedScenarios.map(([id, scenario]) => {
+            {selectedScenarios.map(([id, scenario], index) => {
               const format = scenario.format ?? {};
               const title = scenario.title || "Untitled scenario";
               const needsDeployment = !format.deployment;
@@ -432,7 +450,27 @@ export default function Printer() {
 
               return (
                 <div className="selected-scenario-item" key={id}>
-                  <span>{title}</span>
+                  
+                <span className="move-scenario-item">
+                  <button
+                    type="button"
+                    onClick={() => moveScenario(id, -1)}
+                    disabled={index === 0}
+                    aria-label={`Move ${title} up`}
+                  >
+                    <i class="bi bi-caret-up"></i>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => moveScenario(id, 1)}
+                    disabled={index === selectedScenarios.length - 1}
+                    aria-label={`Move ${title} down`}
+                  >
+                    <i class="bi bi-caret-down"></i>
+                  </button>
+                  </span>
+                  
+        <span>{title}</span>
                   <div className="selected-scenario-controls">
 
                     {needsVimType && (
@@ -472,7 +510,7 @@ export default function Printer() {
                       onClick={() => removeScenario(id)}
                       aria-label={`Remove ${title}`}
                     >
-                      Remove
+                      <i className="bi bi-dash-square" aria-hidden="true"></i>
                     </button>
                   </div>
                 </div>
