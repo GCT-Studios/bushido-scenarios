@@ -256,6 +256,8 @@ export default function Printer() {
     scenarioPages.push(selectedScenarios.slice(index, index + 2));
   }
 
+  const isFirefox = /Firefox|FxiOS/i.test(navigator.userAgent);
+
   function removeScenario(id) {
     setSelectedIds((current) => {
       const next = new Set(current);
@@ -297,6 +299,7 @@ export default function Printer() {
       <div className="toolbar">
       <fieldset className="print-options-panel">
         <legend>Print</legend>
+        <span className="checkbox-group">
         <label className="checkbox-label">
           <input
             type="checkbox"
@@ -319,15 +322,16 @@ export default function Printer() {
             checked={measurementsOn}
             onChange={(event) => setMeasurementsOn(event.target.checked)}
           />
-          Measurements (WiP)
+          Measurements
         </label>
+        </span>
         <button
         type="button"
         className="create-button"
         disabled={selectedScenarios.length === 0}
         onClick={() => window.print()}
         >
-        Print / Save as PDF
+        {isFirefox ? (<small><em>Firefox is not currently supported for printing.</em></small>) : "Print / Save PDF"}
         </button>
       </fieldset>
       </div>

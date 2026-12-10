@@ -35,7 +35,7 @@ export default function About() {
         <li><i class="bi bi-check-square"></i> Fix proofing errors found by Paul.</li>
         <li><i class="bi bi-check-square"></i> Add "create new from current" button and disable editing default scenarios.</li>
         <li><i class="bi bi-check-square"></i> Fix VIM not pre-checked bug.</li>
-        <li><i class="bi bi-square"></i> Fix two scenarios to a page layout.</li>
+        <li><i class="bi bi-square"></i> Fix print layout in Firefox.</li>
         <li><i class="bi bi-check-square"></i> Add 3 player deployment images.</li>
         <li><i class="bi bi-check-square"></i> Add 4 player deployment images.</li>
         <li><i class="bi bi-check-square"></i> Rebuild all non-neutral objective images.</li>

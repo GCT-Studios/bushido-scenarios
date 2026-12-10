@@ -11,13 +11,13 @@
 
 .print-options-panel {
   display: grid;
-  grid-template-columns: auto auto auto auto;
+  grid-template-columns: auto auto;
   padding: 0.5rem 1rem 1rem;
-  @media (max-width: 800px) {
-    display: grid;
-    grid-template-rows: auto auto auto;
-  }
 }
+
+.checkbox-group {
+  display: flex;
+ }
 
 .print-preview-list {
   display: block;
@@ -235,6 +235,16 @@
 }
 
 @media (max-width: 800px) {
+  .print-options-panel {
+    grid-template-rows: unset;
+    grid-template-columns: auto auto;
+    display: grid;
+  }
+  
+  .checkbox-group {
+    display: unset;
+ }
+
   .print-scenario-layout {
     grid-template-columns: 1fr;
   }
@@ -250,6 +260,9 @@
 }
 
 @media print {
+  #root {
+    border-inline: none;
+  }
 
   .print-preview-list {
     display: block;
