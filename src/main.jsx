@@ -13,7 +13,7 @@ function Root() {
   return (
     <>
       <nav className="page-nav" aria-label="Main navigation">
-        <h1>JwarMaps</h1><span className="version">alpha</span>
+        <h1>JwarMaps</h1><span className="version">beta</span>
         <div className="nav-buttons">
           <button
             type="button"
@@ -21,7 +21,7 @@ function Root() {
             title="Printer"
             onClick={() => setPage("printer")}
           >
-          <i class="bi bi-printer-fill"></i>
+            <i class="bi bi-printer-fill"></i>
           </button>
           <button
             type="button"
@@ -36,7 +36,7 @@ function Root() {
             aria-current={page === "about" ? "page" : undefined}
             title="About"
             onClick={() => setPage("about")}
-            >
+          >
             <i class="bi bi-info-square-fill"></i>
           </button>
         </div>

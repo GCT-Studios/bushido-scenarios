@@ -11,9 +11,9 @@ const deploymentOptions = [
 
 export function getDeploymentOptions(format = {}) {
     return deploymentOptions.filter((option) =>
-    option.setup
-    ? format.setup === option.setup
-    : option.players.includes(Number(format.players)),
+        option.setup
+            ? format.setup === option.setup
+            : option.players.includes(Number(format.players)),
     );
 }
 
@@ -21,10 +21,10 @@ export function getDeploymentImage(deployment, format = {}) {
     if (deployment == null || deployment === "") return null;
 
     const key = String(deployment)
-    .trim()
-    .toLowerCase()
-    .replace(/[_-]+/g, " ")
-    .replace(/\s+/g, " ");
+        .trim()
+        .toLowerCase()
+        .replace(/[_-]+/g, " ")
+        .replace(/\s+/g, " ");
 
     const players = Number(format.players);
     let filename;

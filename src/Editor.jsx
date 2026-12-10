@@ -269,8 +269,8 @@ export default function Editor() {
       ...current,
       format: {
         ...(current.format &&
-        typeof current.format === "object" &&
-        !Array.isArray(current.format)
+          typeof current.format === "object" &&
+          !Array.isArray(current.format)
           ? current.format
           : {}),
         [key]: value,
@@ -398,8 +398,8 @@ export default function Editor() {
   const title = draft.title ?? selectedId;
   const format =
     draft.format &&
-    typeof draft.format === "object" &&
-    !Array.isArray(draft.format)
+      typeof draft.format === "object" &&
+      !Array.isArray(draft.format)
       ? draft.format
       : {};
   const length = format.length ?? { mode: "Fixed", turns: 6 };
@@ -415,103 +415,103 @@ export default function Editor() {
         <fieldset>
           <legend>Library</legend>
           <div className="library">
-          <select
-            value={selectedId}
-            onChange={(event) => selectScenario(event.target.value)}
-          >
-            {Object.entries(scenarioGroups).map(([filename, entries]) => (
-              <optgroup key={filename} label={filename}>
-                {entries.map(([id, scenario]) => (
-                  <option key={id} value={id}>
-                    {scenario.title ?? id}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-
-            {Object.keys(customScenarios).length > 0 && (
-              <optgroup label="My custom scenarios">
-                {Object.entries(customScenarios).map(([id, scenario]) => (
-                  <option key={id} value={id}>
-                    {scenario.title || "Untitled scenario"}
-                  </option>
-                ))}
-              </optgroup>
-            )}
-          </select>
-
-          <span className="scenario-buttons">
-            <button
-              type="button"
-              className="create-button"
-              onClick={createCustomScenario}
-              aria-label="Create blank scenario"
-              title="Create blank scenario"
+            <select
+              value={selectedId}
+              onChange={(event) => selectScenario(event.target.value)}
             >
-              <i className="bi bi-plus-square" aria-hidden="true"></i>
-            </button>
-            <button
-              type="button"
-              className="create-button"
-              onClick={duplicateScenario}
-              aria-label="Duplicate scenario"
-              title="Duplicate scenario"
-            >
-              <i className="bi bi-copy" aria-hidden="true"></i>
-            </button>
-            <button
-              type="button"
-              className="create-button"
-              onClick={() => importFileRef.current?.click()}
-              aria-label="Upload scenario from YAML"
-              title="Upload new scenario"
-            >
-              <i className="bi bi-cloud-arrow-up" aria-hidden="true"></i>
-            </button>
+              {Object.entries(scenarioGroups).map(([filename, entries]) => (
+                <optgroup key={filename} label={filename}>
+                  {entries.map(([id, scenario]) => (
+                    <option key={id} value={id}>
+                      {scenario.title ?? id}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
 
-            {isCustomScenario && (
-              <>
-                <button
-                  type="button"
-                  onClick={exportScenario}
-                  aria-label="Download scenario as YAML"
-                  title="Download current scenario"
-                >
-                  <i className="bi bi-cloud-arrow-down" aria-hidden="true"></i>
-                </button>
+              {Object.keys(customScenarios).length > 0 && (
+                <optgroup label="My custom scenarios">
+                  {Object.entries(customScenarios).map(([id, scenario]) => (
+                    <option key={id} value={id}>
+                      {scenario.title || "Untitled scenario"}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+            </select>
+
+            <span className="scenario-buttons">
+              <button
+                type="button"
+                className="create-button"
+                onClick={createCustomScenario}
+                aria-label="Create blank scenario"
+                title="Create blank scenario"
+              >
+                <i className="bi bi-plus-square" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                className="create-button"
+                onClick={duplicateScenario}
+                aria-label="Duplicate scenario"
+                title="Duplicate scenario"
+              >
+                <i className="bi bi-copy" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                className="create-button"
+                onClick={() => importFileRef.current?.click()}
+                aria-label="Upload scenario from YAML"
+                title="Upload new scenario"
+              >
+                <i className="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+              </button>
+
+              {isCustomScenario && (
+                <>
+                  <button
+                    type="button"
+                    onClick={exportScenario}
+                    aria-label="Download scenario as YAML"
+                    title="Download current scenario"
+                  >
+                    <i className="bi bi-cloud-arrow-down" aria-hidden="true"></i>
+                  </button>
+                  <button
+                    type="button"
+                    className="danger-button"
+                    onClick={deleteCustomScenario}
+                    aria-label="Delete current scenario"
+                    title="Delete current scenario"
+                  >
+                    <i className="bi bi-trash" aria-hidden="true"></i>
+                  </button>
+                </>
+              )}
+
+              <input
+                ref={importFileRef}
+                type="file"
+                accept=".yaml,.yml,application/yaml,text/yaml"
+                hidden
+                onChange={importScenario}
+              />
+
+              {Object.keys(customScenarios).length > 0 && (
                 <button
                   type="button"
                   className="danger-button"
-                  onClick={deleteCustomScenario}
-                  aria-label="Delete current scenario"
-                  title="Delete current scenario"
+                  onClick={deleteAllCustomScenarios}
+                  aria-label="Delete all custom scenarios"
+                  title="Delete all custom scenarios"
                 >
-                  <i className="bi bi-trash" aria-hidden="true"></i>
+                  <i className="bi bi-exclamation-octagon" aria-hidden="true"></i>
                 </button>
-              </>
-            )}
-
-            <input
-              ref={importFileRef}
-              type="file"
-              accept=".yaml,.yml,application/yaml,text/yaml"
-              hidden
-              onChange={importScenario}
-            />
-
-            {Object.keys(customScenarios).length > 0 && (
-              <button
-                type="button"
-                className="danger-button"
-                onClick={deleteAllCustomScenarios}
-                aria-label="Delete all custom scenarios"
-                title="Delete all custom scenarios"
-              >
-                <i className="bi bi-exclamation-octagon" aria-hidden="true"></i>
-              </button>
-            )}
-          </span>
-          {importError && <p role="alert">{importError}</p>}
+              )}
+            </span>
+            {importError && <p role="alert">{importError}</p>}
           </div>
         </fieldset>
       </div>
@@ -641,7 +641,7 @@ export default function Editor() {
                 >
                   <option value="Symmetrical">Symmetrical</option>
                   <option value="Asymmetrical" disabled={format.players !== 2}>Asymmetrical</option>
-                  
+
                 </select>
               </div>
 

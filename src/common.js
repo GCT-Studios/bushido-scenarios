@@ -23,25 +23,25 @@ export function markerStyle(position, sizeInches, centered = false) {
 }
 
 export function createEmptyScenario() {
-  return {
-    title: "Untitled scenario",
-    format: {
-      players: 2,
-      setup: "Symmetrical",
-      length: { mode: "Fixed", turns: 6 },
-      deployment: "",
-    },
-    objectives: [],
-    zones: [],
-    interactions: [],
-    vps: [],
-    rules: [],
-  };
+    return {
+        title: "Untitled scenario",
+        format: {
+            players: 2,
+            setup: "Symmetrical",
+            length: { mode: "Fixed", turns: 6 },
+            deployment: "",
+        },
+        objectives: [],
+        zones: [],
+        interactions: [],
+        vps: [],
+        rules: [],
+    };
 }
 
 export function updateListItem(items = [], index, patch) {
     return items.map((item, itemIndex) =>
-    itemIndex === index ? { ...item, ...patch } : item,
+        itemIndex === index ? { ...item, ...patch } : item,
     );
 }
 

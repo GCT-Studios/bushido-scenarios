@@ -1,4 +1,4 @@
-Bavarian Botokū:
+Bavarian Botoku:
   title: Bavarian Botokū
   format:
     players: 2
@@ -29,11 +29,91 @@ Bavarian Botokū:
       type: Simple
       quantity: 3
   vps:
-    - player with most Scenario Points in the End Phase of Turn 2.
-    - player with most Scenario Points in the End Phase of Turn 4.
+    - player with most Scenario Points End Phase Turn 2.
+    - player with most Scenario Points End Phase Turn 4.
   rules:
     - rule: special
       description: A player scores one Scenario Point for each Enemy model killed or
         removed from play in melee while within a scenario zone (at least one of
         the models must be fully within the zone).
       value: ""
+German Botoku:
+  title: German Botokū
+  format:
+    players: 2
+    setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 6
+    deployment: corner square
+  objectives:
+    - xy:
+        - 6
+        - 6
+      size: any
+      alignment: Black
+    - xy:
+        - 18
+        - 18
+      size: any
+      alignment: White
+  zones:
+    - xy:
+        - 10
+        - 10
+      size: 4
+      alignment: neutral
+  interactions:
+    - action: Prayer
+      type: Simple
+      quantity: 6
+  vps:
+    - player with most Scenario Points End Phase Turn 3.
+    - player with most Scenario Points End Phase Turn 5.
+    - player with most Scenario Point End Phase Turn 6.
+  rules:
+    - rule: Decreasing
+    - rule: Reset Scenario Points
+      turns:
+        - 4
+        - 6
+Botoku Yojo:
+  title: Botokū Yōjō
+  format:
+    players: 2
+    setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 6
+    deployment: Baseline
+  objectives:
+    - xy:
+        - 6
+        - 6
+      size: any
+      alignment: Black
+    - xy:
+        - 18
+        - 18
+      size: any
+      alignment: White
+  zones:
+    - xy:
+        - 10
+        - 10
+      size: 4
+      alignment: neutral
+  interactions:
+    - action: Prayer
+      type: Simple
+      quantity: 6
+  vps:
+    - player with most Scenario Points End Phase Turn 3.
+    - player with most Scenario Points End Phase Turn 5.
+    - player with most Scenario Points End Phase Turn 6.
+  rules:
+    - rule: Decreasing
+    - rule: Reset Scenario Points
+      turns:
+        - 4
+        - 6

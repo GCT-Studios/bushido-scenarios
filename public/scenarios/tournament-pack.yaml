@@ -53,7 +53,7 @@ depletion:
         - 4
 omaju:
   title: Omaju
-  format: 
+  format:
     players: 2
     setup: Symmetrical
     length:
@@ -91,7 +91,7 @@ omaju:
       description: The first Influence Action of the game (not per player) is Complex.
 sacred idols:
   title: Sacred Idols
-  format: 
+  format:
     players: 2
     setup: Symmetrical
     length:
@@ -124,7 +124,7 @@ sacred idols:
     - rule: decreasing
 shin keii:
   title: Shin Keii
-  format: 
+  format:
     players: 2
     setup: Symmetrical
     length:
@@ -176,7 +176,7 @@ shin keii:
         - 5
 ryodo:
   title: Ryodo
-  format: 
+  format:
     players: 2
     setup: Symmetrical
     length:
@@ -209,7 +209,7 @@ ryodo:
         - 5
 ryu-seikyuu:
   title: Ryu-Seikyuu
-  format: 
+  format:
     players: 2
     setup: Symmetrical
     length:
@@ -243,7 +243,7 @@ ryu-seikyuu:
         - 6
 botoku:
   title: Botokū
-  format: 
+  format:
     players: 2
     setup: Symmetrical
     length:
@@ -358,7 +358,7 @@ muzukashi:
     - rule: decreasing
 ninki:
   title: Ninki
-  format: 
+  format:
     players: 2
     setup: Symmetrical
     length:
@@ -411,7 +411,7 @@ ninki:
         - 6
 osatsu:
   title: Ōsatsu
-  format: 
+  format:
     players: 2
     setup: Symmetrical
     length:

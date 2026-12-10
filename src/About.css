@@ -1,15 +1,53 @@
 .about main {
-    margin: 0 1rem;
+  margin: 0 1rem;
 }
 
 .about h1 {
-    margin: 1rem 0;
+  margin: 1rem 0;
 }
 
 .about h2 {
-    margin: 0.5rem 0;
+  margin: 0.5rem 0;
 }
 
 .about ul {
-    list-style: none;
+  list-style: none;
+}
+
+.highlight-blue {
+  font-weight: 700;
+  color: #1e90ff;
+}
+
+.highlight-red {
+  font-weight: 700;
+  color: #ff4500;
+}
+
+.highlight-white {
+  font-weight: 700;
+  color: #ffffff;
+  paint-order: stroke fill;
+  @media (prefers-color-scheme: light) {
+    -webkit-text-stroke: 2px var(--text);
+  }
+}
+
+.highlight-black {
+  font-weight: 700;
+  color: #000000;
+  paint-order: stroke fill;
+  @media (prefers-color-scheme: dark) {
+    -webkit-text-stroke: 2px var(--text);
+  }
+}
+
+.highlight-purple {
+  font-weight: 700;
+  color: #800080;
+}
+
+.highlight-green {
+  font-weight: 700;
+  color: #008000;
 }

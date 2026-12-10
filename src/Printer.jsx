@@ -358,11 +358,11 @@ export default function Printer() {
           <button
             type="button"
             className="create-button"
-            disabled={selectedScenarios.length === 0}
+            disabled={(selectedScenarios.length === 0) || isFirefox}
             onClick={() => window.print()}
           >
             {isFirefox
-              ? <small><em>Firefox is not currently supported for printing.</em></small>
+              ? <small><em>Printing not supported in Firefox.</em></small>
               : "Print / Save PDF"}
           </button>
         </fieldset>
@@ -371,153 +371,153 @@ export default function Printer() {
       <fieldset className="print-selection-panel">
         <legend>Choose scenarios</legend>
         <div className="print-selection-top">
-        <input
-          type="search"
-          className="scenario-search"
-          value={scenarioSearch}
-          placeholder="Filter scenarios"
-          aria-label="Filter scenarios"
-          onChange={(event) => setScenarioSearch(event.target.value)}
-        />
+          <input
+            type="search"
+            className="scenario-search"
+            value={scenarioSearch}
+            placeholder="Filter scenarios"
+            aria-label="Filter scenarios"
+            onChange={(event) => setScenarioSearch(event.target.value)}
+          />
 
-        <button type="button" onClick={selectAll}>Select all</button>
+          <button type="button" onClick={selectAll}>Select all</button>
 
-        <select
-          className="scenario-select"
-          aria-label="Select a scenario"
-          value=""
-          onChange={(event) => {
-            const id = event.target.value;
-            if (!id) return;
-            setSelectedIds((current) => current.includes(id) ? current : [...current, id]);
-          }}
-        >
-          <option value="">Select a scenario…</option>
+          <select
+            className="scenario-select"
+            aria-label="Select a scenario"
+            value=""
+            onChange={(event) => {
+              const id = event.target.value;
+              if (!id) return;
+              setSelectedIds((current) => current.includes(id) ? current : [...current, id]);
+            }}
+          >
+            <option value="">Select a scenario…</option>
 
-          {Object.entries(scenarioGroups).map(([filename, entries]) => {
-            const matches = entries.filter(([id, scenario]) => {
-              const title = scenario.title || "Untitled scenario";
-              return (
-                !selectedIds.includes(id) &&
-                title.toLowerCase().includes(scenarioSearch.trim().toLowerCase())
-              );
-            });
+            {Object.entries(scenarioGroups).map(([filename, entries]) => {
+              const matches = entries.filter(([id, scenario]) => {
+                const title = scenario.title || "Untitled scenario";
+                return (
+                  !selectedIds.includes(id) &&
+                  title.toLowerCase().includes(scenarioSearch.trim().toLowerCase())
+                );
+              });
 
-            if (matches.length === 0) return null;
-
-            return (
-              <optgroup key={filename} label={filename}>
-                {matches.map(([id, scenario]) => (
-                  <option key={id} value={id}>
-                    {scenario.title || "Untitled scenario"}
-                  </option>
-                ))}
-              </optgroup>
-            );
-          })}
-
-          {Object.keys(customScenarios).length > 0 && (() => {
-            const matches = Object.entries(customScenarios).filter(([id, scenario]) => {
-              const title = scenario.title || "Untitled scenario";
-              return (
-                !selectedIds.includes(id) &&
-                title.toLowerCase().includes(scenarioSearch.trim().toLowerCase())
-              );
-            });
-
-            return matches.length > 0 ? (
-              <optgroup label="My custom scenarios">
-                {matches.map(([id, scenario]) => (
-                  <option key={id} value={id}>
-                    {scenario.title || "Untitled scenario"}
-                  </option>
-                ))}
-              </optgroup>
-            ) : null;
-          })()}
-        </select>
-
-        <button type="button" onClick={clearSelection}>Clear selection</button>
-          </div>
-        <div className="print-selection-bottom">
-        {selectedScenarios.length > 0 && (
-          <div className="selected-scenario-list">
-            {selectedScenarios.map(([id, scenario], index) => {
-              const format = scenario.format ?? {};
-              const title = scenario.title || "Untitled scenario";
-              const needsDeployment = !format.deployment;
-              const needsVimType = format.VIM === true && !scenario.vimType;
+              if (matches.length === 0) return null;
 
               return (
-                <div className="selected-scenario-item" key={id}>
-                  
-                <span className="move-scenario-item">
-                  <button
-                    type="button"
-                    onClick={() => moveScenario(id, -1)}
-                    disabled={index === 0}
-                    aria-label={`Move ${title} up`}
-                  >
-                    <i class="bi bi-caret-up"></i>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => moveScenario(id, 1)}
-                    disabled={index === selectedScenarios.length - 1}
-                    aria-label={`Move ${title} down`}
-                  >
-                    <i class="bi bi-caret-down"></i>
-                  </button>
-                  </span>
-                  
-        <span>{title}</span>
-                  <div className="selected-scenario-controls">
-
-                    {needsVimType && (
-                      <select
-                        aria-label={`VIM type for ${title}`}
-                        value={vimTypeOverrides[id] ?? ""}
-                        onChange={(event) =>
-                          updateVimType(id, event.target.value)
-                        }
-                      >
-                        <option value="">VIM type</option>
-                        <option value="hidden">Hidden</option>
-                        <option value="open">Open</option>
-                        <option value="nominated">Nominated</option>
-                      </select>
-                    )}
-
-                    {needsDeployment && (
-                      <select
-                        aria-label={`Deployment for ${title}`}
-                        value={deploymentOverrides[id] ?? ""}
-                        onChange={(event) =>
-                          updateDeploymentType(id, event.target.value)
-                        }
-                      >
-                        <option value="">Deployment</option>
-                        {getDeploymentOptions(format).map(({ value }) => (
-                          <option key={value} value={value}>
-                            {value}
-                        </option>
-                        ))}
-                      </select>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={() => removeScenario(id)}
-                      aria-label={`Remove ${title}`}
-                    >
-                      <i className="bi bi-dash-square" aria-hidden="true"></i>
-                    </button>
-                  </div>
-                </div>
+                <optgroup key={filename} label={filename}>
+                  {matches.map(([id, scenario]) => (
+                    <option key={id} value={id}>
+                      {scenario.title || "Untitled scenario"}
+                    </option>
+                  ))}
+                </optgroup>
               );
             })}
-          </div>
-        )}
+
+            {Object.keys(customScenarios).length > 0 && (() => {
+              const matches = Object.entries(customScenarios).filter(([id, scenario]) => {
+                const title = scenario.title || "Untitled scenario";
+                return (
+                  !selectedIds.includes(id) &&
+                  title.toLowerCase().includes(scenarioSearch.trim().toLowerCase())
+                );
+              });
+
+              return matches.length > 0 ? (
+                <optgroup label="My custom scenarios">
+                  {matches.map(([id, scenario]) => (
+                    <option key={id} value={id}>
+                      {scenario.title || "Untitled scenario"}
+                    </option>
+                  ))}
+                </optgroup>
+              ) : null;
+            })()}
+          </select>
+
+          <button type="button" onClick={clearSelection}>Clear selection</button>
+        </div>
+        <div className="print-selection-bottom">
+          {selectedScenarios.length > 0 && (
+            <div className="selected-scenario-list">
+              {selectedScenarios.map(([id, scenario], index) => {
+                const format = scenario.format ?? {};
+                const title = scenario.title || "Untitled scenario";
+                const needsDeployment = !format.deployment;
+                const needsVimType = format.VIM === true && !scenario.vimType;
+
+                return (
+                  <div className="selected-scenario-item" key={id}>
+
+                    <span className="move-scenario-item">
+                      <button
+                        type="button"
+                        onClick={() => moveScenario(id, -1)}
+                        disabled={index === 0}
+                        aria-label={`Move ${title} up`}
+                      >
+                        <i class="bi bi-caret-up"></i>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => moveScenario(id, 1)}
+                        disabled={index === selectedScenarios.length - 1}
+                        aria-label={`Move ${title} down`}
+                      >
+                        <i class="bi bi-caret-down"></i>
+                      </button>
+                    </span>
+
+                    <span>{title}</span>
+                    <div className="selected-scenario-controls">
+
+                      {needsVimType && (
+                        <select
+                          aria-label={`VIM type for ${title}`}
+                          value={vimTypeOverrides[id] ?? ""}
+                          onChange={(event) =>
+                            updateVimType(id, event.target.value)
+                          }
+                        >
+                          <option value="">VIM type</option>
+                          <option value="hidden">Hidden</option>
+                          <option value="open">Open</option>
+                          <option value="nominated">Nominated</option>
+                        </select>
+                      )}
+
+                      {needsDeployment && (
+                        <select
+                          aria-label={`Deployment for ${title}`}
+                          value={deploymentOverrides[id] ?? ""}
+                          onChange={(event) =>
+                            updateDeploymentType(id, event.target.value)
+                          }
+                        >
+                          <option value="">Deployment</option>
+                          {getDeploymentOptions(format).map(({ value }) => (
+                            <option key={value} value={value}>
+                              {value}
+                            </option>
+                          ))}
+                        </select>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => removeScenario(id)}
+                        aria-label={`Remove ${title}`}
+                      >
+                        <i className="bi bi-dash-square" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       </fieldset>
 

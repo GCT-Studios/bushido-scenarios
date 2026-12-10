@@ -6,7 +6,7 @@ last stand:
     length:
       mode: Fixed
       turns: 4
-    deployment: Asymmetrical Last Stand 
+    deployment: Asymmetrical Last Stand
   objectives:
     - xy:
         - 6
@@ -147,7 +147,7 @@ attack the camp:
     - player with most SP End Phase Turn 9.
   rules:
     - rule: Reset Scenario Points
-      turns: 
+      turns:
         - 4
         - 7
     - rule: special
@@ -182,7 +182,7 @@ destroy the towers:
     - Black gains 1 VP for each Scenario Objective not destroyed by the end of the game.
   rules:
     - rule: Reset Scenario Points
-      turns: 
+      turns:
         - 4
         - 7
     - rule: special
@@ -219,7 +219,7 @@ ambush:
     - Black gains 1 VP for each Scenario Objective not destroyed by the end of the game.
   rules:
     - rule: Reset Scenario Points
-      turns: 
+      turns:
         - 4
         - 7
     - rule: special

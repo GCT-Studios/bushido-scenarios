@@ -8,16 +8,15 @@
   --accent-bg: rgba(170, 59, 255, 0.1);
   --accent-border: rgba(170, 59, 255, 0.5);
   --social-bg: rgba(244, 243, 236, 0.5);
-  --button:var(--text-h);
-  --button-hover:var(--text);
-  --button-bg:#e9e9e9;
-  --button-bg-hover:#3f414f;
-  --button-border:#777;
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --button: var(--text-h);
+  --button-hover: var(--text);
+  --button-bg: #e9e9e9;
+  --button-bg-hover: #3f414f;
+  --button-border: #777;
+  --shadow: rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --heading: system-ui, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
@@ -48,11 +47,10 @@
     --social-bg: rgba(47, 48, 58, 0.5);
     --button: var(--text-h);
     --button-hover: var(--text);
-    --button-bg:#3f414f;
-    --button-bg-hover:#e9e9e9;
-    --button-border:#777;
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+    --button-bg: #3f414f;
+    --button-bg-hover: #e9e9e9;
+    --button-border: #777;
+    --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
   }
 
   #social .button-icon {
@@ -80,7 +78,7 @@ body {
 }
 
 h1,
-h2 ,
+h2,
 h3 {
   font-family: var(--heading);
   font-weight: 500;

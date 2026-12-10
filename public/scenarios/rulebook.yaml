@@ -43,9 +43,9 @@ keii:
       type: Simple
       quantity: 5
   vps:
-    - player with most Scenario Points in the End Phase of Turn 2.
-    - player with most Scenario Points in the End Phase of Turn 4.
-    - player with most Scenario Points in the End Phase of Turn 6.
+    - player with most Scenario Points End Phase Turn 2.
+    - player with most Scenario Points End Phase Turn 4.
+    - player with most Scenario Points End Phase Turn 6.
   rules:
     - rule: Reset Scenario Points
       turns:
@@ -77,9 +77,9 @@ seikyu:
       size: 4
       alignment: neutral
   vps:
-    - player who has the most scenario points at the end of turn 2.
-    - player who has the most scenario points at the end of turn 4.
-    - player who has the most scenario points at the end of turn 6.
+    - player who has the most scenario points End Phase Turn 2.
+    - player who has the most scenario points End Phase Turn 4.
+    - player who has the most scenario points End Phase Turn 6.
   rules:
     - rule: Reset Scenario Points
       turns:
@@ -115,8 +115,8 @@ idols:
     - action: Influence
       type: Simple
   vps:
-    - player with the most Friendly Scenario Objectives at the end of Turn 2.
-    - player with the most Friendly Scenario Objectives at the end of Turn 4.
-    - player with the most Friendly Scenario Objectives at the end of Turn 6.
+    - player with the most Friendly Scenario Objectives End Phase Turn 2.
+    - player with the most Friendly Scenario Objectives End Phase Turn 4.
+    - player with the most Friendly Scenario Objectives End Phase Turn 6.
   rules:
     - rule: Decreasing
