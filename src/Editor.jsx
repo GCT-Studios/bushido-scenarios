@@ -685,7 +685,7 @@ export default function Editor() {
                     }
                     required
                   >
-                    <option value="" disabled>Define VIM type</option>
+                    <option value="">Any VIM Type</option>
                     <option value="hidden">Hidden</option>
                     <option value="open">Open</option>
                     <option value="nominated">Nominated</option>
@@ -695,22 +695,19 @@ export default function Editor() {
                   <select
                     aria-label="Deployment"
                     value={deployment}
-                    onChange={(event) =>
-                      updateFormat("deployment", event.target.value)
-                    }
+                    onChange={(event) => updateFormat("deployment", event.target.value)}
                     required
                   >
-                    <option value="" disabled>Define deployment type</option>
-                    <option value="Baseline">Baseline</option>
-                    {(format.players === 2) && (<option value="Corner Edge">Corner Edge</option>)}
-                    {(format.players === 2 || format.players === 4) && (<option value="Corner Square">Corner Square</option>)}
-                    {(format.players === 4) && (<option value="Baseline Teams">Baseline Teams</option>)}
-                    {(format.players === 4) && (<option value="Corner Square Teams">Corner Square Teams</option>)}
-                    {(format.players === 2 || format.setup === "Asymmetrical") && (<option value="Asymmetrical Last Stand">Last Stand</option>)}
-                    {(format.players === 2 || format.setup === "Asymmetrical") && (<option value="Asymmetrical Ambush">Ambush</option>)}
-                    {(format.players === 2 || format.setup === "Asymmetrical") && (<option value="Asymmetrical Raid">Raid</option>)}
+                    <option value="">Any Deployment</option>
+                    {getDeploymentOptions(format).map(({ value }) => (
+                      <option key={value} value={value}>
+                        {value}
+                      </option>
+                    ))}
                   </select>
-                ) : (<div>&nbsp;</div>)}
+                ) : (
+                  <div>&nbsp;</div>
+                )}
               </div>
             </fieldset>
 

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { BOARD_SIZE, MM_PER_INCH, markerStyle, parseSavedCustomScenarios } from "./common";
 import { loadScenarioFiles } from "./scenarios";
-import { getDeploymentImage } from "./deployments";
+import { getDeploymentImage, getDeploymentOptions } from "./deployments";
 import "./Printer.css";
 
 function displayValue(value) {
@@ -18,9 +18,10 @@ function displayValue(value) {
 }
 
 function formatRule(originalRule) {
-  const rule = typeof originalRule === "string"
-    ? { rule: originalRule }
-    : originalRule ?? {};
+  const rule =
+    typeof originalRule === "string"
+      ? { rule: originalRule }
+      : originalRule ?? {};
 
   switch (rule.rule) {
     case "decreasing":
@@ -45,6 +46,7 @@ function ScenarioCard({
   gridOn,
   measurementsOn,
   deploymentType,
+  vimType,
 }) {
   const title = scenario.title ?? id;
   const format = scenario.format ?? {};
@@ -53,12 +55,10 @@ function ScenarioCard({
     ? `${displayValue(lengthConfig.mode)} (${lengthConfig.turns})`
     : "Not specified";
   const deployment = deploymentType ?? format.deployment;
+  const selectedVimType = vimType ?? scenario.vimType;
   const interactions = scenario.interactions ?? [];
   const objectives = scenario.objectives ?? [];
   const zones = scenario.zones ?? [];
-
-  const objectiveBase = `/images/objectives`;
-  const zoneBase = `/images/zones`;
 
   const deploymentImage = getDeploymentImage(deployment, format);
 
@@ -72,9 +72,9 @@ function ScenarioCard({
         <div
           className={`print-board${printFriendly ? " print-friendly" : ""}${measurementsOn ? " with-measurements" : ""}`}
           role="img"
-          aria-label={`${title} board layout${measurementsOn ? " with measurements" : ""}${gridOn ? " with grid" : ""}`}
+          aria-label={`${title} board layout${deployment ? ` with ${displayValue(deployment)} deployment` : ""}${measurementsOn ? " with measurements" : ""}${gridOn ? " with grid" : ""}`}
         >
-          {printFriendly ? "" : (
+          {!printFriendly && (
             <img
               className="battlefield"
               src="/images/battlefield.webp"
@@ -109,7 +109,7 @@ function ScenarioCard({
             >
               <img
                 className={`marker objective ${marker.alignment}`}
-                src={`${objectiveBase}/${marker.size}-${marker.alignment}.svg`}
+                src={`/images/objectives/${marker.size}-${marker.alignment}.svg`}
                 alt=""
               />
               {measurementsOn && (
@@ -119,19 +119,16 @@ function ScenarioCard({
                       {marker.xy[0]}
                     </span>
                   )}
-
                   {marker.xy[0] > 12 && (
                     <span className="marker-measurement objective-measurement-right">
                       {BOARD_SIZE - marker.xy[0]}
                     </span>
                   )}
-
                   {marker.xy[1] < 12 && (
                     <span className="marker-measurement objective-measurement-top">
                       {marker.xy[1]}
                     </span>
                   )}
-
                   {marker.xy[1] > 12 && (
                     <span className="marker-measurement objective-measurement-bottom">
                       {BOARD_SIZE - marker.xy[1]}
@@ -150,7 +147,7 @@ function ScenarioCard({
             >
               <img
                 className={`marker zone ${marker.alignment}`}
-                src={`${zoneBase}/${marker.size}-${marker.alignment}.svg`}
+                src={`/images/zones/${marker.size}-${marker.alignment}.svg`}
                 alt=""
               />
               {measurementsOn && (
@@ -160,19 +157,16 @@ function ScenarioCard({
                       {marker.xy[0]}
                     </span>
                   )}
-
                   {marker.xy[0] > 15 - marker.size && (
                     <span className="marker-measurement zone-measurement-right">
                       {BOARD_SIZE - marker.xy[0] - marker.size}
                     </span>
                   )}
-
                   {marker.xy[1] < 15 - marker.size && (
                     <span className="marker-measurement zone-measurement-top">
                       {marker.xy[1]}
                     </span>
                   )}
-
                   {marker.xy[1] > 15 - marker.size && (
                     <span className="marker-measurement zone-measurement-bottom">
                       {BOARD_SIZE - marker.xy[1] - marker.size}
@@ -189,8 +183,8 @@ function ScenarioCard({
           {deployment != null && (
             <p><strong>Deployment:</strong> {displayValue(deployment)}</p>
           )}
-          {scenario.vimType != null && (
-            <p><strong>VIM:</strong> {displayValue(scenario.vimType)}</p>
+          {selectedVimType != null && (
+            <p><strong>VIM:</strong> {displayValue(selectedVimType)}</p>
           )}
 
           {interactions.length > 0 && (
@@ -230,14 +224,13 @@ function ScenarioCard({
   );
 }
 
-/**********************************************************************************************************************************************/
-
 export default function Printer() {
   const [defaults, setDefaults] = useState(null);
   const [scenarioGroups, setScenarioGroups] = useState({});
   const [customScenarios, setCustomScenarios] = useState({});
   const [selectedIds, setSelectedIds] = useState(() => new Set());
   const [deploymentOverrides, setDeploymentOverrides] = useState({});
+  const [vimTypeOverrides, setVimTypeOverrides] = useState({});
   const [printFriendly, setPrintFriendly] = useState(false);
   const [gridOn, setGridOn] = useState(false);
   const [measurementsOn, setMeasurementsOn] = useState(false);
@@ -262,6 +255,18 @@ export default function Printer() {
     setSelectedIds((current) => {
       const next = new Set(current);
       next.delete(id);
+      return next;
+    });
+
+    setDeploymentOverrides((current) => {
+      const next = { ...current };
+      delete next[id];
+      return next;
+    });
+
+    setVimTypeOverrides((current) => {
+      const next = { ...current };
+      delete next[id];
       return next;
     });
   }
@@ -291,54 +296,63 @@ export default function Printer() {
     }));
   }
 
+  function updateVimType(id, vimType) {
+    setVimTypeOverrides((current) => ({
+      ...current,
+      [id]: vimType || undefined,
+    }));
+  }
+
   if (error) return <p className="print-page-error" role="alert">{error}</p>;
   if (!defaults) return <p className="print-page-loading">Loading scenarios…</p>;
 
   return (
     <main className="print-page">
       <div className="toolbar">
-      <fieldset className="print-options-panel">
-        <legend>Print</legend>
-        <span className="checkbox-group">
-        <label className="checkbox-label">
-          <input
-            type="checkbox"
-            checked={printFriendly}
-            onChange={(event) => setPrintFriendly(event.target.checked)}
-          />
-          Print-friendly
-        </label>
-        <label className="checkbox-label">
-          <input
-            type="checkbox"
-            checked={gridOn}
-            onChange={(event) => setGridOn(event.target.checked)}
-          />
-          Grid
-        </label>
-        <label className="checkbox-label">
-          <input
-            type="checkbox"
-            checked={measurementsOn}
-            onChange={(event) => setMeasurementsOn(event.target.checked)}
-          />
-          Measurements
-        </label>
-        </span>
-        <button
-        type="button"
-        className="create-button"
-        disabled={selectedScenarios.length === 0}
-        onClick={() => window.print()}
-        >
-        {isFirefox ? (<small><em>Firefox is not currently supported for printing.</em></small>) : "Print / Save PDF"}
-        </button>
-      </fieldset>
+        <fieldset className="print-options-panel">
+          <legend>Print</legend>
+          <span className="checkbox-group">
+            <label className="checkbox-label">
+              <input
+                type="checkbox"
+                checked={printFriendly}
+                onChange={(event) => setPrintFriendly(event.target.checked)}
+              />
+              Print-friendly
+            </label>
+            <label className="checkbox-label">
+              <input
+                type="checkbox"
+                checked={gridOn}
+                onChange={(event) => setGridOn(event.target.checked)}
+              />
+              Grid
+            </label>
+            <label className="checkbox-label">
+              <input
+                type="checkbox"
+                checked={measurementsOn}
+                onChange={(event) => setMeasurementsOn(event.target.checked)}
+              />
+              Measurements
+            </label>
+          </span>
+          <button
+            type="button"
+            className="create-button"
+            disabled={selectedScenarios.length === 0}
+            onClick={() => window.print()}
+          >
+            {isFirefox
+              ? <small><em>Firefox is not currently supported for printing.</em></small>
+              : "Print / Save PDF"}
+          </button>
+        </fieldset>
       </div>
 
       <fieldset className="print-selection-panel">
         <legend>Choose scenarios</legend>
-
+        <div className="print-selection-top">
         <input
           type="search"
           className="scenario-search"
@@ -349,6 +363,7 @@ export default function Printer() {
         />
 
         <button type="button" onClick={selectAll}>Select all</button>
+
         <select
           className="scenario-select"
           aria-label="Select a scenario"
@@ -356,11 +371,11 @@ export default function Printer() {
           onChange={(event) => {
             const id = event.target.value;
             if (!id) return;
-
             setSelectedIds((current) => new Set([...current, id]));
           }}
         >
           <option value="">Select a scenario…</option>
+
           {Object.entries(scenarioGroups).map(([filename, entries]) => {
             const matches = entries.filter(([id, scenario]) => {
               const title = scenario.title || "Untitled scenario";
@@ -402,25 +417,70 @@ export default function Printer() {
               </optgroup>
             ) : null;
           })()}
-          </select>
-          <button type="button" onClick={clearSelection}>Clear selection</button>
+        </select>
 
+        <button type="button" onClick={clearSelection}>Clear selection</button>
+          </div>
+        <div className="print-selection-bottom">
         {selectedScenarios.length > 0 && (
           <div className="selected-scenario-list">
-            {selectedScenarios.map(([id, scenario]) => (
-              <div className="selected-scenario-item" key={id}>
-                <span>{scenario.title || "Untitled scenario"}</span>
-                <button
-                  type="button"
-                  onClick={() => removeScenario(id)}
-                  aria-label={`Remove ${scenario.title || "Untitled scenario"}`}
-                >
-                  Remove
-                </button>
-              </div>
-            ))}
+            {selectedScenarios.map(([id, scenario]) => {
+              const format = scenario.format ?? {};
+              const title = scenario.title || "Untitled scenario";
+              const needsDeployment = !format.deployment;
+              const needsVimType = format.VIM === true && !scenario.vimType;
+
+              return (
+                <div className="selected-scenario-item" key={id}>
+                  <span>{title}</span>
+                  <div className="selected-scenario-controls">
+
+                    {needsVimType && (
+                      <select
+                        aria-label={`VIM type for ${title}`}
+                        value={vimTypeOverrides[id] ?? ""}
+                        onChange={(event) =>
+                          updateVimType(id, event.target.value)
+                        }
+                      >
+                        <option value="">VIM type</option>
+                        <option value="hidden">Hidden</option>
+                        <option value="open">Open</option>
+                        <option value="nominated">Nominated</option>
+                      </select>
+                    )}
+
+                    {needsDeployment && (
+                      <select
+                        aria-label={`Deployment for ${title}`}
+                        value={deploymentOverrides[id] ?? ""}
+                        onChange={(event) =>
+                          updateDeploymentType(id, event.target.value)
+                        }
+                      >
+                        <option value="">Deployment</option>
+                        {getDeploymentOptions(format).map(({ value }) => (
+                          <option key={value} value={value}>
+                            {value}
+                        </option>
+                        ))}
+                      </select>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => removeScenario(id)}
+                      aria-label={`Remove ${title}`}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         )}
+        </div>
       </fieldset>
 
       <section className="print-preview-list" aria-label="Selected scenarios preview">
@@ -440,6 +500,7 @@ export default function Printer() {
                   gridOn={gridOn}
                   measurementsOn={measurementsOn}
                   deploymentType={deploymentOverrides[id]}
+                  vimType={vimTypeOverrides[id]}
                 />
               ))}
             </div>

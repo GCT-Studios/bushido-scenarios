@@ -46,7 +46,7 @@ export default function About() {
         <li><i class="bi bi-square"></i> Add ability to copy the flattened battlefield preview to the clipboard.</li>
         <li><i class="bi bi-check-square"></i> Instead of discrete print-friendly images, use CSS filter: grayscale().</li>
         <li><i class="bi bi-check-square"></i> Properly restrict deployment types by player numbers.</li>
-        <li><i class="bi bi-square"></i> Allow selecting deployment and VIM types (where not already defined) in Printer.</li>
+        <li><i class="bi bi-check-square"></i> Allow selecting deployment and VIM types (where not already defined) in Printer.</li>
         </ul>
         </main>
         </span>
