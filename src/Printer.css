@@ -158,42 +158,42 @@
 }
 
 .print-board .objective-measurement-top {
-  top: -70%;
+  top: -6mm;
   left: 35%;
 }
 
 .print-board .objective-measurement-right {
   top: 14%;
-  right: -35%;
+  right: -4mm;
 }
 
 .print-board .objective-measurement-bottom {
-  bottom: -70%;
+  bottom: -6mm;
   left: 28%;
 }
 
 .print-board .objective-measurement-left {
   top: 14%;
-  left: -35%;
+  left: -4mm;
 }
 
 .print-board .zone-measurement-top {
   left: 40%;
-  top: -35%;
+  top: -9mm;
 }
 
 .print-board .zone-measurement-right {
-  right: -28%;
+  right: -6mm;
   top: 40%;
 }
 
 .print-board .zone-measurement-bottom {
   left: 40%;
-  bottom: -35%;
+  bottom: -8mm;
 }
 
 .print-board .zone-measurement-left {
-  left: -28%;
+  left: -5mm;
   top: 40%;
 }
 

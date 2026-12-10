@@ -155,25 +155,25 @@ function ScenarioCard({
               />
               {measurementsOn && (
                 <>
-                  {marker.xy[0] < 12 - marker.size && (
+                  {marker.xy[0] < 15 - marker.size && (
                     <span className="marker-measurement zone-measurement-left">
                       {marker.xy[0]}
                     </span>
                   )}
 
-                  {marker.xy[0] > 12 - marker.size && (
+                  {marker.xy[0] > 15 - marker.size && (
                     <span className="marker-measurement zone-measurement-right">
                       {BOARD_SIZE - marker.xy[0] - marker.size}
                     </span>
                   )}
 
-                  {marker.xy[1] < 12 - marker.size && (
+                  {marker.xy[1] < 15 - marker.size && (
                     <span className="marker-measurement zone-measurement-top">
                       {marker.xy[1]}
                     </span>
                   )}
 
-                  {marker.xy[1] > 12 - marker.size && (
+                  {marker.xy[1] > 15 - marker.size && (
                     <span className="marker-measurement zone-measurement-bottom">
                       {BOARD_SIZE - marker.xy[1] - marker.size}
                     </span>

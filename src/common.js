@@ -62,3 +62,4 @@ export function saveCustomScenarios(customScenarios) {
         JSON.stringify(customScenarios),
     );
 }
+

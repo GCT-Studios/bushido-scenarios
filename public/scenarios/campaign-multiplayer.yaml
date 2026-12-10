@@ -8,7 +8,7 @@ kingmaker:
     length:
       mode: Fixed
       turns: 6
-    deployment: 4P baseline
+    deployment: Baseline
   vps:
     - player whose VIM is in play End Phase last Turn.
     - for Killing or removing from play an opponent's VIM (may only be scored once per player)
@@ -22,9 +22,10 @@ he who wields the knife:
     players: 3
     setup: Symmetrical
     VIM: true
-  length:
-    mode: Fixed
-    turns: 6
+    deployment: Baseline
+    length:
+      mode: Fixed
+      turns: 6
   objectives:
     - xy:
         - 12
@@ -57,7 +58,6 @@ he who wields the knife:
   rules:
     - rule: special
       description: Performing a Simple Scenario Action on the Scenario Objective will Reset Scenario Points immediately.
-  deployment: 3P baseline
 teki no gunzei:
   title: Teki no Gunzei
   format:
@@ -67,7 +67,7 @@ teki no gunzei:
     length:
       mode: Fixed
       turns: 6
-    deployment: 4P corner square
+    deployment: Corner Square
   objectives:
     - xy:
         - 12
@@ -103,7 +103,7 @@ battle of four armies:
     length:
       mode: Fixed
       turns: 10
-    deployment: 4P corner square
+    deployment: Corner Square
   vps:
     - player with most SP End Phase Turn 3
     - player with most SP End Phase Turn 6
@@ -128,7 +128,7 @@ alliances:
     length:
       mode: Fixed
       turns: 10
-    deployment: 4P corner square
+    deployment: Corner Square
   objectives:
     - xy:
         - 6
@@ -165,7 +165,7 @@ ma jan:
     length:
       mode: Fixed
       turns: 10
-    deployment: 4P baseline
+    deployment: Baseline
   objectives:
     - xy:
         - 6
@@ -207,7 +207,7 @@ kami seisen:
     length:
       mode: Fixed
       turns: 6
-    deployment: 4P corner square
+    deployment: Corner Square
   objectives:
     - xy:
         - 7
@@ -250,6 +250,56 @@ kami seisen:
       description: Black can only Pray at the Green Objective.
     - rule: special
       description: Green can only Pray at the White Objective.
+kariudo to emono:
+  title: Kariudo to Emono
+  format:
+    players: 4
+    setup: Symmetrical
+    length:
+      mode: Fixed
+      turns: 6
+    deployment: Corner Square
+  objectives:
+    - xy:
+        - 7
+        - 17
+      size: any
+      alignment: White
+    - xy:
+        - 17
+        - 7
+      size: any
+      alignment: Black
+    - xy:
+        - 7
+        - 7
+      size: any
+      alignment: Purple
+    - xy:
+        - 17
+        - 17
+      size: any
+      alignment: Green
+  interactions:
+    - action: Influence
+      type: Simple
+  vps:
+    - player with most SP End Phase Turn 2
+    - player with most SP End Phase Turn 4
+    - player with most SP End Phase Turn 6
+  rules:
+    - rule: Reset Scenario Points
+      turns:
+        - 3
+        - 5
+    - rule: special
+      description: White can only Influence the Purple Objective or the initially White Objective.
+    - rule: special
+      description: Purple can only Influence the Black Objective or the initially Purple Objective.
+    - rule: special
+      description: Black can only Influence the Green Objective or the initially Black Objective.
+    - rule: special
+      description: Green can only Influence the White Objective or the initially Green Objective.
 mittsu-tattaki:
   title: Mittsu-Tattaki
   format:
@@ -258,7 +308,7 @@ mittsu-tattaki:
     length:
       mode: Fixed
       turns: 6
-    deployment: 3P baseline
+    deployment: Baseline
   objectives:
     - xy:
         - 12
@@ -302,7 +352,7 @@ daisansha akunin:
     length:
       mode: Fixed
       turns: 5
-    deployment: 3P baseline
+    deployment: Baseline
   zones:
     - xy:
         - 10
