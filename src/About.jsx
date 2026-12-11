@@ -7,6 +7,7 @@ export default function About() {
         <span className="about">
             <main>
                 <h2><i class="bi bi-info-square-fill"></i> About</h2>
+                <p>Welcome to JwarMaps, a tool for the <a href="https://gctstudios.com">Bushido miniatures game</a>.<br/>It is designed to aid in both designing new homebrew scenarios, and printing lists of scenarios for events or general reference.</p>
                 <h3>Beta State</h3>
                 <p>This tool is a work in progress, but is largely feature-complete. The data structure is final, though new scenarios/requested features may force changes. Once out of beta state, backwards-compatibility will be maintained.</p>
                 <p>Bug reports, feedback, requests, and general thoughts are gratefully received.</p>
@@ -32,10 +33,12 @@ export default function About() {
                 </p>
                 <h2><i class="bi bi-list-check"></i> To Do</h2>
                 <ul>
-                    <li><i class="bi bi-square"></i> Fix printing in Firefox.</li>
-                    <li><i class="bi bi-square"></i> Display a random scenario when opening the Editor.</li>
-                    <li><i class="bi bi-square"></i> Improve measurements display.</li>
-                    <li><i class="bi bi-square"></i> Add ability to copy the flattened battlefield preview to the clipboard.</li>
+                    <li><i class="bi bi-square"></i> <strong>Fix:</strong> Fix printing in Firefox.</li>
+                    <li><i class="bi bi-square"></i> <strong>Improve:</strong> Improve measurements display.</li>
+                    <li><i class="bi bi-square"></i> <strong>Feature:</strong> Display a random scenario when opening the Editor.</li>
+                    <li><i class="bi bi-square"></i> <strong>Feature:</strong> Add ability to copy the flattened battlefield preview to the clipboard.</li>
+                    <li><i class="bi bi-square"></i> <strong>Feature:</strong> Export all selected scenarios as a single SVG file for designing sicko mats.</li>
+                </ul><ul>
                     <li><i class="bi bi-check-square"></i> Fix light mode (for sickos).</li>
                     <li><i class="bi bi-check-square"></i> Fix proofing errors found by Paul.</li>
                     <li><i class="bi bi-check-square"></i> Add "create new from current" button and disable editing default scenarios.</li>
@@ -49,6 +52,7 @@ export default function About() {
                     <li><i class="bi bi-check-square"></i> Properly restrict deployment types by player numbers.</li>
                     <li><i class="bi bi-check-square"></i> Allow selecting deployment and VIM types (where not already defined) in Printer.</li>
                 </ul>
+                <p><small>This app was built by MCMBen with assistance from GitHub CoPilot.</small></p>
             </main>
         </span>
     );
